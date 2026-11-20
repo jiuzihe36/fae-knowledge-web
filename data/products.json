@@ -275887,294 +275887,388 @@
   "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf",
   "specs": [
    {
-    "param": "VCC|supply voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VCC supply voltage",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>CC</sub> supply voltage",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
    },
    {
-    "param": "IIK|input clamping current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IIK input clamping current VI < 0 V",
+    "value": "min=-50 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IIK input clamping current V<sub>I</sub> &lt; 0 V",
+    "value_html": "<strong>min=-50 mA</strong>"
    },
    {
-    "param": "VI|input voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VI input voltage [1]",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage [1]",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
    },
    {
-    "param": "IOK|output clamping current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IOK output clamping current VO > VCC or VO < 0 V",
+    "value": "max=±50 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IOK output clamping current V<sub>O</sub> &gt; V<sub>CC</sub> or V<sub>O</sub> &lt; 0 V",
+    "value_html": "<strong>max=±50 mA</strong>"
    },
    {
-    "param": "VO|output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VO output voltage Active mode [1]",
+    "value": "min=-0.5; max=VCC + 0.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Active mode [1]",
+    "value_html": "<strong>min=-0.5; max=V<sub>CC</sub> + 0.5 V</strong>"
    },
    {
-    "param": "VO|output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VO output voltage Power-down mode; VCC = 0 V [1]",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Power-down mode; V<sub>CC</sub> = 0 V [1]",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
    },
    {
-    "param": "IO|output current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IO output current VO = 0 V to VCC",
+    "value": "max=±50 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IO output current V<sub>O</sub> = 0 V to V<sub>CC</sub>",
+    "value_html": "<strong>max=±50 mA</strong>"
    },
    {
-    "param": "ICC|supply current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "ICC supply current",
+    "value": "max=100 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "ICC supply current",
+    "value_html": "<strong>max=100 mA</strong>"
    },
    {
-    "param": "IGND|ground current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IGND ground current",
+    "value": "min=-100 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IGND ground current",
+    "value_html": "<strong>min=-100 mA</strong>"
    },
    {
-    "param": "Ptot|total power dissipation",
-    "value": "mW",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "Ptot total power dissipation Tamb = -40 ℃ to +125 ℃",
+    "value": "max=250 mW",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "Ptot total power dissipation Tamb = -40 ℃ to +125 ℃",
+    "value_html": "<strong>max=250 mW</strong>"
    },
    {
-    "param": "VCC|supply voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VCC supply voltage",
+    "value": "min=1.65; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>CC</sub> supply voltage",
+    "value_html": "<strong>min=1.65; max=5.5 V</strong>"
    },
    {
-    "param": "VI|input voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VI input voltage",
+    "value": "min=0; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage",
+    "value_html": "<strong>min=0; max=5.5 V</strong>"
    },
    {
-    "param": "VO|output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VO output voltage Active mode",
+    "value": "min=0; max=VCC V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Active mode",
+    "value_html": "<strong>min=0; max=V<sub>CC</sub> V</strong>"
    },
    {
-    "param": "VO|output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VO output voltage Power-down mode; VCC = 0 V",
+    "value": "min=0; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Power-down mode; V<sub>CC</sub> = 0 V",
+    "value_html": "<strong>min=0; max=5.5 V</strong>"
    },
    {
-    "param": "Tamb|ambient temperature",
-    "value": "℃",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "Tamb ambient temperature",
+    "value": "min=-40; typ=25; max=125 ℃",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "Tamb ambient temperature",
+    "value_html": "<strong>min=-40; typ=25; max=125 ℃</strong>"
    },
    {
-    "param": "Δt/ΔV|Input transition rise and fall rate",
-    "value": "ns/V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "Δt/ΔV Input transition rise and fall rate VCC = 1.65 V to 2.7 V",
+    "value": "max=20 ns/V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "Δt/ΔV Input transition rise and fall rate V<sub>CC</sub> = 1.65 V to 2.7 V",
+    "value_html": "<strong>max=20 ns/V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns/V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "Δt/ΔV Input transition rise and fall rate VCC = 2.7 V to 5.5 V",
+    "value": "max=10 ns/V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "Δt/ΔV Input transition rise and fall rate V<sub>CC</sub> = 2.7 V to 5.5 V",
+    "value_html": "<strong>max=10 ns/V</strong>"
    },
    {
-    "param": "VIH|HIGH-level input voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIH HIGH-level input voltage VCC = 1.65 V to 1.95 V",
+    "value": "-40~+85℃：min=0.65VCC ｜ -40~+125℃：min=0.65VCC V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IH</sub> HIGH-level input voltage V<sub>CC</sub> = 1.65 V to 1.95 V",
+    "value_html": "<strong>-40~+85℃：min=0.65VCC ｜ -40~+125℃：min=0.65VCC V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIH HIGH-level input voltage VCC = 2.3 V to 2.7 V",
+    "value": "-40~+85℃：min=1.7 ｜ -40~+125℃：min=1.7 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IH</sub> HIGH-level input voltage V<sub>CC</sub> = 2.3 V to 2.7 V",
+    "value_html": "<strong>-40~+85℃：min=1.7 ｜ -40~+125℃：min=1.7 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIH HIGH-level input voltage VCC = 2.7 V to 3.6 V",
+    "value": "-40~+85℃：min=2.0 ｜ -40~+125℃：min=2.0 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IH</sub> HIGH-level input voltage V<sub>CC</sub> = 2.7 V to 3.6 V",
+    "value_html": "<strong>-40~+85℃：min=2.0 ｜ -40~+125℃：min=2.0 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIH HIGH-level input voltage VCC = 4.5 V to 5.5 V",
+    "value": "-40~+85℃：min=0.7VCC ｜ -40~+125℃：min=0.7VCC V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IH</sub> HIGH-level input voltage V<sub>CC</sub> = 4.5 V to 5.5 V",
+    "value_html": "<strong>-40~+85℃：min=0.7VCC ｜ -40~+125℃：min=0.7VCC V</strong>"
    },
    {
-    "param": "VIL|LOW-level input voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIL LOW-level input voltage VCC = 1.65 V to 1.95 V",
+    "value": "-40~+85℃：max=0.35VCC ｜ -40~+125℃：max=0.35VCC V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IL</sub> LOW-level input voltage V<sub>CC</sub> = 1.65 V to 1.95 V",
+    "value_html": "<strong>-40~+85℃：max=0.35VCC ｜ -40~+125℃：max=0.35VCC V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIL LOW-level input voltage VCC = 2.3 V to 2.7 V",
+    "value": "-40~+85℃：max=0.7 ｜ -40~+125℃：max=0.7 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IL</sub> LOW-level input voltage V<sub>CC</sub> = 2.3 V to 2.7 V",
+    "value_html": "<strong>-40~+85℃：max=0.7 ｜ -40~+125℃：max=0.7 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIL LOW-level input voltage VCC = 2.7 V to 3.6 V",
+    "value": "-40~+85℃：max=0.8 ｜ -40~+125℃：max=0.8 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IL</sub> LOW-level input voltage V<sub>CC</sub> = 2.7 V to 3.6 V",
+    "value_html": "<strong>-40~+85℃：max=0.8 ｜ -40~+125℃：max=0.8 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIL LOW-level input voltage VCC = 4.5 V to 5.5 V",
+    "value": "-40~+85℃：max=0.3VCC ｜ -40~+125℃：max=0.3VCC V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IL</sub> LOW-level input voltage V<sub>CC</sub> = 4.5 V to 5.5 V",
+    "value_html": "<strong>-40~+85℃：max=0.3VCC ｜ -40~+125℃：max=0.3VCC V</strong>"
    },
    {
-    "param": "VOH|HIGH-level output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage VI = VIH or VIL; IO = -100μA; VCC = 1.65–5.5 V",
+    "value": "-40~+85℃：min=VCC - 0.1 ｜ -40~+125℃：min=VCC - 0.1 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage V<sub>I</sub> = V<sub>IH</sub> or V<sub>IL</sub>; IO = -100μA; V<sub>CC</sub> = 1.65–5.5 V",
+    "value_html": "<strong>-40~+85℃：min=V<sub>CC</sub> - 0.1 ｜ -40~+125℃：min=V<sub>CC</sub> - 0.1 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -4 mA; VCC = 1.65 V",
+    "value": "-40~+85℃：min=1.2 ｜ -40~+125℃：min=0.95 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -4 mA; V<sub>CC</sub> = 1.65 V",
+    "value_html": "<strong>-40~+85℃：min=1.2 ｜ -40~+125℃：min=0.95 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -8 mA; VCC = 2.3 V",
+    "value": "-40~+85℃：min=1.9 ｜ -40~+125℃：min=1.7 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -8 mA; V<sub>CC</sub> = 2.3 V",
+    "value_html": "<strong>-40~+85℃：min=1.9 ｜ -40~+125℃：min=1.7 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -12 mA; VCC = 2.7 V",
+    "value": "-40~+85℃：min=2.2 ｜ -40~+125℃：min=1.9 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -12 mA; V<sub>CC</sub> = 2.7 V",
+    "value_html": "<strong>-40~+85℃：min=2.2 ｜ -40~+125℃：min=1.9 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -24 mA; VCC = 3.0 V",
+    "value": "-40~+85℃：min=2.3 ｜ -40~+125℃：min=2.0 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -24 mA; V<sub>CC</sub> = 3.0 V",
+    "value_html": "<strong>-40~+85℃：min=2.3 ｜ -40~+125℃：min=2.0 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -32 mA; VCC = 4.5 V",
+    "value": "-40~+85℃：min=3.8 ｜ -40~+125℃：min=3.4 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -32 mA; V<sub>CC</sub> = 4.5 V",
+    "value_html": "<strong>-40~+85℃：min=3.8 ｜ -40~+125℃：min=3.4 V</strong>"
    },
    {
-    "param": "VOL|LOW-level output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage VI = VIH or VIL; IO = 100μA; VCC = 1.65–5.5 V",
+    "value": "-40~+85℃：max=0.10 ｜ -40~+125℃：max=0.10 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage V<sub>I</sub> = V<sub>IH</sub> or V<sub>IL</sub>; IO = 100μA; V<sub>CC</sub> = 1.65–5.5 V",
+    "value_html": "<strong>-40~+85℃：max=0.10 ｜ -40~+125℃：max=0.10 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 4 mA; VCC = 1.65 V",
+    "value": "-40~+85℃：max=0.45 ｜ -40~+125℃：max=0.70 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 4 mA; V<sub>CC</sub> = 1.65 V",
+    "value_html": "<strong>-40~+85℃：max=0.45 ｜ -40~+125℃：max=0.70 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 8 mA; VCC = 2.3 V",
+    "value": "-40~+85℃：max=0.30 ｜ -40~+125℃：max=0.45 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 8 mA; V<sub>CC</sub> = 2.3 V",
+    "value_html": "<strong>-40~+85℃：max=0.30 ｜ -40~+125℃：max=0.45 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 12 mA; VCC = 2.7 V",
+    "value": "-40~+85℃：max=0.40 ｜ -40~+125℃：max=0.60 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 12 mA; V<sub>CC</sub> = 2.7 V",
+    "value_html": "<strong>-40~+85℃：max=0.40 ｜ -40~+125℃：max=0.60 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 24 mA; VCC = 3.0 V",
+    "value": "-40~+85℃：max=0.55 ｜ -40~+125℃：max=0.80 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 24 mA; V<sub>CC</sub> = 3.0 V",
+    "value_html": "<strong>-40~+85℃：max=0.55 ｜ -40~+125℃：max=0.80 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 32 mA; VCC = 4.5 V",
+    "value": "-40~+85℃：max=0.55 ｜ -40~+125℃：max=0.80 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 32 mA; V<sub>CC</sub> = 4.5 V",
+    "value_html": "<strong>-40~+85℃：max=0.55 ｜ -40~+125℃：max=0.80 V</strong>"
    },
    {
-    "param": "II|input leakage current",
-    "value": "μA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "II input leakage current VI = 5.5 V or GND; VCC = 0 V to 5.5 V",
+    "value": "±1 · ±1 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "II input leakage current V<sub>I</sub> = 5.5 V or GND; V<sub>CC</sub> = 0 V to 5.5 V",
+    "value_html": "<strong>±1 · ±1 · μA</strong>"
    },
    {
-    "param": "IOFF|power-off leakage current",
-    "value": "μA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IOFF power-off leakage current VCC = 0 V; VI or VO = 5.5 V",
+    "value": "±2 · ±2 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "IOFF power-off leakage current V<sub>CC</sub> = 0 V; V<sub>I</sub> or V<sub>O</sub> = 5.5 V",
+    "value_html": "<strong>±2 · ±2 · μA</strong>"
    },
    {
-    "param": "ICC|supply current",
-    "value": "μA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "ICC supply current VI = 5.5 V or GND; IO = 0 A; VCC = 1.65–5.5 V",
+    "value": "4 · 4 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC supply current V<sub>I</sub> = 5.5 V or GND; IO = 0 A; V<sub>CC</sub> = 1.65–5.5 V",
+    "value_html": "<strong>4 · 4 · μA</strong>"
    },
    {
-    "param": "ΔICC|additional supply current",
-    "value": "μA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "ΔICC additional supply current per pin; VCC = 2.3–5.5 V; VI = VCC - 0.6 V; IO = 0 A",
+    "value": "500 · 500 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ΔICC additional supply current per pin; V<sub>CC</sub> = 2.3–5.5 V; V<sub>I</sub> = V<sub>CC</sub> - 0.6 V; IO = 0 A",
+    "value_html": "<strong>500 · 500 · μA</strong>"
    },
    {
-    "param": "CI|input capacitance",
-    "value": "pF",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "CI input capacitance VCC = 3.3 V; VI = GND to VCC",
+    "value": "2.5 pF",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "CI input capacitance V<sub>CC</sub> = 3.3 V; V<sub>I</sub> = GND to V<sub>CC</sub>",
+    "value_html": "<strong>2.5 pF</strong>"
    },
    {
-    "param": "tpd|propagation delay",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay I0, I1 to Y; VCC = 1.65–1.95 V",
+    "value": "6.2 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay I0, I1 to Y; V<sub>CC</sub> = 1.65–1.95 V",
+    "value_html": "<strong>6.2 ns</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay VCC = 2.3–2.7 V",
+    "value": "3.9 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub> = 2.3–2.7 V",
+    "value_html": "<strong>3.9 ns</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay VCC = 3.0–3.6 V",
+    "value": "3.1 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub> = 3.0–3.6 V",
+    "value_html": "<strong>3.1 ns</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay VCC = 4.5–5.5 V",
+    "value": "2.6 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub> = 4.5–5.5 V",
+    "value_html": "<strong>2.6 ns</strong>"
    },
    {
-    "param": "tpd|propagation delay",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay S to Y; VCC = 1.65–1.95 V",
+    "value": "6.2 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay S to Y; V<sub>CC</sub> = 1.65–1.95 V",
+    "value_html": "<strong>6.2 ns</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "CPD|power dissipation capacitance",
-    "value": "pF",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "提取内容",
-    "value": "状态",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "概述 / 特性",
-    "value": "已核（逐字）",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "订购信息 4 个码",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "引脚表 / 功能表",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "绝对最大 + 推荐工作条件",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "静态特性",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "动态特性 tpd / CPD",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "CPD power dissipation capacitance VI = GND to VCC; VCC = 3.3 V [3]",
+    "value": "20 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance V<sub>I</sub> = GND to V<sub>CC</sub>; V<sub>CC</sub> = 3.3 V [3]",
+    "value_html": "<strong>20 pF</strong>"
    }
   ],
   "function_detail": "单路 2 选 1 多路复用器",
@@ -276200,294 +276294,388 @@
   "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf",
   "specs": [
    {
-    "param": "VCC|supply voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VCC supply voltage",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>CC</sub> supply voltage",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
    },
    {
-    "param": "IIK|input clamping current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IIK input clamping current VI < 0 V",
+    "value": "min=-50 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IIK input clamping current V<sub>I</sub> &lt; 0 V",
+    "value_html": "<strong>min=-50 mA</strong>"
    },
    {
-    "param": "VI|input voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VI input voltage [1]",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage [1]",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
    },
    {
-    "param": "IOK|output clamping current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IOK output clamping current VO > VCC or VO < 0 V",
+    "value": "max=±50 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IOK output clamping current V<sub>O</sub> &gt; V<sub>CC</sub> or V<sub>O</sub> &lt; 0 V",
+    "value_html": "<strong>max=±50 mA</strong>"
    },
    {
-    "param": "VO|output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VO output voltage Active mode [1]",
+    "value": "min=-0.5; max=VCC + 0.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Active mode [1]",
+    "value_html": "<strong>min=-0.5; max=V<sub>CC</sub> + 0.5 V</strong>"
    },
    {
-    "param": "VO|output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VO output voltage Power-down mode; VCC = 0 V [1]",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Power-down mode; V<sub>CC</sub> = 0 V [1]",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
    },
    {
-    "param": "IO|output current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IO output current VO = 0 V to VCC",
+    "value": "max=±50 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IO output current V<sub>O</sub> = 0 V to V<sub>CC</sub>",
+    "value_html": "<strong>max=±50 mA</strong>"
    },
    {
-    "param": "ICC|supply current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "ICC supply current",
+    "value": "max=100 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "ICC supply current",
+    "value_html": "<strong>max=100 mA</strong>"
    },
    {
-    "param": "IGND|ground current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IGND ground current",
+    "value": "min=-100 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IGND ground current",
+    "value_html": "<strong>min=-100 mA</strong>"
    },
    {
-    "param": "Ptot|total power dissipation",
-    "value": "mW",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "Ptot total power dissipation Tamb = -40 ℃ to +125 ℃",
+    "value": "max=250 mW",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "Ptot total power dissipation Tamb = -40 ℃ to +125 ℃",
+    "value_html": "<strong>max=250 mW</strong>"
    },
    {
-    "param": "VCC|supply voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VCC supply voltage",
+    "value": "min=1.65; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>CC</sub> supply voltage",
+    "value_html": "<strong>min=1.65; max=5.5 V</strong>"
    },
    {
-    "param": "VI|input voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VI input voltage",
+    "value": "min=0; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage",
+    "value_html": "<strong>min=0; max=5.5 V</strong>"
    },
    {
-    "param": "VO|output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VO output voltage Active mode",
+    "value": "min=0; max=VCC V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Active mode",
+    "value_html": "<strong>min=0; max=V<sub>CC</sub> V</strong>"
    },
    {
-    "param": "VO|output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VO output voltage Power-down mode; VCC = 0 V",
+    "value": "min=0; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Power-down mode; V<sub>CC</sub> = 0 V",
+    "value_html": "<strong>min=0; max=5.5 V</strong>"
    },
    {
-    "param": "Tamb|ambient temperature",
-    "value": "℃",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "Tamb ambient temperature",
+    "value": "min=-40; typ=25; max=125 ℃",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "Tamb ambient temperature",
+    "value_html": "<strong>min=-40; typ=25; max=125 ℃</strong>"
    },
    {
-    "param": "Δt/ΔV|Input transition rise and fall rate",
-    "value": "ns/V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "Δt/ΔV Input transition rise and fall rate VCC = 1.65 V to 2.7 V",
+    "value": "max=20 ns/V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "Δt/ΔV Input transition rise and fall rate V<sub>CC</sub> = 1.65 V to 2.7 V",
+    "value_html": "<strong>max=20 ns/V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns/V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "Δt/ΔV Input transition rise and fall rate VCC = 2.7 V to 5.5 V",
+    "value": "max=10 ns/V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "Δt/ΔV Input transition rise and fall rate V<sub>CC</sub> = 2.7 V to 5.5 V",
+    "value_html": "<strong>max=10 ns/V</strong>"
    },
    {
-    "param": "VIH|HIGH-level input voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIH HIGH-level input voltage VCC = 1.65 V to 1.95 V",
+    "value": "-40~+85℃：min=0.65VCC ｜ -40~+125℃：min=0.65VCC V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IH</sub> HIGH-level input voltage V<sub>CC</sub> = 1.65 V to 1.95 V",
+    "value_html": "<strong>-40~+85℃：min=0.65VCC ｜ -40~+125℃：min=0.65VCC V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIH HIGH-level input voltage VCC = 2.3 V to 2.7 V",
+    "value": "-40~+85℃：min=1.7 ｜ -40~+125℃：min=1.7 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IH</sub> HIGH-level input voltage V<sub>CC</sub> = 2.3 V to 2.7 V",
+    "value_html": "<strong>-40~+85℃：min=1.7 ｜ -40~+125℃：min=1.7 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIH HIGH-level input voltage VCC = 2.7 V to 3.6 V",
+    "value": "-40~+85℃：min=2.0 ｜ -40~+125℃：min=2.0 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IH</sub> HIGH-level input voltage V<sub>CC</sub> = 2.7 V to 3.6 V",
+    "value_html": "<strong>-40~+85℃：min=2.0 ｜ -40~+125℃：min=2.0 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIH HIGH-level input voltage VCC = 4.5 V to 5.5 V",
+    "value": "-40~+85℃：min=0.7VCC ｜ -40~+125℃：min=0.7VCC V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IH</sub> HIGH-level input voltage V<sub>CC</sub> = 4.5 V to 5.5 V",
+    "value_html": "<strong>-40~+85℃：min=0.7VCC ｜ -40~+125℃：min=0.7VCC V</strong>"
    },
    {
-    "param": "VIL|LOW-level input voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIL LOW-level input voltage VCC = 1.65 V to 1.95 V",
+    "value": "-40~+85℃：max=0.35VCC ｜ -40~+125℃：max=0.35VCC V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IL</sub> LOW-level input voltage V<sub>CC</sub> = 1.65 V to 1.95 V",
+    "value_html": "<strong>-40~+85℃：max=0.35VCC ｜ -40~+125℃：max=0.35VCC V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIL LOW-level input voltage VCC = 2.3 V to 2.7 V",
+    "value": "-40~+85℃：max=0.7 ｜ -40~+125℃：max=0.7 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IL</sub> LOW-level input voltage V<sub>CC</sub> = 2.3 V to 2.7 V",
+    "value_html": "<strong>-40~+85℃：max=0.7 ｜ -40~+125℃：max=0.7 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIL LOW-level input voltage VCC = 2.7 V to 3.6 V",
+    "value": "-40~+85℃：max=0.8 ｜ -40~+125℃：max=0.8 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IL</sub> LOW-level input voltage V<sub>CC</sub> = 2.7 V to 3.6 V",
+    "value_html": "<strong>-40~+85℃：max=0.8 ｜ -40~+125℃：max=0.8 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIL LOW-level input voltage VCC = 4.5 V to 5.5 V",
+    "value": "-40~+85℃：max=0.3VCC ｜ -40~+125℃：max=0.3VCC V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IL</sub> LOW-level input voltage V<sub>CC</sub> = 4.5 V to 5.5 V",
+    "value_html": "<strong>-40~+85℃：max=0.3VCC ｜ -40~+125℃：max=0.3VCC V</strong>"
    },
    {
-    "param": "VOH|HIGH-level output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage VI = VIH or VIL; IO = -100μA; VCC = 1.65–5.5 V",
+    "value": "-40~+85℃：min=VCC - 0.1 ｜ -40~+125℃：min=VCC - 0.1 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage V<sub>I</sub> = V<sub>IH</sub> or V<sub>IL</sub>; IO = -100μA; V<sub>CC</sub> = 1.65–5.5 V",
+    "value_html": "<strong>-40~+85℃：min=V<sub>CC</sub> - 0.1 ｜ -40~+125℃：min=V<sub>CC</sub> - 0.1 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -4 mA; VCC = 1.65 V",
+    "value": "-40~+85℃：min=1.2 ｜ -40~+125℃：min=0.95 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -4 mA; V<sub>CC</sub> = 1.65 V",
+    "value_html": "<strong>-40~+85℃：min=1.2 ｜ -40~+125℃：min=0.95 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -8 mA; VCC = 2.3 V",
+    "value": "-40~+85℃：min=1.9 ｜ -40~+125℃：min=1.7 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -8 mA; V<sub>CC</sub> = 2.3 V",
+    "value_html": "<strong>-40~+85℃：min=1.9 ｜ -40~+125℃：min=1.7 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -12 mA; VCC = 2.7 V",
+    "value": "-40~+85℃：min=2.2 ｜ -40~+125℃：min=1.9 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -12 mA; V<sub>CC</sub> = 2.7 V",
+    "value_html": "<strong>-40~+85℃：min=2.2 ｜ -40~+125℃：min=1.9 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -24 mA; VCC = 3.0 V",
+    "value": "-40~+85℃：min=2.3 ｜ -40~+125℃：min=2.0 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -24 mA; V<sub>CC</sub> = 3.0 V",
+    "value_html": "<strong>-40~+85℃：min=2.3 ｜ -40~+125℃：min=2.0 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -32 mA; VCC = 4.5 V",
+    "value": "-40~+85℃：min=3.8 ｜ -40~+125℃：min=3.4 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -32 mA; V<sub>CC</sub> = 4.5 V",
+    "value_html": "<strong>-40~+85℃：min=3.8 ｜ -40~+125℃：min=3.4 V</strong>"
    },
    {
-    "param": "VOL|LOW-level output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage VI = VIH or VIL; IO = 100μA; VCC = 1.65–5.5 V",
+    "value": "-40~+85℃：max=0.10 ｜ -40~+125℃：max=0.10 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage V<sub>I</sub> = V<sub>IH</sub> or V<sub>IL</sub>; IO = 100μA; V<sub>CC</sub> = 1.65–5.5 V",
+    "value_html": "<strong>-40~+85℃：max=0.10 ｜ -40~+125℃：max=0.10 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 4 mA; VCC = 1.65 V",
+    "value": "-40~+85℃：max=0.45 ｜ -40~+125℃：max=0.70 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 4 mA; V<sub>CC</sub> = 1.65 V",
+    "value_html": "<strong>-40~+85℃：max=0.45 ｜ -40~+125℃：max=0.70 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 8 mA; VCC = 2.3 V",
+    "value": "-40~+85℃：max=0.30 ｜ -40~+125℃：max=0.45 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 8 mA; V<sub>CC</sub> = 2.3 V",
+    "value_html": "<strong>-40~+85℃：max=0.30 ｜ -40~+125℃：max=0.45 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 12 mA; VCC = 2.7 V",
+    "value": "-40~+85℃：max=0.40 ｜ -40~+125℃：max=0.60 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 12 mA; V<sub>CC</sub> = 2.7 V",
+    "value_html": "<strong>-40~+85℃：max=0.40 ｜ -40~+125℃：max=0.60 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 24 mA; VCC = 3.0 V",
+    "value": "-40~+85℃：max=0.55 ｜ -40~+125℃：max=0.80 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 24 mA; V<sub>CC</sub> = 3.0 V",
+    "value_html": "<strong>-40~+85℃：max=0.55 ｜ -40~+125℃：max=0.80 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 32 mA; VCC = 4.5 V",
+    "value": "-40~+85℃：max=0.55 ｜ -40~+125℃：max=0.80 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 32 mA; V<sub>CC</sub> = 4.5 V",
+    "value_html": "<strong>-40~+85℃：max=0.55 ｜ -40~+125℃：max=0.80 V</strong>"
    },
    {
-    "param": "II|input leakage current",
-    "value": "μA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "II input leakage current VI = 5.5 V or GND; VCC = 0 V to 5.5 V",
+    "value": "±1 · ±1 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "II input leakage current V<sub>I</sub> = 5.5 V or GND; V<sub>CC</sub> = 0 V to 5.5 V",
+    "value_html": "<strong>±1 · ±1 · μA</strong>"
    },
    {
-    "param": "IOFF|power-off leakage current",
-    "value": "μA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IOFF power-off leakage current VCC = 0 V; VI or VO = 5.5 V",
+    "value": "±2 · ±2 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "IOFF power-off leakage current V<sub>CC</sub> = 0 V; V<sub>I</sub> or V<sub>O</sub> = 5.5 V",
+    "value_html": "<strong>±2 · ±2 · μA</strong>"
    },
    {
-    "param": "ICC|supply current",
-    "value": "μA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "ICC supply current VI = 5.5 V or GND; IO = 0 A; VCC = 1.65–5.5 V",
+    "value": "4 · 4 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC supply current V<sub>I</sub> = 5.5 V or GND; IO = 0 A; V<sub>CC</sub> = 1.65–5.5 V",
+    "value_html": "<strong>4 · 4 · μA</strong>"
    },
    {
-    "param": "ΔICC|additional supply current",
-    "value": "μA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "ΔICC additional supply current per pin; VCC = 2.3–5.5 V; VI = VCC - 0.6 V; IO = 0 A",
+    "value": "500 · 500 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ΔICC additional supply current per pin; V<sub>CC</sub> = 2.3–5.5 V; V<sub>I</sub> = V<sub>CC</sub> - 0.6 V; IO = 0 A",
+    "value_html": "<strong>500 · 500 · μA</strong>"
    },
    {
-    "param": "CI|input capacitance",
-    "value": "pF",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "CI input capacitance VCC = 3.3 V; VI = GND to VCC",
+    "value": "2.5 pF",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "CI input capacitance V<sub>CC</sub> = 3.3 V; V<sub>I</sub> = GND to V<sub>CC</sub>",
+    "value_html": "<strong>2.5 pF</strong>"
    },
    {
-    "param": "tpd|propagation delay",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay I0, I1 to Y; VCC = 1.65–1.95 V",
+    "value": "6.2 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay I0, I1 to Y; V<sub>CC</sub> = 1.65–1.95 V",
+    "value_html": "<strong>6.2 ns</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay VCC = 2.3–2.7 V",
+    "value": "3.9 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub> = 2.3–2.7 V",
+    "value_html": "<strong>3.9 ns</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay VCC = 3.0–3.6 V",
+    "value": "3.1 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub> = 3.0–3.6 V",
+    "value_html": "<strong>3.1 ns</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay VCC = 4.5–5.5 V",
+    "value": "2.6 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub> = 4.5–5.5 V",
+    "value_html": "<strong>2.6 ns</strong>"
    },
    {
-    "param": "tpd|propagation delay",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay S to Y; VCC = 1.65–1.95 V",
+    "value": "6.2 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay S to Y; V<sub>CC</sub> = 1.65–1.95 V",
+    "value_html": "<strong>6.2 ns</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "CPD|power dissipation capacitance",
-    "value": "pF",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "提取内容",
-    "value": "状态",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "概述 / 特性",
-    "value": "已核（逐字）",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "订购信息 4 个码",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "引脚表 / 功能表",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "绝对最大 + 推荐工作条件",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "静态特性",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "动态特性 tpd / CPD",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "CPD power dissipation capacitance VI = GND to VCC; VCC = 3.3 V [3]",
+    "value": "20 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance V<sub>I</sub> = GND to V<sub>CC</sub>; V<sub>CC</sub> = 3.3 V [3]",
+    "value_html": "<strong>20 pF</strong>"
    }
   ],
   "function_detail": "单路 2 选 1 多路复用器",
@@ -276513,294 +276701,388 @@
   "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf",
   "specs": [
    {
-    "param": "VCC|supply voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VCC supply voltage",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>CC</sub> supply voltage",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
    },
    {
-    "param": "IIK|input clamping current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IIK input clamping current VI < 0 V",
+    "value": "min=-50 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IIK input clamping current V<sub>I</sub> &lt; 0 V",
+    "value_html": "<strong>min=-50 mA</strong>"
    },
    {
-    "param": "VI|input voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VI input voltage [1]",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage [1]",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
    },
    {
-    "param": "IOK|output clamping current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IOK output clamping current VO > VCC or VO < 0 V",
+    "value": "max=±50 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IOK output clamping current V<sub>O</sub> &gt; V<sub>CC</sub> or V<sub>O</sub> &lt; 0 V",
+    "value_html": "<strong>max=±50 mA</strong>"
    },
    {
-    "param": "VO|output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VO output voltage Active mode [1]",
+    "value": "min=-0.5; max=VCC + 0.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Active mode [1]",
+    "value_html": "<strong>min=-0.5; max=V<sub>CC</sub> + 0.5 V</strong>"
    },
    {
-    "param": "VO|output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VO output voltage Power-down mode; VCC = 0 V [1]",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Power-down mode; V<sub>CC</sub> = 0 V [1]",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
    },
    {
-    "param": "IO|output current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IO output current VO = 0 V to VCC",
+    "value": "max=±50 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IO output current V<sub>O</sub> = 0 V to V<sub>CC</sub>",
+    "value_html": "<strong>max=±50 mA</strong>"
    },
    {
-    "param": "ICC|supply current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "ICC supply current",
+    "value": "max=100 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "ICC supply current",
+    "value_html": "<strong>max=100 mA</strong>"
    },
    {
-    "param": "IGND|ground current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IGND ground current",
+    "value": "min=-100 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IGND ground current",
+    "value_html": "<strong>min=-100 mA</strong>"
    },
    {
-    "param": "Ptot|total power dissipation",
-    "value": "mW",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "Ptot total power dissipation Tamb = -40 ℃ to +125 ℃",
+    "value": "max=250 mW",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "Ptot total power dissipation Tamb = -40 ℃ to +125 ℃",
+    "value_html": "<strong>max=250 mW</strong>"
    },
    {
-    "param": "VCC|supply voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VCC supply voltage",
+    "value": "min=1.65; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>CC</sub> supply voltage",
+    "value_html": "<strong>min=1.65; max=5.5 V</strong>"
    },
    {
-    "param": "VI|input voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VI input voltage",
+    "value": "min=0; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage",
+    "value_html": "<strong>min=0; max=5.5 V</strong>"
    },
    {
-    "param": "VO|output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VO output voltage Active mode",
+    "value": "min=0; max=VCC V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Active mode",
+    "value_html": "<strong>min=0; max=V<sub>CC</sub> V</strong>"
    },
    {
-    "param": "VO|output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VO output voltage Power-down mode; VCC = 0 V",
+    "value": "min=0; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Power-down mode; V<sub>CC</sub> = 0 V",
+    "value_html": "<strong>min=0; max=5.5 V</strong>"
    },
    {
-    "param": "Tamb|ambient temperature",
-    "value": "℃",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "Tamb ambient temperature",
+    "value": "min=-40; typ=25; max=125 ℃",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "Tamb ambient temperature",
+    "value_html": "<strong>min=-40; typ=25; max=125 ℃</strong>"
    },
    {
-    "param": "Δt/ΔV|Input transition rise and fall rate",
-    "value": "ns/V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "Δt/ΔV Input transition rise and fall rate VCC = 1.65 V to 2.7 V",
+    "value": "max=20 ns/V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "Δt/ΔV Input transition rise and fall rate V<sub>CC</sub> = 1.65 V to 2.7 V",
+    "value_html": "<strong>max=20 ns/V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns/V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "Δt/ΔV Input transition rise and fall rate VCC = 2.7 V to 5.5 V",
+    "value": "max=10 ns/V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "Δt/ΔV Input transition rise and fall rate V<sub>CC</sub> = 2.7 V to 5.5 V",
+    "value_html": "<strong>max=10 ns/V</strong>"
    },
    {
-    "param": "VIH|HIGH-level input voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIH HIGH-level input voltage VCC = 1.65 V to 1.95 V",
+    "value": "-40~+85℃：min=0.65VCC ｜ -40~+125℃：min=0.65VCC V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IH</sub> HIGH-level input voltage V<sub>CC</sub> = 1.65 V to 1.95 V",
+    "value_html": "<strong>-40~+85℃：min=0.65VCC ｜ -40~+125℃：min=0.65VCC V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIH HIGH-level input voltage VCC = 2.3 V to 2.7 V",
+    "value": "-40~+85℃：min=1.7 ｜ -40~+125℃：min=1.7 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IH</sub> HIGH-level input voltage V<sub>CC</sub> = 2.3 V to 2.7 V",
+    "value_html": "<strong>-40~+85℃：min=1.7 ｜ -40~+125℃：min=1.7 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIH HIGH-level input voltage VCC = 2.7 V to 3.6 V",
+    "value": "-40~+85℃：min=2.0 ｜ -40~+125℃：min=2.0 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IH</sub> HIGH-level input voltage V<sub>CC</sub> = 2.7 V to 3.6 V",
+    "value_html": "<strong>-40~+85℃：min=2.0 ｜ -40~+125℃：min=2.0 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIH HIGH-level input voltage VCC = 4.5 V to 5.5 V",
+    "value": "-40~+85℃：min=0.7VCC ｜ -40~+125℃：min=0.7VCC V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IH</sub> HIGH-level input voltage V<sub>CC</sub> = 4.5 V to 5.5 V",
+    "value_html": "<strong>-40~+85℃：min=0.7VCC ｜ -40~+125℃：min=0.7VCC V</strong>"
    },
    {
-    "param": "VIL|LOW-level input voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIL LOW-level input voltage VCC = 1.65 V to 1.95 V",
+    "value": "-40~+85℃：max=0.35VCC ｜ -40~+125℃：max=0.35VCC V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IL</sub> LOW-level input voltage V<sub>CC</sub> = 1.65 V to 1.95 V",
+    "value_html": "<strong>-40~+85℃：max=0.35VCC ｜ -40~+125℃：max=0.35VCC V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIL LOW-level input voltage VCC = 2.3 V to 2.7 V",
+    "value": "-40~+85℃：max=0.7 ｜ -40~+125℃：max=0.7 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IL</sub> LOW-level input voltage V<sub>CC</sub> = 2.3 V to 2.7 V",
+    "value_html": "<strong>-40~+85℃：max=0.7 ｜ -40~+125℃：max=0.7 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIL LOW-level input voltage VCC = 2.7 V to 3.6 V",
+    "value": "-40~+85℃：max=0.8 ｜ -40~+125℃：max=0.8 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IL</sub> LOW-level input voltage V<sub>CC</sub> = 2.7 V to 3.6 V",
+    "value_html": "<strong>-40~+85℃：max=0.8 ｜ -40~+125℃：max=0.8 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIL LOW-level input voltage VCC = 4.5 V to 5.5 V",
+    "value": "-40~+85℃：max=0.3VCC ｜ -40~+125℃：max=0.3VCC V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IL</sub> LOW-level input voltage V<sub>CC</sub> = 4.5 V to 5.5 V",
+    "value_html": "<strong>-40~+85℃：max=0.3VCC ｜ -40~+125℃：max=0.3VCC V</strong>"
    },
    {
-    "param": "VOH|HIGH-level output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage VI = VIH or VIL; IO = -100μA; VCC = 1.65–5.5 V",
+    "value": "-40~+85℃：min=VCC - 0.1 ｜ -40~+125℃：min=VCC - 0.1 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage V<sub>I</sub> = V<sub>IH</sub> or V<sub>IL</sub>; IO = -100μA; V<sub>CC</sub> = 1.65–5.5 V",
+    "value_html": "<strong>-40~+85℃：min=V<sub>CC</sub> - 0.1 ｜ -40~+125℃：min=V<sub>CC</sub> - 0.1 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -4 mA; VCC = 1.65 V",
+    "value": "-40~+85℃：min=1.2 ｜ -40~+125℃：min=0.95 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -4 mA; V<sub>CC</sub> = 1.65 V",
+    "value_html": "<strong>-40~+85℃：min=1.2 ｜ -40~+125℃：min=0.95 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -8 mA; VCC = 2.3 V",
+    "value": "-40~+85℃：min=1.9 ｜ -40~+125℃：min=1.7 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -8 mA; V<sub>CC</sub> = 2.3 V",
+    "value_html": "<strong>-40~+85℃：min=1.9 ｜ -40~+125℃：min=1.7 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -12 mA; VCC = 2.7 V",
+    "value": "-40~+85℃：min=2.2 ｜ -40~+125℃：min=1.9 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -12 mA; V<sub>CC</sub> = 2.7 V",
+    "value_html": "<strong>-40~+85℃：min=2.2 ｜ -40~+125℃：min=1.9 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -24 mA; VCC = 3.0 V",
+    "value": "-40~+85℃：min=2.3 ｜ -40~+125℃：min=2.0 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -24 mA; V<sub>CC</sub> = 3.0 V",
+    "value_html": "<strong>-40~+85℃：min=2.3 ｜ -40~+125℃：min=2.0 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -32 mA; VCC = 4.5 V",
+    "value": "-40~+85℃：min=3.8 ｜ -40~+125℃：min=3.4 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -32 mA; V<sub>CC</sub> = 4.5 V",
+    "value_html": "<strong>-40~+85℃：min=3.8 ｜ -40~+125℃：min=3.4 V</strong>"
    },
    {
-    "param": "VOL|LOW-level output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage VI = VIH or VIL; IO = 100μA; VCC = 1.65–5.5 V",
+    "value": "-40~+85℃：max=0.10 ｜ -40~+125℃：max=0.10 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage V<sub>I</sub> = V<sub>IH</sub> or V<sub>IL</sub>; IO = 100μA; V<sub>CC</sub> = 1.65–5.5 V",
+    "value_html": "<strong>-40~+85℃：max=0.10 ｜ -40~+125℃：max=0.10 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 4 mA; VCC = 1.65 V",
+    "value": "-40~+85℃：max=0.45 ｜ -40~+125℃：max=0.70 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 4 mA; V<sub>CC</sub> = 1.65 V",
+    "value_html": "<strong>-40~+85℃：max=0.45 ｜ -40~+125℃：max=0.70 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 8 mA; VCC = 2.3 V",
+    "value": "-40~+85℃：max=0.30 ｜ -40~+125℃：max=0.45 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 8 mA; V<sub>CC</sub> = 2.3 V",
+    "value_html": "<strong>-40~+85℃：max=0.30 ｜ -40~+125℃：max=0.45 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 12 mA; VCC = 2.7 V",
+    "value": "-40~+85℃：max=0.40 ｜ -40~+125℃：max=0.60 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 12 mA; V<sub>CC</sub> = 2.7 V",
+    "value_html": "<strong>-40~+85℃：max=0.40 ｜ -40~+125℃：max=0.60 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 24 mA; VCC = 3.0 V",
+    "value": "-40~+85℃：max=0.55 ｜ -40~+125℃：max=0.80 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 24 mA; V<sub>CC</sub> = 3.0 V",
+    "value_html": "<strong>-40~+85℃：max=0.55 ｜ -40~+125℃：max=0.80 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 32 mA; VCC = 4.5 V",
+    "value": "-40~+85℃：max=0.55 ｜ -40~+125℃：max=0.80 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 32 mA; V<sub>CC</sub> = 4.5 V",
+    "value_html": "<strong>-40~+85℃：max=0.55 ｜ -40~+125℃：max=0.80 V</strong>"
    },
    {
-    "param": "II|input leakage current",
-    "value": "μA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "II input leakage current VI = 5.5 V or GND; VCC = 0 V to 5.5 V",
+    "value": "±1 · ±1 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "II input leakage current V<sub>I</sub> = 5.5 V or GND; V<sub>CC</sub> = 0 V to 5.5 V",
+    "value_html": "<strong>±1 · ±1 · μA</strong>"
    },
    {
-    "param": "IOFF|power-off leakage current",
-    "value": "μA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IOFF power-off leakage current VCC = 0 V; VI or VO = 5.5 V",
+    "value": "±2 · ±2 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "IOFF power-off leakage current V<sub>CC</sub> = 0 V; V<sub>I</sub> or V<sub>O</sub> = 5.5 V",
+    "value_html": "<strong>±2 · ±2 · μA</strong>"
    },
    {
-    "param": "ICC|supply current",
-    "value": "μA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "ICC supply current VI = 5.5 V or GND; IO = 0 A; VCC = 1.65–5.5 V",
+    "value": "4 · 4 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC supply current V<sub>I</sub> = 5.5 V or GND; IO = 0 A; V<sub>CC</sub> = 1.65–5.5 V",
+    "value_html": "<strong>4 · 4 · μA</strong>"
    },
    {
-    "param": "ΔICC|additional supply current",
-    "value": "μA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "ΔICC additional supply current per pin; VCC = 2.3–5.5 V; VI = VCC - 0.6 V; IO = 0 A",
+    "value": "500 · 500 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ΔICC additional supply current per pin; V<sub>CC</sub> = 2.3–5.5 V; V<sub>I</sub> = V<sub>CC</sub> - 0.6 V; IO = 0 A",
+    "value_html": "<strong>500 · 500 · μA</strong>"
    },
    {
-    "param": "CI|input capacitance",
-    "value": "pF",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "CI input capacitance VCC = 3.3 V; VI = GND to VCC",
+    "value": "2.5 pF",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "CI input capacitance V<sub>CC</sub> = 3.3 V; V<sub>I</sub> = GND to V<sub>CC</sub>",
+    "value_html": "<strong>2.5 pF</strong>"
    },
    {
-    "param": "tpd|propagation delay",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay I0, I1 to Y; VCC = 1.65–1.95 V",
+    "value": "6.2 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay I0, I1 to Y; V<sub>CC</sub> = 1.65–1.95 V",
+    "value_html": "<strong>6.2 ns</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay VCC = 2.3–2.7 V",
+    "value": "3.9 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub> = 2.3–2.7 V",
+    "value_html": "<strong>3.9 ns</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay VCC = 3.0–3.6 V",
+    "value": "3.1 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub> = 3.0–3.6 V",
+    "value_html": "<strong>3.1 ns</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay VCC = 4.5–5.5 V",
+    "value": "2.6 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub> = 4.5–5.5 V",
+    "value_html": "<strong>2.6 ns</strong>"
    },
    {
-    "param": "tpd|propagation delay",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay S to Y; VCC = 1.65–1.95 V",
+    "value": "6.2 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay S to Y; V<sub>CC</sub> = 1.65–1.95 V",
+    "value_html": "<strong>6.2 ns</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "CPD|power dissipation capacitance",
-    "value": "pF",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "提取内容",
-    "value": "状态",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "概述 / 特性",
-    "value": "已核（逐字）",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "订购信息 4 个码",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "引脚表 / 功能表",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "绝对最大 + 推荐工作条件",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "静态特性",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "动态特性 tpd / CPD",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "CPD power dissipation capacitance VI = GND to VCC; VCC = 3.3 V [3]",
+    "value": "20 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance V<sub>I</sub> = GND to V<sub>CC</sub>; V<sub>CC</sub> = 3.3 V [3]",
+    "value_html": "<strong>20 pF</strong>"
    }
   ],
   "function_detail": "单路 2 选 1 多路复用器",
@@ -276826,294 +277108,388 @@
   "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf",
   "specs": [
    {
-    "param": "VCC|supply voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VCC supply voltage",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>CC</sub> supply voltage",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
    },
    {
-    "param": "IIK|input clamping current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IIK input clamping current VI < 0 V",
+    "value": "min=-50 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IIK input clamping current V<sub>I</sub> &lt; 0 V",
+    "value_html": "<strong>min=-50 mA</strong>"
    },
    {
-    "param": "VI|input voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VI input voltage [1]",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage [1]",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
    },
    {
-    "param": "IOK|output clamping current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IOK output clamping current VO > VCC or VO < 0 V",
+    "value": "max=±50 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IOK output clamping current V<sub>O</sub> &gt; V<sub>CC</sub> or V<sub>O</sub> &lt; 0 V",
+    "value_html": "<strong>max=±50 mA</strong>"
    },
    {
-    "param": "VO|output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VO output voltage Active mode [1]",
+    "value": "min=-0.5; max=VCC + 0.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Active mode [1]",
+    "value_html": "<strong>min=-0.5; max=V<sub>CC</sub> + 0.5 V</strong>"
    },
    {
-    "param": "VO|output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VO output voltage Power-down mode; VCC = 0 V [1]",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Power-down mode; V<sub>CC</sub> = 0 V [1]",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
    },
    {
-    "param": "IO|output current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IO output current VO = 0 V to VCC",
+    "value": "max=±50 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IO output current V<sub>O</sub> = 0 V to V<sub>CC</sub>",
+    "value_html": "<strong>max=±50 mA</strong>"
    },
    {
-    "param": "ICC|supply current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "ICC supply current",
+    "value": "max=100 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "ICC supply current",
+    "value_html": "<strong>max=100 mA</strong>"
    },
    {
-    "param": "IGND|ground current",
-    "value": "mA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IGND ground current",
+    "value": "min=-100 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IGND ground current",
+    "value_html": "<strong>min=-100 mA</strong>"
    },
    {
-    "param": "Ptot|total power dissipation",
-    "value": "mW",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "Ptot total power dissipation Tamb = -40 ℃ to +125 ℃",
+    "value": "max=250 mW",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "Ptot total power dissipation Tamb = -40 ℃ to +125 ℃",
+    "value_html": "<strong>max=250 mW</strong>"
    },
    {
-    "param": "VCC|supply voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VCC supply voltage",
+    "value": "min=1.65; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>CC</sub> supply voltage",
+    "value_html": "<strong>min=1.65; max=5.5 V</strong>"
    },
    {
-    "param": "VI|input voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VI input voltage",
+    "value": "min=0; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage",
+    "value_html": "<strong>min=0; max=5.5 V</strong>"
    },
    {
-    "param": "VO|output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VO output voltage Active mode",
+    "value": "min=0; max=VCC V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Active mode",
+    "value_html": "<strong>min=0; max=V<sub>CC</sub> V</strong>"
    },
    {
-    "param": "VO|output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VO output voltage Power-down mode; VCC = 0 V",
+    "value": "min=0; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Power-down mode; V<sub>CC</sub> = 0 V",
+    "value_html": "<strong>min=0; max=5.5 V</strong>"
    },
    {
-    "param": "Tamb|ambient temperature",
-    "value": "℃",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "Tamb ambient temperature",
+    "value": "min=-40; typ=25; max=125 ℃",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "Tamb ambient temperature",
+    "value_html": "<strong>min=-40; typ=25; max=125 ℃</strong>"
    },
    {
-    "param": "Δt/ΔV|Input transition rise and fall rate",
-    "value": "ns/V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "Δt/ΔV Input transition rise and fall rate VCC = 1.65 V to 2.7 V",
+    "value": "max=20 ns/V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "Δt/ΔV Input transition rise and fall rate V<sub>CC</sub> = 1.65 V to 2.7 V",
+    "value_html": "<strong>max=20 ns/V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns/V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "Δt/ΔV Input transition rise and fall rate VCC = 2.7 V to 5.5 V",
+    "value": "max=10 ns/V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "Δt/ΔV Input transition rise and fall rate V<sub>CC</sub> = 2.7 V to 5.5 V",
+    "value_html": "<strong>max=10 ns/V</strong>"
    },
    {
-    "param": "VIH|HIGH-level input voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIH HIGH-level input voltage VCC = 1.65 V to 1.95 V",
+    "value": "-40~+85℃：min=0.65VCC ｜ -40~+125℃：min=0.65VCC V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IH</sub> HIGH-level input voltage V<sub>CC</sub> = 1.65 V to 1.95 V",
+    "value_html": "<strong>-40~+85℃：min=0.65VCC ｜ -40~+125℃：min=0.65VCC V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIH HIGH-level input voltage VCC = 2.3 V to 2.7 V",
+    "value": "-40~+85℃：min=1.7 ｜ -40~+125℃：min=1.7 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IH</sub> HIGH-level input voltage V<sub>CC</sub> = 2.3 V to 2.7 V",
+    "value_html": "<strong>-40~+85℃：min=1.7 ｜ -40~+125℃：min=1.7 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIH HIGH-level input voltage VCC = 2.7 V to 3.6 V",
+    "value": "-40~+85℃：min=2.0 ｜ -40~+125℃：min=2.0 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IH</sub> HIGH-level input voltage V<sub>CC</sub> = 2.7 V to 3.6 V",
+    "value_html": "<strong>-40~+85℃：min=2.0 ｜ -40~+125℃：min=2.0 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIH HIGH-level input voltage VCC = 4.5 V to 5.5 V",
+    "value": "-40~+85℃：min=0.7VCC ｜ -40~+125℃：min=0.7VCC V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IH</sub> HIGH-level input voltage V<sub>CC</sub> = 4.5 V to 5.5 V",
+    "value_html": "<strong>-40~+85℃：min=0.7VCC ｜ -40~+125℃：min=0.7VCC V</strong>"
    },
    {
-    "param": "VIL|LOW-level input voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIL LOW-level input voltage VCC = 1.65 V to 1.95 V",
+    "value": "-40~+85℃：max=0.35VCC ｜ -40~+125℃：max=0.35VCC V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IL</sub> LOW-level input voltage V<sub>CC</sub> = 1.65 V to 1.95 V",
+    "value_html": "<strong>-40~+85℃：max=0.35VCC ｜ -40~+125℃：max=0.35VCC V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIL LOW-level input voltage VCC = 2.3 V to 2.7 V",
+    "value": "-40~+85℃：max=0.7 ｜ -40~+125℃：max=0.7 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IL</sub> LOW-level input voltage V<sub>CC</sub> = 2.3 V to 2.7 V",
+    "value_html": "<strong>-40~+85℃：max=0.7 ｜ -40~+125℃：max=0.7 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIL LOW-level input voltage VCC = 2.7 V to 3.6 V",
+    "value": "-40~+85℃：max=0.8 ｜ -40~+125℃：max=0.8 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IL</sub> LOW-level input voltage V<sub>CC</sub> = 2.7 V to 3.6 V",
+    "value_html": "<strong>-40~+85℃：max=0.8 ｜ -40~+125℃：max=0.8 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VIL LOW-level input voltage VCC = 4.5 V to 5.5 V",
+    "value": "-40~+85℃：max=0.3VCC ｜ -40~+125℃：max=0.3VCC V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IL</sub> LOW-level input voltage V<sub>CC</sub> = 4.5 V to 5.5 V",
+    "value_html": "<strong>-40~+85℃：max=0.3VCC ｜ -40~+125℃：max=0.3VCC V</strong>"
    },
    {
-    "param": "VOH|HIGH-level output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage VI = VIH or VIL; IO = -100μA; VCC = 1.65–5.5 V",
+    "value": "-40~+85℃：min=VCC - 0.1 ｜ -40~+125℃：min=VCC - 0.1 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage V<sub>I</sub> = V<sub>IH</sub> or V<sub>IL</sub>; IO = -100μA; V<sub>CC</sub> = 1.65–5.5 V",
+    "value_html": "<strong>-40~+85℃：min=V<sub>CC</sub> - 0.1 ｜ -40~+125℃：min=V<sub>CC</sub> - 0.1 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -4 mA; VCC = 1.65 V",
+    "value": "-40~+85℃：min=1.2 ｜ -40~+125℃：min=0.95 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -4 mA; V<sub>CC</sub> = 1.65 V",
+    "value_html": "<strong>-40~+85℃：min=1.2 ｜ -40~+125℃：min=0.95 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -8 mA; VCC = 2.3 V",
+    "value": "-40~+85℃：min=1.9 ｜ -40~+125℃：min=1.7 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -8 mA; V<sub>CC</sub> = 2.3 V",
+    "value_html": "<strong>-40~+85℃：min=1.9 ｜ -40~+125℃：min=1.7 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -12 mA; VCC = 2.7 V",
+    "value": "-40~+85℃：min=2.2 ｜ -40~+125℃：min=1.9 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -12 mA; V<sub>CC</sub> = 2.7 V",
+    "value_html": "<strong>-40~+85℃：min=2.2 ｜ -40~+125℃：min=1.9 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -24 mA; VCC = 3.0 V",
+    "value": "-40~+85℃：min=2.3 ｜ -40~+125℃：min=2.0 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -24 mA; V<sub>CC</sub> = 3.0 V",
+    "value_html": "<strong>-40~+85℃：min=2.3 ｜ -40~+125℃：min=2.0 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOH HIGH-level output voltage IO = -32 mA; VCC = 4.5 V",
+    "value": "-40~+85℃：min=3.8 ｜ -40~+125℃：min=3.4 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage IO = -32 mA; V<sub>CC</sub> = 4.5 V",
+    "value_html": "<strong>-40~+85℃：min=3.8 ｜ -40~+125℃：min=3.4 V</strong>"
    },
    {
-    "param": "VOL|LOW-level output voltage",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage VI = VIH or VIL; IO = 100μA; VCC = 1.65–5.5 V",
+    "value": "-40~+85℃：max=0.10 ｜ -40~+125℃：max=0.10 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage V<sub>I</sub> = V<sub>IH</sub> or V<sub>IL</sub>; IO = 100μA; V<sub>CC</sub> = 1.65–5.5 V",
+    "value_html": "<strong>-40~+85℃：max=0.10 ｜ -40~+125℃：max=0.10 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 4 mA; VCC = 1.65 V",
+    "value": "-40~+85℃：max=0.45 ｜ -40~+125℃：max=0.70 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 4 mA; V<sub>CC</sub> = 1.65 V",
+    "value_html": "<strong>-40~+85℃：max=0.45 ｜ -40~+125℃：max=0.70 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 8 mA; VCC = 2.3 V",
+    "value": "-40~+85℃：max=0.30 ｜ -40~+125℃：max=0.45 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 8 mA; V<sub>CC</sub> = 2.3 V",
+    "value_html": "<strong>-40~+85℃：max=0.30 ｜ -40~+125℃：max=0.45 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 12 mA; VCC = 2.7 V",
+    "value": "-40~+85℃：max=0.40 ｜ -40~+125℃：max=0.60 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 12 mA; V<sub>CC</sub> = 2.7 V",
+    "value_html": "<strong>-40~+85℃：max=0.40 ｜ -40~+125℃：max=0.60 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 24 mA; VCC = 3.0 V",
+    "value": "-40~+85℃：max=0.55 ｜ -40~+125℃：max=0.80 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 24 mA; V<sub>CC</sub> = 3.0 V",
+    "value_html": "<strong>-40~+85℃：max=0.55 ｜ -40~+125℃：max=0.80 V</strong>"
    },
    {
-    "param": "—|—",
-    "value": "V",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "VOL LOW-level output voltage IO = 32 mA; VCC = 4.5 V",
+    "value": "-40~+85℃：max=0.55 ｜ -40~+125℃：max=0.80 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage IO = 32 mA; V<sub>CC</sub> = 4.5 V",
+    "value_html": "<strong>-40~+85℃：max=0.55 ｜ -40~+125℃：max=0.80 V</strong>"
    },
    {
-    "param": "II|input leakage current",
-    "value": "μA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "II input leakage current VI = 5.5 V or GND; VCC = 0 V to 5.5 V",
+    "value": "±1 · ±1 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "II input leakage current V<sub>I</sub> = 5.5 V or GND; V<sub>CC</sub> = 0 V to 5.5 V",
+    "value_html": "<strong>±1 · ±1 · μA</strong>"
    },
    {
-    "param": "IOFF|power-off leakage current",
-    "value": "μA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "IOFF power-off leakage current VCC = 0 V; VI or VO = 5.5 V",
+    "value": "±2 · ±2 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "IOFF power-off leakage current V<sub>CC</sub> = 0 V; V<sub>I</sub> or V<sub>O</sub> = 5.5 V",
+    "value_html": "<strong>±2 · ±2 · μA</strong>"
    },
    {
-    "param": "ICC|supply current",
-    "value": "μA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "ICC supply current VI = 5.5 V or GND; IO = 0 A; VCC = 1.65–5.5 V",
+    "value": "4 · 4 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC supply current V<sub>I</sub> = 5.5 V or GND; IO = 0 A; V<sub>CC</sub> = 1.65–5.5 V",
+    "value_html": "<strong>4 · 4 · μA</strong>"
    },
    {
-    "param": "ΔICC|additional supply current",
-    "value": "μA",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "ΔICC additional supply current per pin; VCC = 2.3–5.5 V; VI = VCC - 0.6 V; IO = 0 A",
+    "value": "500 · 500 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ΔICC additional supply current per pin; V<sub>CC</sub> = 2.3–5.5 V; V<sub>I</sub> = V<sub>CC</sub> - 0.6 V; IO = 0 A",
+    "value_html": "<strong>500 · 500 · μA</strong>"
    },
    {
-    "param": "CI|input capacitance",
-    "value": "pF",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "CI input capacitance VCC = 3.3 V; VI = GND to VCC",
+    "value": "2.5 pF",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "CI input capacitance V<sub>CC</sub> = 3.3 V; V<sub>I</sub> = GND to V<sub>CC</sub>",
+    "value_html": "<strong>2.5 pF</strong>"
    },
    {
-    "param": "tpd|propagation delay",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay I0, I1 to Y; VCC = 1.65–1.95 V",
+    "value": "6.2 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay I0, I1 to Y; V<sub>CC</sub> = 1.65–1.95 V",
+    "value_html": "<strong>6.2 ns</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay VCC = 2.3–2.7 V",
+    "value": "3.9 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub> = 2.3–2.7 V",
+    "value_html": "<strong>3.9 ns</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay VCC = 3.0–3.6 V",
+    "value": "3.1 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub> = 3.0–3.6 V",
+    "value_html": "<strong>3.1 ns</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay VCC = 4.5–5.5 V",
+    "value": "2.6 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub> = 4.5–5.5 V",
+    "value_html": "<strong>2.6 ns</strong>"
    },
    {
-    "param": "tpd|propagation delay",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "tpd propagation delay S to Y; VCC = 1.65–1.95 V",
+    "value": "6.2 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay S to Y; V<sub>CC</sub> = 1.65–1.95 V",
+    "value_html": "<strong>6.2 ns</strong>"
    },
    {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "—|—",
-    "value": "ns",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "CPD|power dissipation capacitance",
-    "value": "pF",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "提取内容",
-    "value": "状态",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "概述 / 特性",
-    "value": "已核（逐字）",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "订购信息 4 个码",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "引脚表 / 功能表",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "绝对最大 + 推荐工作条件",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "静态特性",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
-   },
-   {
-    "param": "动态特性 tpd / CPD",
-    "value": "已核",
-    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+    "param": "CPD power dissipation capacitance VI = GND to VCC; VCC = 3.3 V [3]",
+    "value": "20 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance V<sub>I</sub> = GND to V<sub>CC</sub>; V<sub>CC</sub> = 3.3 V [3]",
+    "value_html": "<strong>20 pF</strong>"
    }
   ],
   "function_detail": "单路 2 选 1 多路复用器",

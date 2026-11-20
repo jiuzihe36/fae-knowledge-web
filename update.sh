@@ -127,8 +127,17 @@ fi
 echo ""
 echo "🧱 Step 1.8: 参数分块（index.json + specs/chunk-*.json）+ 对账门禁..."
 if [ -f "$DIR/scripts/build_chunks.py" ]; then
-  python3 "$DIR/scripts/build_chunks.py" 2>&1 | tail -3 || { echo "❌ 分块构建失败，已中止部署（数据未发布）"; exit 1; }
-  python3 "$DIR/scripts/build_chunks.py" --check 2>&1 | tail -2 || { echo "❌ 分块校验失败，已中止部署"; exit 1; }
+  # 2026-11-20 修：原先 `cmd | tail -3 || exit 1` 的退出码取的是 tail（永远 0），门禁形同虚设
+  if ! python3 "$DIR/scripts/build_chunks.py" > /tmp/xx_build_chunks.log 2>&1; then
+    tail -6 /tmp/xx_build_chunks.log
+    echo "❌ 分块构建失败，已中止部署（数据未发布）"; exit 1
+  fi
+  tail -3 /tmp/xx_build_chunks.log
+  if ! python3 "$DIR/scripts/build_chunks.py" --check > /tmp/xx_check_chunks.log 2>&1; then
+    tail -6 /tmp/xx_check_chunks.log
+    echo "❌ 分块校验失败，已中止部署"; exit 1
+  fi
+  tail -2 /tmp/xx_check_chunks.log
 else
   echo "  (无 build_chunks.py — 跳过)"
 fi
