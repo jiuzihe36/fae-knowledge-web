@@ -275869,5 +275869,1257 @@
   "function_detail": "六路缓冲器（施密特输入）",
   "ds_ver": "V1.0",
   "ds_date": "2025-07-29"
+ },
+ {
+  "id": 20662,
+  "model": "EM74LVC1G157GV",
+  "family": "逻辑",
+  "series": "74LVC",
+  "function": "多路复用器",
+  "description": "Single 2-input multiplexer",
+  "package": "SOT23-6L",
+  "package_size": "body 2.92 mm × 1.6 mm; 1.25 mm (Max) height",
+  "voltage": "1.65 V to 5.5 V",
+  "pin_image": null,
+  "logic_type": "CMOS",
+  "temp_range": "-40 °C to +125 °C",
+  "source_document_id": null,
+  "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf",
+  "specs": [
+   {
+    "param": "VCC|supply voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IIK|input clamping current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VI|input voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IOK|output clamping current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VO|output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VO|output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IO|output current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "ICC|supply current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IGND|ground current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "Ptot|total power dissipation",
+    "value": "mW",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VCC|supply voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VI|input voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VO|output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VO|output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "Tamb|ambient temperature",
+    "value": "℃",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "Δt/ΔV|Input transition rise and fall rate",
+    "value": "ns/V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns/V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VIH|HIGH-level input voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VIL|LOW-level input voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VOH|HIGH-level output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VOL|LOW-level output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "II|input leakage current",
+    "value": "μA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IOFF|power-off leakage current",
+    "value": "μA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "ICC|supply current",
+    "value": "μA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "ΔICC|additional supply current",
+    "value": "μA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "CI|input capacitance",
+    "value": "pF",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "tpd|propagation delay",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "tpd|propagation delay",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "CPD|power dissipation capacitance",
+    "value": "pF",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "提取内容",
+    "value": "状态",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "概述 / 特性",
+    "value": "已核（逐字）",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "订购信息 4 个码",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "引脚表 / 功能表",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "绝对最大 + 推荐工作条件",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "静态特性",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "动态特性 tpd / CPD",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   }
+  ],
+  "function_detail": "单路 2 选 1 多路复用器",
+  "applications": "地址译码与片选",
+  "applications_domains": [
+   "地址译码与片选"
+  ]
+ },
+ {
+  "id": 20664,
+  "model": "EM74LVC1G157GW",
+  "family": "逻辑",
+  "series": "74LVC",
+  "function": "多路复用器",
+  "description": "Single 2-input multiplexer",
+  "package": "SOT363",
+  "package_size": "body 2.1 mm × 1.25 mm; 1.1 mm (Max) height",
+  "voltage": "1.65 V to 5.5 V",
+  "pin_image": null,
+  "logic_type": "CMOS",
+  "temp_range": "-40 °C to +125 °C",
+  "source_document_id": null,
+  "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf",
+  "specs": [
+   {
+    "param": "VCC|supply voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IIK|input clamping current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VI|input voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IOK|output clamping current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VO|output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VO|output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IO|output current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "ICC|supply current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IGND|ground current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "Ptot|total power dissipation",
+    "value": "mW",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VCC|supply voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VI|input voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VO|output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VO|output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "Tamb|ambient temperature",
+    "value": "℃",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "Δt/ΔV|Input transition rise and fall rate",
+    "value": "ns/V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns/V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VIH|HIGH-level input voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VIL|LOW-level input voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VOH|HIGH-level output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VOL|LOW-level output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "II|input leakage current",
+    "value": "μA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IOFF|power-off leakage current",
+    "value": "μA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "ICC|supply current",
+    "value": "μA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "ΔICC|additional supply current",
+    "value": "μA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "CI|input capacitance",
+    "value": "pF",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "tpd|propagation delay",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "tpd|propagation delay",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "CPD|power dissipation capacitance",
+    "value": "pF",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "提取内容",
+    "value": "状态",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "概述 / 特性",
+    "value": "已核（逐字）",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "订购信息 4 个码",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "引脚表 / 功能表",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "绝对最大 + 推荐工作条件",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "静态特性",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "动态特性 tpd / CPD",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   }
+  ],
+  "function_detail": "单路 2 选 1 多路复用器",
+  "applications": "地址译码与片选",
+  "applications_domains": [
+   "地址译码与片选"
+  ]
+ },
+ {
+  "id": 20666,
+  "model": "EM74LVC1G157GS",
+  "family": "逻辑",
+  "series": "74LVC",
+  "function": "多路复用器",
+  "description": "Single 2-input multiplexer",
+  "package": "DFN1x1-6L",
+  "package_size": "body 1 mm × 1 mm; 0.42 mm (Max) height",
+  "voltage": "1.65 V to 5.5 V",
+  "pin_image": null,
+  "logic_type": "CMOS",
+  "temp_range": "-40 °C to +125 °C",
+  "source_document_id": null,
+  "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf",
+  "specs": [
+   {
+    "param": "VCC|supply voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IIK|input clamping current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VI|input voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IOK|output clamping current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VO|output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VO|output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IO|output current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "ICC|supply current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IGND|ground current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "Ptot|total power dissipation",
+    "value": "mW",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VCC|supply voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VI|input voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VO|output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VO|output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "Tamb|ambient temperature",
+    "value": "℃",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "Δt/ΔV|Input transition rise and fall rate",
+    "value": "ns/V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns/V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VIH|HIGH-level input voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VIL|LOW-level input voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VOH|HIGH-level output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VOL|LOW-level output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "II|input leakage current",
+    "value": "μA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IOFF|power-off leakage current",
+    "value": "μA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "ICC|supply current",
+    "value": "μA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "ΔICC|additional supply current",
+    "value": "μA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "CI|input capacitance",
+    "value": "pF",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "tpd|propagation delay",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "tpd|propagation delay",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "CPD|power dissipation capacitance",
+    "value": "pF",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "提取内容",
+    "value": "状态",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "概述 / 特性",
+    "value": "已核（逐字）",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "订购信息 4 个码",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "引脚表 / 功能表",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "绝对最大 + 推荐工作条件",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "静态特性",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "动态特性 tpd / CPD",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   }
+  ],
+  "function_detail": "单路 2 选 1 多路复用器",
+  "applications": "地址译码与片选",
+  "applications_domains": [
+   "地址译码与片选"
+  ]
+ },
+ {
+  "id": 20668,
+  "model": "EM74LVC1G157GM",
+  "family": "逻辑",
+  "series": "74LVC",
+  "function": "多路复用器",
+  "description": "Single 2-input multiplexer",
+  "package": "DFN1x1.45-6L",
+  "package_size": "body 1.45 mm × 1 mm; 0.6 mm (Max) height",
+  "voltage": "1.65 V to 5.5 V",
+  "pin_image": null,
+  "logic_type": "CMOS",
+  "temp_range": "-40 °C to +125 °C",
+  "source_document_id": null,
+  "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf",
+  "specs": [
+   {
+    "param": "VCC|supply voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IIK|input clamping current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VI|input voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IOK|output clamping current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VO|output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VO|output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IO|output current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "ICC|supply current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IGND|ground current",
+    "value": "mA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "Ptot|total power dissipation",
+    "value": "mW",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VCC|supply voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VI|input voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VO|output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VO|output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "Tamb|ambient temperature",
+    "value": "℃",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "Δt/ΔV|Input transition rise and fall rate",
+    "value": "ns/V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns/V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VIH|HIGH-level input voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VIL|LOW-level input voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VOH|HIGH-level output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "VOL|LOW-level output voltage",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "V",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "II|input leakage current",
+    "value": "μA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "IOFF|power-off leakage current",
+    "value": "μA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "ICC|supply current",
+    "value": "μA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "ΔICC|additional supply current",
+    "value": "μA",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "CI|input capacitance",
+    "value": "pF",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "tpd|propagation delay",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "tpd|propagation delay",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "—|—",
+    "value": "ns",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "CPD|power dissipation capacitance",
+    "value": "pF",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "提取内容",
+    "value": "状态",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "概述 / 特性",
+    "value": "已核（逐字）",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "订购信息 4 个码",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "引脚表 / 功能表",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "绝对最大 + 推荐工作条件",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "静态特性",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   },
+   {
+    "param": "动态特性 tpd / CPD",
+    "value": "已核",
+    "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf"
+   }
+  ],
+  "function_detail": "单路 2 选 1 多路复用器",
+  "applications": "地址译码与片选",
+  "applications_domains": [
+   "地址译码与片选"
+  ]
  }
 ]

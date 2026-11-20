@@ -84,12 +84,25 @@ def main():
             continue
 
         family, series = get_info(rn)
-        slug = sl.replace(".pdf", "").lower().replace("_", "-")
+        # 2026-11-20 修：slug 原先直接用 spec 文件名（em74lvc1g157-product-ds-v0-1），
+        # 与实体页命名（em74lvc1g157.md）对不上 → parse_entity_specs 永远返回空。
+        # 改成按候选依次试探，命中实体页即用。
+        _cands = [rn.split("_")[0].lower(),
+                  sl.replace(".pdf", "").lower().replace("_", "-")]
+        _cands += [str(x).lower() for x in pns]
+        slug = next((c for c in _cands if (ENTITIES_DIR / f"{c}.md").exists()), _cands[0])
         specs = parse_entity_specs(slug)
         
         # 交叉组合 part_numbers × packages
         models_pkgs = []
-        if pns and pkgs:
+        pairs = rd.get("ordering_pairs")  # 2026-11-20：订购表一一对应时优先用它，避免 4×4 笛卡尔积
+        if isinstance(pairs, list) and pairs:
+            for it in pairs:
+                pn = (it or {}).get("pn") or ""
+                pkg = (it or {}).get("pkg") or "未知"
+                if pn:
+                    models_pkgs.append((pn, pkg))
+        elif pns and pkgs:
             for pn in pns:
                 for pkg in pkgs:
                     models_pkgs.append((pn, pkg))
