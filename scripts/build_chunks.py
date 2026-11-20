@@ -100,6 +100,9 @@ def product_line(series) -> str:
 
 def product_status(rec: dict) -> str:
     """与 unified.js selStatus() 同口径：规格书名含 Draft/Drft 即未量产。"""
+    st = str(rec.get("status") or "").strip()
+    if st:
+        return "Draft" if ("draft" in st.lower() or "未量产" in st) else "正式版"
     return "Draft" if re.search(r"draft|drft", str(rec.get("source_label") or ""), re.I) else "正式版"
 
 

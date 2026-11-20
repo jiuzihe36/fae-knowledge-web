@@ -1008,6 +1008,9 @@
 
   /* 产品状态：与「封装与可靠性」页同口径 —— 规格书文件名含 Draft/Drft 即未量产 */
   function selStatus(p) {
+    /* 显式 status 优先（用于源文件名不含 Draft 但内容确为 Draft 的料，如 EM74LVC1G157） */
+    var st = String((p && p.status) || "").trim();
+    if (st) return (/draft|drft/i.test(st) || st.indexOf("未量产") >= 0) ? "Draft" : "正式版";
     return /draft|drft/i.test(String((p && p.source_label) || "")) ? "Draft" : "正式版";
   }
 

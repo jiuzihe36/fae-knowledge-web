@@ -276275,7 +276275,8 @@
   "applications": "地址译码与片选",
   "applications_domains": [
    "地址译码与片选"
-  ]
+  ],
+  "status": "Draft（未量产）"
  },
  {
   "id": 20664,
@@ -276682,7 +276683,8 @@
   "applications": "地址译码与片选",
   "applications_domains": [
    "地址译码与片选"
-  ]
+  ],
+  "status": "Draft（未量产）"
  },
  {
   "id": 20666,
@@ -277089,7 +277091,8 @@
   "applications": "地址译码与片选",
   "applications_domains": [
    "地址译码与片选"
-  ]
+  ],
+  "status": "Draft（未量产）"
  },
  {
   "id": 20668,
@@ -277496,6 +277499,7 @@
   "applications": "地址译码与片选",
   "applications_domains": [
    "地址译码与片选"
-  ]
+  ],
+  "status": "Draft（未量产）"
  }
 ]

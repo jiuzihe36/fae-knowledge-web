@@ -199,6 +199,9 @@ by_series = defaultdict(lambda: {'n': 0, 'temp': Counter(), 'pkg': Counter()})
 def _is_draft(p):
     """产品状态按源规格书判定：文件名含 Draft/Drft → 未量产；其余正式版。
     （products 里的 status 字段历史为空，页面曾整块显示「未标注」）"""
+    st = (p.get('status') or '').strip()
+    if st:
+        return ('draft' in st.lower()) or ('未量产' in st)
     return bool(re.search(r'draft|drft', p.get('source_label') or '', re.I))
 
 def _product_line(p):
