@@ -170,6 +170,17 @@ else:
     print("  （版本戳已是最新，无变化）")
 PY
 
+# 规格书链接门禁：products.json 引用的每份 PDF 必须真的在 datasheets/。
+# 缺文件时 Cloudflare Pages 的 SPA 回退会返回首页 HTML → 「查看」跳首页、「下载」存成
+# index.html 改名 .pdf，用户看到「PDF 损坏打不开」。部署前硬拦，别再靠人眼发现。
+echo ""
+echo "🔗 Step 1.9: 规格书链接门禁..."
+if [ -f "$DIR/scripts/check_ds_links.py" ]; then
+  python3 "$DIR/scripts/check_ds_links.py" || { echo "❌ 规格书链接缺失 — 已中止部署（把 PDF 补进 datasheets/ 后重跑）"; exit 1; }
+else
+  echo "  (无 check_ds_links.py — 跳过门禁)"
+fi
+
 echo ""
 echo "📤 Step 2: 提交并推送 GitHub + 部署 Cloudflare (双端)..."
 bash "$DIR/scripts/deploy.sh"

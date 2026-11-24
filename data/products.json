@@ -275880,10 +275880,10 @@
   "package": "SOT23-6L",
   "package_size": "body 2.92 mm × 1.6 mm; 1.25 mm (Max) height",
   "voltage": "1.65 V to 5.5 V",
-  "pin_image": null,
+  "pin_image": "./pins_webp/208.webp",
   "logic_type": "CMOS",
   "temp_range": "-40 °C to +125 °C",
-  "source_document_id": null,
+  "source_document_id": 208,
   "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf",
   "specs": [
    {
@@ -276276,7 +276276,9 @@
   "applications_domains": [
    "地址译码与片选"
   ],
-  "status": "Draft（未量产）"
+  "status": "Draft（未量产）",
+  "ds_ver": "V0.1",
+  "ds_date": "2026-06-24"
  },
  {
   "id": 20664,
@@ -276288,10 +276290,10 @@
   "package": "SOT363",
   "package_size": "body 2.1 mm × 1.25 mm; 1.1 mm (Max) height",
   "voltage": "1.65 V to 5.5 V",
-  "pin_image": null,
+  "pin_image": "./pins_webp/208.webp",
   "logic_type": "CMOS",
   "temp_range": "-40 °C to +125 °C",
-  "source_document_id": null,
+  "source_document_id": 208,
   "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf",
   "specs": [
    {
@@ -276684,7 +276686,9 @@
   "applications_domains": [
    "地址译码与片选"
   ],
-  "status": "Draft（未量产）"
+  "status": "Draft（未量产）",
+  "ds_ver": "V0.1",
+  "ds_date": "2026-06-24"
  },
  {
   "id": 20666,
@@ -276696,10 +276700,10 @@
   "package": "DFN1x1-6L",
   "package_size": "body 1 mm × 1 mm; 0.42 mm (Max) height",
   "voltage": "1.65 V to 5.5 V",
-  "pin_image": null,
+  "pin_image": "./pins_webp/208.webp",
   "logic_type": "CMOS",
   "temp_range": "-40 °C to +125 °C",
-  "source_document_id": null,
+  "source_document_id": 208,
   "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf",
   "specs": [
    {
@@ -277092,7 +277096,9 @@
   "applications_domains": [
    "地址译码与片选"
   ],
-  "status": "Draft（未量产）"
+  "status": "Draft（未量产）",
+  "ds_ver": "V0.1",
+  "ds_date": "2026-06-24"
  },
  {
   "id": 20668,
@@ -277104,10 +277110,10 @@
   "package": "DFN1x1.45-6L",
   "package_size": "body 1.45 mm × 1 mm; 0.6 mm (Max) height",
   "voltage": "1.65 V to 5.5 V",
-  "pin_image": null,
+  "pin_image": "./pins_webp/208.webp",
   "logic_type": "CMOS",
   "temp_range": "-40 °C to +125 °C",
-  "source_document_id": null,
+  "source_document_id": 208,
   "source_label": "EM74LVC1G157_Product_DS_V0.1.pdf",
   "specs": [
    {
@@ -277500,6 +277506,2284 @@
   "applications_domains": [
    "地址译码与片选"
   ],
-  "status": "Draft（未量产）"
+  "status": "Draft（未量产）",
+  "ds_ver": "V0.1",
+  "ds_date": "2026-06-24"
+ },
+ {
+  "id": 20669,
+  "model": "EXB0102DC",
+  "family": "逻辑芯片",
+  "series": "EXB",
+  "function": "电平转换收发器",
+  "description": "2 位双向电平转换收发器（自动方向）",
+  "package": "VSSOP-8L",
+  "package_size": "2.3×2.0 mm；1 mm (Max) height",
+  "voltage": "VCC(A) 1.2–3.6 V / VCC(B) 1.65–5.5 V",
+  "pin_image": "./pins_webp/207.webp",
+  "logic_type": "—",
+  "temp_range": "-40 °C to +125 °C",
+  "source_document_id": 207,
+  "source_label": "EXB0102_Draft_DS_V0.1.pdf",
+  "specs": [
+   {
+    "param": "VCC(A) supply voltage A",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>CC</sub>(A) supply voltage A",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
+   },
+   {
+    "param": "VCC(B) supply voltage B",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>CC</sub>(B) supply voltage B",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
+   },
+   {
+    "param": "VI input voltage OE [1]",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage OE [1]",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
+   },
+   {
+    "param": "VI input voltage An, Bn; Power-down or 3-state mode [1]",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage An, Bn; Power-down or 3-state mode [1]",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
+   },
+   {
+    "param": "VI input voltage An, Bn; Active mode [1] [2] [3]",
+    "value": "min=-0.5; max=VCCI+0.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage An, Bn; Active mode [1] [2] [3]",
+    "value_html": "<strong>min=-0.5; max=VCCI+0.5 V</strong>"
+   },
+   {
+    "param": "VO output voltage An, Bn; Power-down or 3-state mode [1]",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage An, Bn; Power-down or 3-state mode [1]",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
+   },
+   {
+    "param": "VO output voltage An, Bn; Active mode [1] [3] [4]",
+    "value": "min=-0.5; max=VCCO+0.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage An, Bn; Active mode [1] [3] [4]",
+    "value_html": "<strong>min=-0.5; max=VCCO+0.5 V</strong>"
+   },
+   {
+    "param": "IIK input clamping current VI < 0 V",
+    "value": "min=-50 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IIK input clamping current V<sub>I</sub> &lt; 0 V",
+    "value_html": "<strong>min=-50 mA</strong>"
+   },
+   {
+    "param": "IOK output clamping current VO < 0 V",
+    "value": "min=-50 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IOK output clamping current V<sub>O</sub> &lt; 0 V",
+    "value_html": "<strong>min=-50 mA</strong>"
+   },
+   {
+    "param": "IO output current VO = 0 V to VCCO [4]",
+    "value": "max=±50 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IO output current V<sub>O</sub> = 0 V to VCCO [4]",
+    "value_html": "<strong>max=±50 mA</strong>"
+   },
+   {
+    "param": "ICC supply current ICC(A) or ICC(B)",
+    "value": "max=100 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "ICC supply current ICC(A) or ICC(B)",
+    "value_html": "<strong>max=100 mA</strong>"
+   },
+   {
+    "param": "IGND ground current",
+    "value": "min=-100 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IGND ground current",
+    "value_html": "<strong>min=-100 mA</strong>"
+   },
+   {
+    "param": "Ptot total power dissipation Tamb = -40 °C to +125 °C",
+    "value": "max=250 mW",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "Ptot total power dissipation Tamb = -40 °C to +125 °C",
+    "value_html": "<strong>max=250 mW</strong>"
+   },
+   {
+    "param": "Tstg storage temperature",
+    "value": "min=-65; max=150 °C",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "Tstg storage temperature",
+    "value_html": "<strong>min=-65; max=150 °C</strong>"
+   },
+   {
+    "param": "VCC(A) supply voltage A",
+    "value": "min=1.2; max=3.6 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>CC</sub>(A) supply voltage A",
+    "value_html": "<strong>min=1.2; max=3.6 V</strong>"
+   },
+   {
+    "param": "VCC(B) supply voltage B",
+    "value": "min=1.65; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>CC</sub>(B) supply voltage B",
+    "value_html": "<strong>min=1.65; max=5.5 V</strong>"
+   },
+   {
+    "param": "VI input voltage OE",
+    "value": "min=0; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage OE",
+    "value_html": "<strong>min=0; max=5.5 V</strong>"
+   },
+   {
+    "param": "VI input voltage Power-down or 3-state mode；An",
+    "value": "min=0; max=3.6 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage Power-down or 3-state mode；An",
+    "value_html": "<strong>min=0; max=3.6 V</strong>"
+   },
+   {
+    "param": "VI input voltage Power-down or 3-state mode；Bn",
+    "value": "min=0; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage Power-down or 3-state mode；Bn",
+    "value_html": "<strong>min=0; max=5.5 V</strong>"
+   },
+   {
+    "param": "VI input voltage Active mode；An, Bn [3]",
+    "value": "min=0; max=VCCI V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage Active mode；An, Bn [3]",
+    "value_html": "<strong>min=0; max=VCCI V</strong>"
+   },
+   {
+    "param": "VO output voltage Power-down or 3-state mode；An",
+    "value": "min=0; max=3.6 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Power-down or 3-state mode；An",
+    "value_html": "<strong>min=0; max=3.6 V</strong>"
+   },
+   {
+    "param": "VO output voltage Power-down or 3-state mode；Bn",
+    "value": "min=0; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Power-down or 3-state mode；Bn",
+    "value_html": "<strong>min=0; max=5.5 V</strong>"
+   },
+   {
+    "param": "VO output voltage Active mode；An, Bn [4]",
+    "value": "min=0; max=VCCO V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Active mode；An, Bn [4]",
+    "value_html": "<strong>min=0; max=VCCO V</strong>"
+   },
+   {
+    "param": "Tamb ambient temperature",
+    "value": "min=-40; max=125 °C",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "Tamb ambient temperature",
+    "value_html": "<strong>min=-40; max=125 °C</strong>"
+   },
+   {
+    "param": "Δt/ΔV input transition rise and fall rate VCC(A) = 1.2 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V",
+    "value": "max=40 ns/V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "Δt/ΔV input transition rise and fall rate V<sub>CC</sub>(A) = 1.2 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>max=40 ns/V</strong>"
+   },
+   {
+    "param": "ICC(A) / ICC(B) supply current 1.2 V",
+    "value": "0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.02 · 0.01 · 1.05 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) / ICC(B) supply current 1.2 V",
+    "value_html": "<strong>0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.02 · 0.01 · 1.05 · μA</strong>"
+   },
+   {
+    "param": "ICC(A) / ICC(B) supply current 1.5 V",
+    "value": "0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.65 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) / ICC(B) supply current 1.5 V",
+    "value_html": "<strong>0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.65 · μA</strong>"
+   },
+   {
+    "param": "ICC(A) / ICC(B) supply current 1.8 V",
+    "value": "0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.35 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) / ICC(B) supply current 1.8 V",
+    "value_html": "<strong>0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.35 · μA</strong>"
+   },
+   {
+    "param": "ICC(A) / ICC(B) supply current 2.5 V",
+    "value": "0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.04 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) / ICC(B) supply current 2.5 V",
+    "value_html": "<strong>0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.04 · μA</strong>"
+   },
+   {
+    "param": "ICC(A) / ICC(B) supply current 3.3 V",
+    "value": "0.01 · 0.01 · 0.01 · 0.01 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) / ICC(B) supply current 3.3 V",
+    "value_html": "<strong>0.01 · 0.01 · 0.01 · 0.01 · μA</strong>"
+   },
+   {
+    "param": "VIH HIGH-level input voltage A or B port and OE input; VCC(A) = 1.2 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V [1]",
+    "value": "-40~+85：min=0.65VCCI ｜ -40~+125：min=0.65VCCI V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IH</sub> HIGH-level input voltage A or B port and OE input; V<sub>CC</sub>(A) = 1.2 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V [1]",
+    "value_html": "<strong>-40~+85：min=0.65VCCI ｜ -40~+125：min=0.65VCCI V</strong>"
+   },
+   {
+    "param": "VIL LOW-level input voltage A or B port and OE input; VCC(A) = 1.2 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V [1]",
+    "value": "-40~+85：max=0.35VCCI ｜ -40~+125：max=0.35VCCI V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IL</sub> LOW-level input voltage A or B port and OE input; V<sub>CC</sub>(A) = 1.2 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V [1]",
+    "value_html": "<strong>-40~+85：max=0.35VCCI ｜ -40~+125：max=0.35VCCI V</strong>"
+   },
+   {
+    "param": "VOH HIGH-level output voltage A port; IO = -20 μA; VCC(A) = 1.4 V to 3.6 V [2]",
+    "value": "-40~+85：min=VCCO - 0.4 ｜ -40~+125：min=VCCO - 0.4 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage A port; IO = -20 μA; V<sub>CC</sub>(A) = 1.4 V to 3.6 V [2]",
+    "value_html": "<strong>-40~+85：min=VCCO - 0.4 ｜ -40~+125：min=VCCO - 0.4 V</strong>"
+   },
+   {
+    "param": "VOH HIGH-level output voltage B port; IO = -20 μA; VCC(B) = 1.65 V to 5.5 V [2]",
+    "value": "-40~+85：min=VCCO - 0.4 ｜ -40~+125：min=VCCO - 0.4 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage B port; IO = -20 μA; V<sub>CC</sub>(B) = 1.65 V to 5.5 V [2]",
+    "value_html": "<strong>-40~+85：min=VCCO - 0.4 ｜ -40~+125：min=VCCO - 0.4 V</strong>"
+   },
+   {
+    "param": "VOL LOW-level output voltage A port; IO = 20 μA; VCC(A) = 1.4 V to 3.6 V",
+    "value": "-40~+85：max=0.4 ｜ -40~+125：max=0.4 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage A port; IO = 20 μA; V<sub>CC</sub>(A) = 1.4 V to 3.6 V",
+    "value_html": "<strong>-40~+85：max=0.4 ｜ -40~+125：max=0.4 V</strong>"
+   },
+   {
+    "param": "VOL LOW-level output voltage B port; IO = 20 μA; VCC(B) = 1.65 V to 5.5 V",
+    "value": "-40~+85：max=0.4 ｜ -40~+125：max=0.4 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage B port; IO = 20 μA; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>-40~+85：max=0.4 ｜ -40~+125：max=0.4 V</strong>"
+   },
+   {
+    "param": "II input leakage current OE input; VI = 0 V to 3.6 V",
+    "value": "±2 · ±5 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "II input leakage current OE input; V<sub>I</sub> = 0 V to 3.6 V",
+    "value_html": "<strong>±2 · ±5 · μA</strong>"
+   },
+   {
+    "param": "IOZ OFF-state output current A or B port; VO = 0 V or VCCO",
+    "value": "±2 · ±10 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "IOZ OFF-state output current A or B port; V<sub>O</sub> = 0 V or VCCO",
+    "value_html": "<strong>±2 · ±10 · μA</strong>"
+   },
+   {
+    "param": "IOFF power-off leakage current A port; VI or VO = 0 V to 3.6 V; VCC(A) = 0 V; VCC(B) = 0 V to 5.5 V",
+    "value": "±2 · ±10 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "IOFF power-off leakage current A port; V<sub>I</sub> or V<sub>O</sub> = 0 V to 3.6 V; V<sub>CC</sub>(A) = 0 V; V<sub>CC</sub>(B) = 0 V to 5.5 V",
+    "value_html": "<strong>±2 · ±10 · μA</strong>"
+   },
+   {
+    "param": "IOFF power-off leakage current B port; VI or VO = 0 V to 5.5 V; VCC(B) = 0 V; VCC(A) = 0 V to 3.6 V",
+    "value": "±2 · ±10 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "IOFF power-off leakage current B port; V<sub>I</sub> or V<sub>O</sub> = 0 V to 5.5 V; V<sub>CC</sub>(B) = 0 V; V<sub>CC</sub>(A) = 0 V to 3.6 V",
+    "value_html": "<strong>±2 · ±10 · μA</strong>"
+   },
+   {
+    "param": "ICC(A) supply current VI = 0 V or VCCI; IO = 0 A; OE = LOW; VCC(A) = 1.4 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V",
+    "value": "3 · 15 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) supply current V<sub>I</sub> = 0 V or VCCI; IO = 0 A; OE = LOW; V<sub>CC</sub>(A) = 1.4 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>3 · 15 · μA</strong>"
+   },
+   {
+    "param": "ICC(A) supply current VI = 0 V or VCCI; IO = 0 A; OE = HIGH; VCC(A) = 1.4 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V",
+    "value": "3 · 20 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) supply current V<sub>I</sub> = 0 V or VCCI; IO = 0 A; OE = HIGH; V<sub>CC</sub>(A) = 1.4 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>3 · 20 · μA</strong>"
+   },
+   {
+    "param": "ICC(A) supply current VCC(A) = 3.6 V; VCC(B) = 0 V",
+    "value": "2 · 15 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) supply current V<sub>CC</sub>(A) = 3.6 V; V<sub>CC</sub>(B) = 0 V",
+    "value_html": "<strong>2 · 15 · μA</strong>"
+   },
+   {
+    "param": "ICC(A) supply current VCC(A) = 0 V; VCC(B) = 5.5 V",
+    "value": "-2 · -15 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) supply current V<sub>CC</sub>(A) = 0 V; V<sub>CC</sub>(B) = 5.5 V",
+    "value_html": "<strong>-2 · -15 · μA</strong>"
+   },
+   {
+    "param": "ICC(B) supply current VI = 0 V or VCCI; IO = 0 A; OE = LOW; VCC(A) = 1.4 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V",
+    "value": "3 · 15 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(B) supply current V<sub>I</sub> = 0 V or VCCI; IO = 0 A; OE = LOW; V<sub>CC</sub>(A) = 1.4 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>3 · 15 · μA</strong>"
+   },
+   {
+    "param": "ICC(B) supply current VI = 0 V or VCCI; IO = 0 A; OE = HIGH; VCC(A) = 1.4 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V",
+    "value": "3 · 20 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(B) supply current V<sub>I</sub> = 0 V or VCCI; IO = 0 A; OE = HIGH; V<sub>CC</sub>(A) = 1.4 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>3 · 20 · μA</strong>"
+   },
+   {
+    "param": "ICC(B) supply current VCC(A) = 3.6 V; VCC(B) = 0 V",
+    "value": "-2 · -15 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(B) supply current V<sub>CC</sub>(A) = 3.6 V; V<sub>CC</sub>(B) = 0 V",
+    "value_html": "<strong>-2 · -15 · μA</strong>"
+   },
+   {
+    "param": "ICC(B) supply current VCC(A) = 0 V; VCC(B) = 5.5 V",
+    "value": "2 · 15 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(B) supply current V<sub>CC</sub>(A) = 0 V; V<sub>CC</sub>(B) = 5.5 V",
+    "value_html": "<strong>2 · 15 · μA</strong>"
+   },
+   {
+    "param": "ICC(A) + ICC(B) total supply current VCC(A) = 1.4 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V",
+    "value": "8 · 40 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) + ICC(B) total supply current V<sub>CC</sub>(A) = 1.4 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>8 · 40 · μA</strong>"
+   },
+   {
+    "param": "CI input capacitance OE input; VCC(A) = 1.2 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V",
+    "value": "2 pF",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "CI input capacitance OE input; V<sub>CC</sub>(A) = 1.2 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>2 pF</strong>"
+   },
+   {
+    "param": "CI/O input/output capacitance A port; VCC(A) = 1.2 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V",
+    "value": "4 pF",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "CI/O input/output capacitance A port; V<sub>CC</sub>(A) = 1.2 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>4 pF</strong>"
+   },
+   {
+    "param": "CI/O input/output capacitance B port; VCC(A) = 1.2 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V",
+    "value": "7.5 pF",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "CI/O input/output capacitance B port; V<sub>CC</sub>(A) = 1.2 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>7.5 pF</strong>"
+   },
+   {
+    "param": "CPD power dissipation capacitance output enabled; OE = VCC(A); A port (direction A to B)",
+    "value": "5 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance output enabled; OE = V<sub>CC</sub>(A); A port (direction A to B)",
+    "value_html": "<strong>5 pF</strong>"
+   },
+   {
+    "param": "CPD power dissipation capacitance output enabled; OE = VCC(A); A port (direction B to A)",
+    "value": "8 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance output enabled; OE = V<sub>CC</sub>(A); A port (direction B to A)",
+    "value_html": "<strong>8 pF</strong>"
+   },
+   {
+    "param": "CPD power dissipation capacitance output enabled; OE = VCC(A); B port (direction A to B)",
+    "value": "30 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance output enabled; OE = V<sub>CC</sub>(A); B port (direction A to B)",
+    "value_html": "<strong>30 pF</strong>"
+   },
+   {
+    "param": "CPD power dissipation capacitance output enabled; OE = VCC(A); B port (direction B to A)",
+    "value": "26 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance output enabled; OE = V<sub>CC</sub>(A); B port (direction B to A)",
+    "value_html": "<strong>26 pF</strong>"
+   },
+   {
+    "param": "CPD power dissipation capacitance output disabled; OE = GND; A port (direction A to B)",
+    "value": "0.06 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance output disabled; OE = GND; A port (direction A to B)",
+    "value_html": "<strong>0.06 pF</strong>"
+   },
+   {
+    "param": "CPD power dissipation capacitance output disabled; OE = GND; A port (direction B to A)",
+    "value": "0.00 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance output disabled; OE = GND; A port (direction B to A)",
+    "value_html": "<strong>0.00 pF</strong>"
+   },
+   {
+    "param": "CPD power dissipation capacitance output disabled; OE = GND; B port (direction A to B)",
+    "value": "0.00 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance output disabled; OE = GND; B port (direction A to B)",
+    "value_html": "<strong>0.00 pF</strong>"
+   },
+   {
+    "param": "CPD power dissipation capacitance output disabled; OE = GND; B port (direction B to A)",
+    "value": "0.07 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance output disabled; OE = GND; B port (direction B to A)",
+    "value_html": "<strong>0.07 pF</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.2 V; Tamb = 25 °C; A to B",
+    "value": "typ=5.2 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; A to B",
+    "value_html": "<strong>typ=5.2 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.2 V; Tamb = 25 °C; B to A",
+    "value": "typ=4.9 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; B to A",
+    "value_html": "<strong>typ=4.9 ns</strong>"
+   },
+   {
+    "param": "ten enable time VCC(A) = 1.2 V; Tamb = 25 °C; OE to A, B",
+    "value": "0.5 · 0.5 · 0.5 · 0.5 · μs",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "ten enable time V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; OE to A, B",
+    "value_html": "<strong>0.5 · 0.5 · 0.5 · 0.5 · μs</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.2 V; Tamb = 25 °C; OE to A; no external load [2]",
+    "value": "typ=8.3 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; OE to A; no external load [2]",
+    "value_html": "<strong>typ=8.3 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.2 V; Tamb = 25 °C; OE to B; no external load [2]",
+    "value": "typ=8.8 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; OE to B; no external load [2]",
+    "value_html": "<strong>typ=8.8 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.2 V; Tamb = 25 °C; OE to A",
+    "value": "typ=68 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; OE to A",
+    "value_html": "<strong>typ=68 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.2 V; Tamb = 25 °C; OE to B",
+    "value": "typ=68 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; OE to B",
+    "value_html": "<strong>typ=68 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.2 V; Tamb = 25 °C; A port",
+    "value": "typ=4.4 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; A port",
+    "value_html": "<strong>typ=4.4 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.2 V; Tamb = 25 °C; B port",
+    "value": "typ=1.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; B port",
+    "value_html": "<strong>typ=1.5 ns</strong>"
+   },
+   {
+    "param": "tsk(o) output skew time VCC(A) = 1.2 V; Tamb = 25 °C; between channels [3]",
+    "value": "typ=0.2 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tsk(o) output skew time V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; between channels [3]",
+    "value_html": "<strong>typ=0.2 ns</strong>"
+   },
+   {
+    "param": "tW pulse width VCC(A) = 1.2 V; Tamb = 25 °C; data inputs",
+    "value": "typ=13 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tW pulse width V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; data inputs",
+    "value_html": "<strong>typ=13 ns</strong>"
+   },
+   {
+    "param": "fdata data rate VCC(A) = 1.2 V; Tamb = 25 °C",
+    "value": "70 · 80 · 80 · 80 · Mbps",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "fdata data rate V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C",
+    "value_html": "<strong>70 · 80 · 80 · 80 · Mbps</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.5 V ± 0.1 V; A to B",
+    "value": "min=0.8; max=9.9 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; A to B",
+    "value_html": "<strong>min=0.8; max=9.9 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.5 V ± 0.1 V; B to A",
+    "value": "min=0.3; max=13.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; B to A",
+    "value_html": "<strong>min=0.3; max=13.7 ns</strong>"
+   },
+   {
+    "param": "ten enable time VCC(A) = 1.5 V ± 0.1 V; OE to A, B",
+    "value": "1.0 · 1.0 · 1.0 · 1.0 · μs",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "ten enable time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; OE to A, B",
+    "value_html": "<strong>1.0 · 1.0 · 1.0 · 1.0 · μs</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.5 V ± 0.1 V; OE to A; no external load",
+    "value": "min=1.0; max=17.9 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; OE to A; no external load",
+    "value_html": "<strong>min=1.0; max=17.9 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.5 V ± 0.1 V; OE to B; no external load",
+    "value": "min=1.0; max=14.4 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; OE to B; no external load",
+    "value_html": "<strong>min=1.0; max=14.4 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.5 V ± 0.1 V; A port",
+    "value": "min=0.9; max=5.1 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; A port",
+    "value_html": "<strong>min=0.9; max=5.1 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.5 V ± 0.1 V; B port",
+    "value": "min=0.4; max=2.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; B port",
+    "value_html": "<strong>min=0.4; max=2.7 ns</strong>"
+   },
+   {
+    "param": "tsk(o) output skew time VCC(A) = 1.5 V ± 0.1 V; between channels",
+    "value": "max=0.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tsk(o) output skew time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; between channels",
+    "value_html": "<strong>max=0.5 ns</strong>"
+   },
+   {
+    "param": "tW pulse width VCC(A) = 1.5 V ± 0.1 V; data inputs",
+    "value": "min=25 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tW pulse width V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; data inputs",
+    "value_html": "<strong>min=25 ns</strong>"
+   },
+   {
+    "param": "fdata data rate VCC(A) = 1.5 V ± 0.1 V",
+    "value": "40 · 40 · 40 · 40 · Mbps",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "fdata data rate V<sub>CC</sub>(A) = 1.5 V ± 0.1 V",
+    "value_html": "<strong>40 · 40 · 40 · 40 · Mbps</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.8 V ± 0.15 V; A to B",
+    "value": "min=1.2; max=6.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; A to B",
+    "value_html": "<strong>min=1.2; max=6.5 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.8 V ± 0.15 V; B to A",
+    "value": "min=0.9; max=7.1 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; B to A",
+    "value_html": "<strong>min=0.9; max=7.1 ns</strong>"
+   },
+   {
+    "param": "ten enable time VCC(A) = 1.8 V ± 0.15 V; OE to A, B",
+    "value": "1.0 · 1.0 · 1.0 · 1.0 · μs",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "ten enable time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; OE to A, B",
+    "value_html": "<strong>1.0 · 1.0 · 1.0 · 1.0 · μs</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.8 V ± 0.15 V; OE to A; no external load",
+    "value": "min=1.0; max=14.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; OE to A; no external load",
+    "value_html": "<strong>min=1.0; max=14.7 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.8 V ± 0.15 V; OE to B; no external load",
+    "value": "min=1.0; max=12.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; OE to B; no external load",
+    "value_html": "<strong>min=1.0; max=12.7 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.8 V ± 0.15 V; A port",
+    "value": "min=0.8; max=4.1 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; A port",
+    "value_html": "<strong>min=0.8; max=4.1 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.8 V ± 0.15 V; B port",
+    "value": "min=0.4; max=2.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; B port",
+    "value_html": "<strong>min=0.4; max=2.7 ns</strong>"
+   },
+   {
+    "param": "tsk(o) output skew time VCC(A) = 1.8 V ± 0.15 V; between channels",
+    "value": "max=0.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tsk(o) output skew time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; between channels",
+    "value_html": "<strong>max=0.5 ns</strong>"
+   },
+   {
+    "param": "tW pulse width VCC(A) = 1.8 V ± 0.15 V; data inputs",
+    "value": "min=17 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tW pulse width V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; data inputs",
+    "value_html": "<strong>min=17 ns</strong>"
+   },
+   {
+    "param": "fdata data rate VCC(A) = 1.8 V ± 0.15 V",
+    "value": "49 · 60 · 60 · 60 · Mbps",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "fdata data rate V<sub>CC</sub>(A) = 1.8 V ± 0.15 V",
+    "value_html": "<strong>49 · 60 · 60 · 60 · Mbps</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 2.5 V ± 0.2 V; A to B",
+    "value": "min=0.9; max=4.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; A to B",
+    "value_html": "<strong>min=0.9; max=4.7 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 2.5 V ± 0.2 V; B to A",
+    "value": "min=0.9; max=4.4 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; B to A",
+    "value_html": "<strong>min=0.9; max=4.4 ns</strong>"
+   },
+   {
+    "param": "ten enable time VCC(A) = 2.5 V ± 0.2 V; OE to A, B",
+    "value": "1.0 · 1.0 · 1.0 · μs",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "ten enable time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; OE to A, B",
+    "value_html": "<strong>1.0 · 1.0 · 1.0 · μs</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 2.5 V ± 0.2 V; OE to A; no external load",
+    "value": "min=1.0; max=9.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; OE to A; no external load",
+    "value_html": "<strong>min=1.0; max=9.7 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 2.5 V ± 0.2 V; OE to B; no external load",
+    "value": "min=1.0; max=11.0 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; OE to B; no external load",
+    "value_html": "<strong>min=1.0; max=11.0 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 2.5 V ± 0.2 V; A port",
+    "value": "min=0.7; max=3.0 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; A port",
+    "value_html": "<strong>min=0.7; max=3.0 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 2.5 V ± 0.2 V; B port",
+    "value": "min=0.4; max=2.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; B port",
+    "value_html": "<strong>min=0.4; max=2.7 ns</strong>"
+   },
+   {
+    "param": "tsk(o) output skew time VCC(A) = 2.5 V ± 0.2 V; between channels",
+    "value": "max=0.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tsk(o) output skew time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; between channels",
+    "value_html": "<strong>max=0.5 ns</strong>"
+   },
+   {
+    "param": "tW pulse width VCC(A) = 2.5 V ± 0.2 V; data inputs",
+    "value": "min=10 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tW pulse width V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; data inputs",
+    "value_html": "<strong>min=10 ns</strong>"
+   },
+   {
+    "param": "fdata data rate VCC(A) = 2.5 V ± 0.2 V",
+    "value": "85 · 100 · 100 · Mbps",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "fdata data rate V<sub>CC</sub>(A) = 2.5 V ± 0.2 V",
+    "value_html": "<strong>85 · 100 · 100 · Mbps</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 3.3 V ± 0.3 V; A to B",
+    "value": "min=0.8; max=4.0 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; A to B",
+    "value_html": "<strong>min=0.8; max=4.0 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 3.3 V ± 0.3 V; B to A",
+    "value": "min=0.9; max=3.8 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; B to A",
+    "value_html": "<strong>min=0.9; max=3.8 ns</strong>"
+   },
+   {
+    "param": "ten enable time VCC(A) = 3.3 V ± 0.3 V; OE to A, B",
+    "value": "1.0 · 1.0 · μs",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "ten enable time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; OE to A, B",
+    "value_html": "<strong>1.0 · 1.0 · μs</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 3.3 V ± 0.3 V; OE to A; no external load",
+    "value": "min=1.0; max=9.4 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; OE to A; no external load",
+    "value_html": "<strong>min=1.0; max=9.4 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 3.3 V ± 0.3 V; OE to B; no external load",
+    "value": "min=1.0; max=10.4 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; OE to B; no external load",
+    "value_html": "<strong>min=1.0; max=10.4 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 3.3 V ± 0.3 V; A port",
+    "value": "min=0.7; max=2.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; A port",
+    "value_html": "<strong>min=0.7; max=2.5 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 3.3 V ± 0.3 V; B port",
+    "value": "min=0.4; max=2.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; B port",
+    "value_html": "<strong>min=0.4; max=2.7 ns</strong>"
+   },
+   {
+    "param": "tsk(o) output skew time VCC(A) = 3.3 V ± 0.3 V; between channels",
+    "value": "max=0.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tsk(o) output skew time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; between channels",
+    "value_html": "<strong>max=0.5 ns</strong>"
+   },
+   {
+    "param": "tW pulse width VCC(A) = 3.3 V ± 0.3 V; data inputs",
+    "value": "min=10 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tW pulse width V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; data inputs",
+    "value_html": "<strong>min=10 ns</strong>"
+   },
+   {
+    "param": "fdata data rate VCC(A) = 3.3 V ± 0.3 V",
+    "value": "100 · 100 · Mbps",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "fdata data rate V<sub>CC</sub>(A) = 3.3 V ± 0.3 V",
+    "value_html": "<strong>100 · 100 · Mbps</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.5 V ± 0.1 V; A to B",
+    "value": "min=0.8; max=12.9 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; A to B",
+    "value_html": "<strong>min=0.8; max=12.9 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.5 V ± 0.1 V; B to A",
+    "value": "min=0.3; max=16.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; B to A",
+    "value_html": "<strong>min=0.3; max=16.7 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.5 V ± 0.1 V; OE to A; no external load",
+    "value": "min=1.0; max=18.3 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; OE to A; no external load",
+    "value_html": "<strong>min=1.0; max=18.3 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.5 V ± 0.1 V; OE to B; no external load",
+    "value": "min=1.0; max=15.2 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; OE to B; no external load",
+    "value_html": "<strong>min=1.0; max=15.2 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.5 V ± 0.1 V; A port",
+    "value": "min=0.9; max=7.1 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; A port",
+    "value_html": "<strong>min=0.9; max=7.1 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.5 V ± 0.1 V; B port",
+    "value": "min=0.4; max=4.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; B port",
+    "value_html": "<strong>min=0.4; max=4.7 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.8 V ± 0.15 V; A to B",
+    "value": "min=1.2; max=9.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; A to B",
+    "value_html": "<strong>min=1.2; max=9.5 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.8 V ± 0.15 V; B to A",
+    "value": "min=0.9; max=10.1 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; B to A",
+    "value_html": "<strong>min=0.9; max=10.1 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.8 V ± 0.15 V; OE to A; no external load",
+    "value": "min=1.0; max=15.0 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; OE to A; no external load",
+    "value_html": "<strong>min=1.0; max=15.0 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.8 V ± 0.15 V; OE to B; no external load",
+    "value": "min=1.0; max=13.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; OE to B; no external load",
+    "value_html": "<strong>min=1.0; max=13.5 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.8 V ± 0.15 V; A port",
+    "value": "min=0.8; max=6.1 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; A port",
+    "value_html": "<strong>min=0.8; max=6.1 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.8 V ± 0.15 V; B port",
+    "value": "min=0.4; max=4.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; B port",
+    "value_html": "<strong>min=0.4; max=4.7 ns</strong>"
+   },
+   {
+    "param": "tW pulse width VCC(A) = 1.8 V ± 0.15 V; data inputs",
+    "value": "min=19 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tW pulse width V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; data inputs",
+    "value_html": "<strong>min=19 ns</strong>"
+   },
+   {
+    "param": "fdata data rate VCC(A) = 1.8 V ± 0.15 V",
+    "value": "45 · 55 · 55 · 55 · Mbps",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "fdata data rate V<sub>CC</sub>(A) = 1.8 V ± 0.15 V",
+    "value_html": "<strong>45 · 55 · 55 · 55 · Mbps</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 2.5 V ± 0.2 V; A to B",
+    "value": "min=0.9; max=7.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; A to B",
+    "value_html": "<strong>min=0.9; max=7.7 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 2.5 V ± 0.2 V; B to A",
+    "value": "min=0.9; max=7.4 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; B to A",
+    "value_html": "<strong>min=0.9; max=7.4 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 2.5 V ± 0.2 V; OE to A; no external load",
+    "value": "min=1.0; max=10.1 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; OE to A; no external load",
+    "value_html": "<strong>min=1.0; max=10.1 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 2.5 V ± 0.2 V; OE to B; no external load",
+    "value": "min=1.0; max=11.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; OE to B; no external load",
+    "value_html": "<strong>min=1.0; max=11.7 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 2.5 V ± 0.2 V; A port",
+    "value": "min=0.7; max=5.0 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; A port",
+    "value_html": "<strong>min=0.7; max=5.0 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 2.5 V ± 0.2 V; B port",
+    "value": "min=0.4; max=4.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; B port",
+    "value_html": "<strong>min=0.4; max=4.7 ns</strong>"
+   },
+   {
+    "param": "fdata data rate VCC(A) = 2.5 V ± 0.2 V",
+    "value": "75 · 80 · 100 · Mbps",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "fdata data rate V<sub>CC</sub>(A) = 2.5 V ± 0.2 V",
+    "value_html": "<strong>75 · 80 · 100 · Mbps</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 3.3 V ± 0.3 V; A to B",
+    "value": "min=0.8; max=7.0 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; A to B",
+    "value_html": "<strong>min=0.8; max=7.0 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 3.3 V ± 0.3 V; B to A",
+    "value": "min=0.9; max=6.8 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; B to A",
+    "value_html": "<strong>min=0.9; max=6.8 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 3.3 V ± 0.3 V; OE to A; no external load",
+    "value": "min=1.0; max=9.9 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; OE to A; no external load",
+    "value_html": "<strong>min=1.0; max=9.9 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 3.3 V ± 0.3 V; OE to B; no external load",
+    "value": "min=1.0; max=10.9 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; OE to B; no external load",
+    "value_html": "<strong>min=1.0; max=10.9 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 3.3 V ± 0.3 V; A port",
+    "value": "min=0.7; max=4.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; A port",
+    "value_html": "<strong>min=0.7; max=4.5 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 3.3 V ± 0.3 V; B port",
+    "value": "min=0.4; max=4.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; B port",
+    "value_html": "<strong>min=0.4; max=4.7 ns</strong>"
+   }
+  ],
+  "function_detail": "2 位自动方向电平转换收发器",
+  "applications": "双向数据总线电平转换",
+  "applications_domains": [
+   "双向数据总线电平转换"
+  ],
+  "status": "Draft",
+  "ds_ver": "V0.1",
+  "ds_date": "2026-04-05"
+ },
+ {
+  "id": 20670,
+  "model": "EXB0102DCN",
+  "family": "逻辑芯片",
+  "series": "EXB",
+  "function": "电平转换收发器",
+  "description": "2 位双向电平转换收发器（自动方向）",
+  "package": "SOT23-8L",
+  "package_size": "2.92×1.6 mm；1.25 mm (Max) height",
+  "voltage": "VCC(A) 1.2–3.6 V / VCC(B) 1.65–5.5 V",
+  "pin_image": "./pins_webp/207.webp",
+  "logic_type": "—",
+  "temp_range": "-40 °C to +125 °C",
+  "source_document_id": 207,
+  "source_label": "EXB0102_Draft_DS_V0.1.pdf",
+  "specs": [
+   {
+    "param": "VCC(A) supply voltage A",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>CC</sub>(A) supply voltage A",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
+   },
+   {
+    "param": "VCC(B) supply voltage B",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>CC</sub>(B) supply voltage B",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
+   },
+   {
+    "param": "VI input voltage OE [1]",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage OE [1]",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
+   },
+   {
+    "param": "VI input voltage An, Bn; Power-down or 3-state mode [1]",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage An, Bn; Power-down or 3-state mode [1]",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
+   },
+   {
+    "param": "VI input voltage An, Bn; Active mode [1] [2] [3]",
+    "value": "min=-0.5; max=VCCI+0.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage An, Bn; Active mode [1] [2] [3]",
+    "value_html": "<strong>min=-0.5; max=VCCI+0.5 V</strong>"
+   },
+   {
+    "param": "VO output voltage An, Bn; Power-down or 3-state mode [1]",
+    "value": "min=-0.5; max=6.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage An, Bn; Power-down or 3-state mode [1]",
+    "value_html": "<strong>min=-0.5; max=6.5 V</strong>"
+   },
+   {
+    "param": "VO output voltage An, Bn; Active mode [1] [3] [4]",
+    "value": "min=-0.5; max=VCCO+0.5 V",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage An, Bn; Active mode [1] [3] [4]",
+    "value_html": "<strong>min=-0.5; max=VCCO+0.5 V</strong>"
+   },
+   {
+    "param": "IIK input clamping current VI < 0 V",
+    "value": "min=-50 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IIK input clamping current V<sub>I</sub> &lt; 0 V",
+    "value_html": "<strong>min=-50 mA</strong>"
+   },
+   {
+    "param": "IOK output clamping current VO < 0 V",
+    "value": "min=-50 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IOK output clamping current V<sub>O</sub> &lt; 0 V",
+    "value_html": "<strong>min=-50 mA</strong>"
+   },
+   {
+    "param": "IO output current VO = 0 V to VCCO [4]",
+    "value": "max=±50 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IO output current V<sub>O</sub> = 0 V to VCCO [4]",
+    "value_html": "<strong>max=±50 mA</strong>"
+   },
+   {
+    "param": "ICC supply current ICC(A) or ICC(B)",
+    "value": "max=100 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "ICC supply current ICC(A) or ICC(B)",
+    "value_html": "<strong>max=100 mA</strong>"
+   },
+   {
+    "param": "IGND ground current",
+    "value": "min=-100 mA",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "IGND ground current",
+    "value_html": "<strong>min=-100 mA</strong>"
+   },
+   {
+    "param": "Ptot total power dissipation Tamb = -40 °C to +125 °C",
+    "value": "max=250 mW",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "Ptot total power dissipation Tamb = -40 °C to +125 °C",
+    "value_html": "<strong>max=250 mW</strong>"
+   },
+   {
+    "param": "Tstg storage temperature",
+    "value": "min=-65; max=150 °C",
+    "kind": "绝对最大额定值",
+    "variant": "",
+    "param_html": "Tstg storage temperature",
+    "value_html": "<strong>min=-65; max=150 °C</strong>"
+   },
+   {
+    "param": "VCC(A) supply voltage A",
+    "value": "min=1.2; max=3.6 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>CC</sub>(A) supply voltage A",
+    "value_html": "<strong>min=1.2; max=3.6 V</strong>"
+   },
+   {
+    "param": "VCC(B) supply voltage B",
+    "value": "min=1.65; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>CC</sub>(B) supply voltage B",
+    "value_html": "<strong>min=1.65; max=5.5 V</strong>"
+   },
+   {
+    "param": "VI input voltage OE",
+    "value": "min=0; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage OE",
+    "value_html": "<strong>min=0; max=5.5 V</strong>"
+   },
+   {
+    "param": "VI input voltage Power-down or 3-state mode；An",
+    "value": "min=0; max=3.6 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage Power-down or 3-state mode；An",
+    "value_html": "<strong>min=0; max=3.6 V</strong>"
+   },
+   {
+    "param": "VI input voltage Power-down or 3-state mode；Bn",
+    "value": "min=0; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage Power-down or 3-state mode；Bn",
+    "value_html": "<strong>min=0; max=5.5 V</strong>"
+   },
+   {
+    "param": "VI input voltage Active mode；An, Bn [3]",
+    "value": "min=0; max=VCCI V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>I</sub> input voltage Active mode；An, Bn [3]",
+    "value_html": "<strong>min=0; max=VCCI V</strong>"
+   },
+   {
+    "param": "VO output voltage Power-down or 3-state mode；An",
+    "value": "min=0; max=3.6 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Power-down or 3-state mode；An",
+    "value_html": "<strong>min=0; max=3.6 V</strong>"
+   },
+   {
+    "param": "VO output voltage Power-down or 3-state mode；Bn",
+    "value": "min=0; max=5.5 V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Power-down or 3-state mode；Bn",
+    "value_html": "<strong>min=0; max=5.5 V</strong>"
+   },
+   {
+    "param": "VO output voltage Active mode；An, Bn [4]",
+    "value": "min=0; max=VCCO V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "V<sub>O</sub> output voltage Active mode；An, Bn [4]",
+    "value_html": "<strong>min=0; max=VCCO V</strong>"
+   },
+   {
+    "param": "Tamb ambient temperature",
+    "value": "min=-40; max=125 °C",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "Tamb ambient temperature",
+    "value_html": "<strong>min=-40; max=125 °C</strong>"
+   },
+   {
+    "param": "Δt/ΔV input transition rise and fall rate VCC(A) = 1.2 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V",
+    "value": "max=40 ns/V",
+    "kind": "推荐工作条件",
+    "variant": "",
+    "param_html": "Δt/ΔV input transition rise and fall rate V<sub>CC</sub>(A) = 1.2 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>max=40 ns/V</strong>"
+   },
+   {
+    "param": "ICC(A) / ICC(B) supply current 1.2 V",
+    "value": "0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.02 · 0.01 · 1.05 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) / ICC(B) supply current 1.2 V",
+    "value_html": "<strong>0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.02 · 0.01 · 1.05 · μA</strong>"
+   },
+   {
+    "param": "ICC(A) / ICC(B) supply current 1.5 V",
+    "value": "0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.65 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) / ICC(B) supply current 1.5 V",
+    "value_html": "<strong>0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.65 · μA</strong>"
+   },
+   {
+    "param": "ICC(A) / ICC(B) supply current 1.8 V",
+    "value": "0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.35 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) / ICC(B) supply current 1.8 V",
+    "value_html": "<strong>0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.35 · μA</strong>"
+   },
+   {
+    "param": "ICC(A) / ICC(B) supply current 2.5 V",
+    "value": "0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.04 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) / ICC(B) supply current 2.5 V",
+    "value_html": "<strong>0.01 · 0.01 · 0.01 · 0.01 · 0.01 · 0.04 · μA</strong>"
+   },
+   {
+    "param": "ICC(A) / ICC(B) supply current 3.3 V",
+    "value": "0.01 · 0.01 · 0.01 · 0.01 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) / ICC(B) supply current 3.3 V",
+    "value_html": "<strong>0.01 · 0.01 · 0.01 · 0.01 · μA</strong>"
+   },
+   {
+    "param": "VIH HIGH-level input voltage A or B port and OE input; VCC(A) = 1.2 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V [1]",
+    "value": "-40~+85：min=0.65VCCI ｜ -40~+125：min=0.65VCCI V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IH</sub> HIGH-level input voltage A or B port and OE input; V<sub>CC</sub>(A) = 1.2 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V [1]",
+    "value_html": "<strong>-40~+85：min=0.65VCCI ｜ -40~+125：min=0.65VCCI V</strong>"
+   },
+   {
+    "param": "VIL LOW-level input voltage A or B port and OE input; VCC(A) = 1.2 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V [1]",
+    "value": "-40~+85：max=0.35VCCI ｜ -40~+125：max=0.35VCCI V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>IL</sub> LOW-level input voltage A or B port and OE input; V<sub>CC</sub>(A) = 1.2 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V [1]",
+    "value_html": "<strong>-40~+85：max=0.35VCCI ｜ -40~+125：max=0.35VCCI V</strong>"
+   },
+   {
+    "param": "VOH HIGH-level output voltage A port; IO = -20 μA; VCC(A) = 1.4 V to 3.6 V [2]",
+    "value": "-40~+85：min=VCCO - 0.4 ｜ -40~+125：min=VCCO - 0.4 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage A port; IO = -20 μA; V<sub>CC</sub>(A) = 1.4 V to 3.6 V [2]",
+    "value_html": "<strong>-40~+85：min=VCCO - 0.4 ｜ -40~+125：min=VCCO - 0.4 V</strong>"
+   },
+   {
+    "param": "VOH HIGH-level output voltage B port; IO = -20 μA; VCC(B) = 1.65 V to 5.5 V [2]",
+    "value": "-40~+85：min=VCCO - 0.4 ｜ -40~+125：min=VCCO - 0.4 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OH</sub> HIGH-level output voltage B port; IO = -20 μA; V<sub>CC</sub>(B) = 1.65 V to 5.5 V [2]",
+    "value_html": "<strong>-40~+85：min=VCCO - 0.4 ｜ -40~+125：min=VCCO - 0.4 V</strong>"
+   },
+   {
+    "param": "VOL LOW-level output voltage A port; IO = 20 μA; VCC(A) = 1.4 V to 3.6 V",
+    "value": "-40~+85：max=0.4 ｜ -40~+125：max=0.4 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage A port; IO = 20 μA; V<sub>CC</sub>(A) = 1.4 V to 3.6 V",
+    "value_html": "<strong>-40~+85：max=0.4 ｜ -40~+125：max=0.4 V</strong>"
+   },
+   {
+    "param": "VOL LOW-level output voltage B port; IO = 20 μA; VCC(B) = 1.65 V to 5.5 V",
+    "value": "-40~+85：max=0.4 ｜ -40~+125：max=0.4 V",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "V<sub>OL</sub> LOW-level output voltage B port; IO = 20 μA; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>-40~+85：max=0.4 ｜ -40~+125：max=0.4 V</strong>"
+   },
+   {
+    "param": "II input leakage current OE input; VI = 0 V to 3.6 V",
+    "value": "±2 · ±5 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "II input leakage current OE input; V<sub>I</sub> = 0 V to 3.6 V",
+    "value_html": "<strong>±2 · ±5 · μA</strong>"
+   },
+   {
+    "param": "IOZ OFF-state output current A or B port; VO = 0 V or VCCO",
+    "value": "±2 · ±10 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "IOZ OFF-state output current A or B port; V<sub>O</sub> = 0 V or VCCO",
+    "value_html": "<strong>±2 · ±10 · μA</strong>"
+   },
+   {
+    "param": "IOFF power-off leakage current A port; VI or VO = 0 V to 3.6 V; VCC(A) = 0 V; VCC(B) = 0 V to 5.5 V",
+    "value": "±2 · ±10 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "IOFF power-off leakage current A port; V<sub>I</sub> or V<sub>O</sub> = 0 V to 3.6 V; V<sub>CC</sub>(A) = 0 V; V<sub>CC</sub>(B) = 0 V to 5.5 V",
+    "value_html": "<strong>±2 · ±10 · μA</strong>"
+   },
+   {
+    "param": "IOFF power-off leakage current B port; VI or VO = 0 V to 5.5 V; VCC(B) = 0 V; VCC(A) = 0 V to 3.6 V",
+    "value": "±2 · ±10 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "IOFF power-off leakage current B port; V<sub>I</sub> or V<sub>O</sub> = 0 V to 5.5 V; V<sub>CC</sub>(B) = 0 V; V<sub>CC</sub>(A) = 0 V to 3.6 V",
+    "value_html": "<strong>±2 · ±10 · μA</strong>"
+   },
+   {
+    "param": "ICC(A) supply current VI = 0 V or VCCI; IO = 0 A; OE = LOW; VCC(A) = 1.4 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V",
+    "value": "3 · 15 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) supply current V<sub>I</sub> = 0 V or VCCI; IO = 0 A; OE = LOW; V<sub>CC</sub>(A) = 1.4 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>3 · 15 · μA</strong>"
+   },
+   {
+    "param": "ICC(A) supply current VI = 0 V or VCCI; IO = 0 A; OE = HIGH; VCC(A) = 1.4 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V",
+    "value": "3 · 20 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) supply current V<sub>I</sub> = 0 V or VCCI; IO = 0 A; OE = HIGH; V<sub>CC</sub>(A) = 1.4 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>3 · 20 · μA</strong>"
+   },
+   {
+    "param": "ICC(A) supply current VCC(A) = 3.6 V; VCC(B) = 0 V",
+    "value": "2 · 15 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) supply current V<sub>CC</sub>(A) = 3.6 V; V<sub>CC</sub>(B) = 0 V",
+    "value_html": "<strong>2 · 15 · μA</strong>"
+   },
+   {
+    "param": "ICC(A) supply current VCC(A) = 0 V; VCC(B) = 5.5 V",
+    "value": "-2 · -15 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) supply current V<sub>CC</sub>(A) = 0 V; V<sub>CC</sub>(B) = 5.5 V",
+    "value_html": "<strong>-2 · -15 · μA</strong>"
+   },
+   {
+    "param": "ICC(B) supply current VI = 0 V or VCCI; IO = 0 A; OE = LOW; VCC(A) = 1.4 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V",
+    "value": "3 · 15 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(B) supply current V<sub>I</sub> = 0 V or VCCI; IO = 0 A; OE = LOW; V<sub>CC</sub>(A) = 1.4 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>3 · 15 · μA</strong>"
+   },
+   {
+    "param": "ICC(B) supply current VI = 0 V or VCCI; IO = 0 A; OE = HIGH; VCC(A) = 1.4 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V",
+    "value": "3 · 20 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(B) supply current V<sub>I</sub> = 0 V or VCCI; IO = 0 A; OE = HIGH; V<sub>CC</sub>(A) = 1.4 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>3 · 20 · μA</strong>"
+   },
+   {
+    "param": "ICC(B) supply current VCC(A) = 3.6 V; VCC(B) = 0 V",
+    "value": "-2 · -15 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(B) supply current V<sub>CC</sub>(A) = 3.6 V; V<sub>CC</sub>(B) = 0 V",
+    "value_html": "<strong>-2 · -15 · μA</strong>"
+   },
+   {
+    "param": "ICC(B) supply current VCC(A) = 0 V; VCC(B) = 5.5 V",
+    "value": "2 · 15 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(B) supply current V<sub>CC</sub>(A) = 0 V; V<sub>CC</sub>(B) = 5.5 V",
+    "value_html": "<strong>2 · 15 · μA</strong>"
+   },
+   {
+    "param": "ICC(A) + ICC(B) total supply current VCC(A) = 1.4 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V",
+    "value": "8 · 40 · μA",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "ICC(A) + ICC(B) total supply current V<sub>CC</sub>(A) = 1.4 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>8 · 40 · μA</strong>"
+   },
+   {
+    "param": "CI input capacitance OE input; VCC(A) = 1.2 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V",
+    "value": "2 pF",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "CI input capacitance OE input; V<sub>CC</sub>(A) = 1.2 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>2 pF</strong>"
+   },
+   {
+    "param": "CI/O input/output capacitance A port; VCC(A) = 1.2 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V",
+    "value": "4 pF",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "CI/O input/output capacitance A port; V<sub>CC</sub>(A) = 1.2 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>4 pF</strong>"
+   },
+   {
+    "param": "CI/O input/output capacitance B port; VCC(A) = 1.2 V to 3.6 V; VCC(B) = 1.65 V to 5.5 V",
+    "value": "7.5 pF",
+    "kind": "静态",
+    "variant": "",
+    "param_html": "CI/O input/output capacitance B port; V<sub>CC</sub>(A) = 1.2 V to 3.6 V; V<sub>CC</sub>(B) = 1.65 V to 5.5 V",
+    "value_html": "<strong>7.5 pF</strong>"
+   },
+   {
+    "param": "CPD power dissipation capacitance output enabled; OE = VCC(A); A port (direction A to B)",
+    "value": "5 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance output enabled; OE = V<sub>CC</sub>(A); A port (direction A to B)",
+    "value_html": "<strong>5 pF</strong>"
+   },
+   {
+    "param": "CPD power dissipation capacitance output enabled; OE = VCC(A); A port (direction B to A)",
+    "value": "8 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance output enabled; OE = V<sub>CC</sub>(A); A port (direction B to A)",
+    "value_html": "<strong>8 pF</strong>"
+   },
+   {
+    "param": "CPD power dissipation capacitance output enabled; OE = VCC(A); B port (direction A to B)",
+    "value": "30 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance output enabled; OE = V<sub>CC</sub>(A); B port (direction A to B)",
+    "value_html": "<strong>30 pF</strong>"
+   },
+   {
+    "param": "CPD power dissipation capacitance output enabled; OE = VCC(A); B port (direction B to A)",
+    "value": "26 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance output enabled; OE = V<sub>CC</sub>(A); B port (direction B to A)",
+    "value_html": "<strong>26 pF</strong>"
+   },
+   {
+    "param": "CPD power dissipation capacitance output disabled; OE = GND; A port (direction A to B)",
+    "value": "0.06 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance output disabled; OE = GND; A port (direction A to B)",
+    "value_html": "<strong>0.06 pF</strong>"
+   },
+   {
+    "param": "CPD power dissipation capacitance output disabled; OE = GND; A port (direction B to A)",
+    "value": "0.00 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance output disabled; OE = GND; A port (direction B to A)",
+    "value_html": "<strong>0.00 pF</strong>"
+   },
+   {
+    "param": "CPD power dissipation capacitance output disabled; OE = GND; B port (direction A to B)",
+    "value": "0.00 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance output disabled; OE = GND; B port (direction A to B)",
+    "value_html": "<strong>0.00 pF</strong>"
+   },
+   {
+    "param": "CPD power dissipation capacitance output disabled; OE = GND; B port (direction B to A)",
+    "value": "0.07 pF",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "CPD power dissipation capacitance output disabled; OE = GND; B port (direction B to A)",
+    "value_html": "<strong>0.07 pF</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.2 V; Tamb = 25 °C; A to B",
+    "value": "typ=5.2 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; A to B",
+    "value_html": "<strong>typ=5.2 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.2 V; Tamb = 25 °C; B to A",
+    "value": "typ=4.9 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; B to A",
+    "value_html": "<strong>typ=4.9 ns</strong>"
+   },
+   {
+    "param": "ten enable time VCC(A) = 1.2 V; Tamb = 25 °C; OE to A, B",
+    "value": "0.5 · 0.5 · 0.5 · 0.5 · μs",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "ten enable time V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; OE to A, B",
+    "value_html": "<strong>0.5 · 0.5 · 0.5 · 0.5 · μs</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.2 V; Tamb = 25 °C; OE to A; no external load [2]",
+    "value": "typ=8.3 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; OE to A; no external load [2]",
+    "value_html": "<strong>typ=8.3 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.2 V; Tamb = 25 °C; OE to B; no external load [2]",
+    "value": "typ=8.8 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; OE to B; no external load [2]",
+    "value_html": "<strong>typ=8.8 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.2 V; Tamb = 25 °C; OE to A",
+    "value": "typ=68 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; OE to A",
+    "value_html": "<strong>typ=68 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.2 V; Tamb = 25 °C; OE to B",
+    "value": "typ=68 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; OE to B",
+    "value_html": "<strong>typ=68 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.2 V; Tamb = 25 °C; A port",
+    "value": "typ=4.4 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; A port",
+    "value_html": "<strong>typ=4.4 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.2 V; Tamb = 25 °C; B port",
+    "value": "typ=1.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; B port",
+    "value_html": "<strong>typ=1.5 ns</strong>"
+   },
+   {
+    "param": "tsk(o) output skew time VCC(A) = 1.2 V; Tamb = 25 °C; between channels [3]",
+    "value": "typ=0.2 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tsk(o) output skew time V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; between channels [3]",
+    "value_html": "<strong>typ=0.2 ns</strong>"
+   },
+   {
+    "param": "tW pulse width VCC(A) = 1.2 V; Tamb = 25 °C; data inputs",
+    "value": "typ=13 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tW pulse width V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C; data inputs",
+    "value_html": "<strong>typ=13 ns</strong>"
+   },
+   {
+    "param": "fdata data rate VCC(A) = 1.2 V; Tamb = 25 °C",
+    "value": "70 · 80 · 80 · 80 · Mbps",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "fdata data rate V<sub>CC</sub>(A) = 1.2 V; Tamb = 25 °C",
+    "value_html": "<strong>70 · 80 · 80 · 80 · Mbps</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.5 V ± 0.1 V; A to B",
+    "value": "min=0.8; max=9.9 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; A to B",
+    "value_html": "<strong>min=0.8; max=9.9 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.5 V ± 0.1 V; B to A",
+    "value": "min=0.3; max=13.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; B to A",
+    "value_html": "<strong>min=0.3; max=13.7 ns</strong>"
+   },
+   {
+    "param": "ten enable time VCC(A) = 1.5 V ± 0.1 V; OE to A, B",
+    "value": "1.0 · 1.0 · 1.0 · 1.0 · μs",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "ten enable time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; OE to A, B",
+    "value_html": "<strong>1.0 · 1.0 · 1.0 · 1.0 · μs</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.5 V ± 0.1 V; OE to A; no external load",
+    "value": "min=1.0; max=17.9 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; OE to A; no external load",
+    "value_html": "<strong>min=1.0; max=17.9 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.5 V ± 0.1 V; OE to B; no external load",
+    "value": "min=1.0; max=14.4 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; OE to B; no external load",
+    "value_html": "<strong>min=1.0; max=14.4 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.5 V ± 0.1 V; A port",
+    "value": "min=0.9; max=5.1 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; A port",
+    "value_html": "<strong>min=0.9; max=5.1 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.5 V ± 0.1 V; B port",
+    "value": "min=0.4; max=2.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; B port",
+    "value_html": "<strong>min=0.4; max=2.7 ns</strong>"
+   },
+   {
+    "param": "tsk(o) output skew time VCC(A) = 1.5 V ± 0.1 V; between channels",
+    "value": "max=0.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tsk(o) output skew time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; between channels",
+    "value_html": "<strong>max=0.5 ns</strong>"
+   },
+   {
+    "param": "tW pulse width VCC(A) = 1.5 V ± 0.1 V; data inputs",
+    "value": "min=25 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tW pulse width V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; data inputs",
+    "value_html": "<strong>min=25 ns</strong>"
+   },
+   {
+    "param": "fdata data rate VCC(A) = 1.5 V ± 0.1 V",
+    "value": "40 · 40 · 40 · 40 · Mbps",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "fdata data rate V<sub>CC</sub>(A) = 1.5 V ± 0.1 V",
+    "value_html": "<strong>40 · 40 · 40 · 40 · Mbps</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.8 V ± 0.15 V; A to B",
+    "value": "min=1.2; max=6.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; A to B",
+    "value_html": "<strong>min=1.2; max=6.5 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.8 V ± 0.15 V; B to A",
+    "value": "min=0.9; max=7.1 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; B to A",
+    "value_html": "<strong>min=0.9; max=7.1 ns</strong>"
+   },
+   {
+    "param": "ten enable time VCC(A) = 1.8 V ± 0.15 V; OE to A, B",
+    "value": "1.0 · 1.0 · 1.0 · 1.0 · μs",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "ten enable time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; OE to A, B",
+    "value_html": "<strong>1.0 · 1.0 · 1.0 · 1.0 · μs</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.8 V ± 0.15 V; OE to A; no external load",
+    "value": "min=1.0; max=14.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; OE to A; no external load",
+    "value_html": "<strong>min=1.0; max=14.7 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.8 V ± 0.15 V; OE to B; no external load",
+    "value": "min=1.0; max=12.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; OE to B; no external load",
+    "value_html": "<strong>min=1.0; max=12.7 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.8 V ± 0.15 V; A port",
+    "value": "min=0.8; max=4.1 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; A port",
+    "value_html": "<strong>min=0.8; max=4.1 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.8 V ± 0.15 V; B port",
+    "value": "min=0.4; max=2.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; B port",
+    "value_html": "<strong>min=0.4; max=2.7 ns</strong>"
+   },
+   {
+    "param": "tsk(o) output skew time VCC(A) = 1.8 V ± 0.15 V; between channels",
+    "value": "max=0.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tsk(o) output skew time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; between channels",
+    "value_html": "<strong>max=0.5 ns</strong>"
+   },
+   {
+    "param": "tW pulse width VCC(A) = 1.8 V ± 0.15 V; data inputs",
+    "value": "min=17 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tW pulse width V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; data inputs",
+    "value_html": "<strong>min=17 ns</strong>"
+   },
+   {
+    "param": "fdata data rate VCC(A) = 1.8 V ± 0.15 V",
+    "value": "49 · 60 · 60 · 60 · Mbps",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "fdata data rate V<sub>CC</sub>(A) = 1.8 V ± 0.15 V",
+    "value_html": "<strong>49 · 60 · 60 · 60 · Mbps</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 2.5 V ± 0.2 V; A to B",
+    "value": "min=0.9; max=4.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; A to B",
+    "value_html": "<strong>min=0.9; max=4.7 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 2.5 V ± 0.2 V; B to A",
+    "value": "min=0.9; max=4.4 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; B to A",
+    "value_html": "<strong>min=0.9; max=4.4 ns</strong>"
+   },
+   {
+    "param": "ten enable time VCC(A) = 2.5 V ± 0.2 V; OE to A, B",
+    "value": "1.0 · 1.0 · 1.0 · μs",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "ten enable time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; OE to A, B",
+    "value_html": "<strong>1.0 · 1.0 · 1.0 · μs</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 2.5 V ± 0.2 V; OE to A; no external load",
+    "value": "min=1.0; max=9.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; OE to A; no external load",
+    "value_html": "<strong>min=1.0; max=9.7 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 2.5 V ± 0.2 V; OE to B; no external load",
+    "value": "min=1.0; max=11.0 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; OE to B; no external load",
+    "value_html": "<strong>min=1.0; max=11.0 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 2.5 V ± 0.2 V; A port",
+    "value": "min=0.7; max=3.0 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; A port",
+    "value_html": "<strong>min=0.7; max=3.0 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 2.5 V ± 0.2 V; B port",
+    "value": "min=0.4; max=2.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; B port",
+    "value_html": "<strong>min=0.4; max=2.7 ns</strong>"
+   },
+   {
+    "param": "tsk(o) output skew time VCC(A) = 2.5 V ± 0.2 V; between channels",
+    "value": "max=0.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tsk(o) output skew time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; between channels",
+    "value_html": "<strong>max=0.5 ns</strong>"
+   },
+   {
+    "param": "tW pulse width VCC(A) = 2.5 V ± 0.2 V; data inputs",
+    "value": "min=10 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tW pulse width V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; data inputs",
+    "value_html": "<strong>min=10 ns</strong>"
+   },
+   {
+    "param": "fdata data rate VCC(A) = 2.5 V ± 0.2 V",
+    "value": "85 · 100 · 100 · Mbps",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "fdata data rate V<sub>CC</sub>(A) = 2.5 V ± 0.2 V",
+    "value_html": "<strong>85 · 100 · 100 · Mbps</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 3.3 V ± 0.3 V; A to B",
+    "value": "min=0.8; max=4.0 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; A to B",
+    "value_html": "<strong>min=0.8; max=4.0 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 3.3 V ± 0.3 V; B to A",
+    "value": "min=0.9; max=3.8 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; B to A",
+    "value_html": "<strong>min=0.9; max=3.8 ns</strong>"
+   },
+   {
+    "param": "ten enable time VCC(A) = 3.3 V ± 0.3 V; OE to A, B",
+    "value": "1.0 · 1.0 · μs",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "ten enable time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; OE to A, B",
+    "value_html": "<strong>1.0 · 1.0 · μs</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 3.3 V ± 0.3 V; OE to A; no external load",
+    "value": "min=1.0; max=9.4 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; OE to A; no external load",
+    "value_html": "<strong>min=1.0; max=9.4 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 3.3 V ± 0.3 V; OE to B; no external load",
+    "value": "min=1.0; max=10.4 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; OE to B; no external load",
+    "value_html": "<strong>min=1.0; max=10.4 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 3.3 V ± 0.3 V; A port",
+    "value": "min=0.7; max=2.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; A port",
+    "value_html": "<strong>min=0.7; max=2.5 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 3.3 V ± 0.3 V; B port",
+    "value": "min=0.4; max=2.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; B port",
+    "value_html": "<strong>min=0.4; max=2.7 ns</strong>"
+   },
+   {
+    "param": "tsk(o) output skew time VCC(A) = 3.3 V ± 0.3 V; between channels",
+    "value": "max=0.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tsk(o) output skew time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; between channels",
+    "value_html": "<strong>max=0.5 ns</strong>"
+   },
+   {
+    "param": "tW pulse width VCC(A) = 3.3 V ± 0.3 V; data inputs",
+    "value": "min=10 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tW pulse width V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; data inputs",
+    "value_html": "<strong>min=10 ns</strong>"
+   },
+   {
+    "param": "fdata data rate VCC(A) = 3.3 V ± 0.3 V",
+    "value": "100 · 100 · Mbps",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "fdata data rate V<sub>CC</sub>(A) = 3.3 V ± 0.3 V",
+    "value_html": "<strong>100 · 100 · Mbps</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.5 V ± 0.1 V; A to B",
+    "value": "min=0.8; max=12.9 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; A to B",
+    "value_html": "<strong>min=0.8; max=12.9 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.5 V ± 0.1 V; B to A",
+    "value": "min=0.3; max=16.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; B to A",
+    "value_html": "<strong>min=0.3; max=16.7 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.5 V ± 0.1 V; OE to A; no external load",
+    "value": "min=1.0; max=18.3 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; OE to A; no external load",
+    "value_html": "<strong>min=1.0; max=18.3 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.5 V ± 0.1 V; OE to B; no external load",
+    "value": "min=1.0; max=15.2 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; OE to B; no external load",
+    "value_html": "<strong>min=1.0; max=15.2 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.5 V ± 0.1 V; A port",
+    "value": "min=0.9; max=7.1 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; A port",
+    "value_html": "<strong>min=0.9; max=7.1 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.5 V ± 0.1 V; B port",
+    "value": "min=0.4; max=4.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.5 V ± 0.1 V; B port",
+    "value_html": "<strong>min=0.4; max=4.7 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.8 V ± 0.15 V; A to B",
+    "value": "min=1.2; max=9.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; A to B",
+    "value_html": "<strong>min=1.2; max=9.5 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 1.8 V ± 0.15 V; B to A",
+    "value": "min=0.9; max=10.1 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; B to A",
+    "value_html": "<strong>min=0.9; max=10.1 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.8 V ± 0.15 V; OE to A; no external load",
+    "value": "min=1.0; max=15.0 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; OE to A; no external load",
+    "value_html": "<strong>min=1.0; max=15.0 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 1.8 V ± 0.15 V; OE to B; no external load",
+    "value": "min=1.0; max=13.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; OE to B; no external load",
+    "value_html": "<strong>min=1.0; max=13.5 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.8 V ± 0.15 V; A port",
+    "value": "min=0.8; max=6.1 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; A port",
+    "value_html": "<strong>min=0.8; max=6.1 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 1.8 V ± 0.15 V; B port",
+    "value": "min=0.4; max=4.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; B port",
+    "value_html": "<strong>min=0.4; max=4.7 ns</strong>"
+   },
+   {
+    "param": "tW pulse width VCC(A) = 1.8 V ± 0.15 V; data inputs",
+    "value": "min=19 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tW pulse width V<sub>CC</sub>(A) = 1.8 V ± 0.15 V; data inputs",
+    "value_html": "<strong>min=19 ns</strong>"
+   },
+   {
+    "param": "fdata data rate VCC(A) = 1.8 V ± 0.15 V",
+    "value": "45 · 55 · 55 · 55 · Mbps",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "fdata data rate V<sub>CC</sub>(A) = 1.8 V ± 0.15 V",
+    "value_html": "<strong>45 · 55 · 55 · 55 · Mbps</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 2.5 V ± 0.2 V; A to B",
+    "value": "min=0.9; max=7.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; A to B",
+    "value_html": "<strong>min=0.9; max=7.7 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 2.5 V ± 0.2 V; B to A",
+    "value": "min=0.9; max=7.4 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; B to A",
+    "value_html": "<strong>min=0.9; max=7.4 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 2.5 V ± 0.2 V; OE to A; no external load",
+    "value": "min=1.0; max=10.1 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; OE to A; no external load",
+    "value_html": "<strong>min=1.0; max=10.1 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 2.5 V ± 0.2 V; OE to B; no external load",
+    "value": "min=1.0; max=11.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; OE to B; no external load",
+    "value_html": "<strong>min=1.0; max=11.7 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 2.5 V ± 0.2 V; A port",
+    "value": "min=0.7; max=5.0 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; A port",
+    "value_html": "<strong>min=0.7; max=5.0 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 2.5 V ± 0.2 V; B port",
+    "value": "min=0.4; max=4.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 2.5 V ± 0.2 V; B port",
+    "value_html": "<strong>min=0.4; max=4.7 ns</strong>"
+   },
+   {
+    "param": "fdata data rate VCC(A) = 2.5 V ± 0.2 V",
+    "value": "75 · 80 · 100 · Mbps",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "fdata data rate V<sub>CC</sub>(A) = 2.5 V ± 0.2 V",
+    "value_html": "<strong>75 · 80 · 100 · Mbps</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 3.3 V ± 0.3 V; A to B",
+    "value": "min=0.8; max=7.0 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; A to B",
+    "value_html": "<strong>min=0.8; max=7.0 ns</strong>"
+   },
+   {
+    "param": "tpd propagation delay VCC(A) = 3.3 V ± 0.3 V; B to A",
+    "value": "min=0.9; max=6.8 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tpd propagation delay V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; B to A",
+    "value_html": "<strong>min=0.9; max=6.8 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 3.3 V ± 0.3 V; OE to A; no external load",
+    "value": "min=1.0; max=9.9 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; OE to A; no external load",
+    "value_html": "<strong>min=1.0; max=9.9 ns</strong>"
+   },
+   {
+    "param": "tdis disable time VCC(A) = 3.3 V ± 0.3 V; OE to B; no external load",
+    "value": "min=1.0; max=10.9 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tdis disable time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; OE to B; no external load",
+    "value_html": "<strong>min=1.0; max=10.9 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 3.3 V ± 0.3 V; A port",
+    "value": "min=0.7; max=4.5 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; A port",
+    "value_html": "<strong>min=0.7; max=4.5 ns</strong>"
+   },
+   {
+    "param": "tt transition time VCC(A) = 3.3 V ± 0.3 V; B port",
+    "value": "min=0.4; max=4.7 ns",
+    "kind": "动态",
+    "variant": "",
+    "param_html": "tt transition time V<sub>CC</sub>(A) = 3.3 V ± 0.3 V; B port",
+    "value_html": "<strong>min=0.4; max=4.7 ns</strong>"
+   }
+  ],
+  "function_detail": "2 位自动方向电平转换收发器",
+  "applications": "双向数据总线电平转换",
+  "applications_domains": [
+   "双向数据总线电平转换"
+  ],
+  "status": "Draft",
+  "ds_ver": "V0.1",
+  "ds_date": "2026-04-05"
  }
 ]
