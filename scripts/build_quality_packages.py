@@ -25,6 +25,8 @@ def parse_dict():
             'code': c[0], 'official_name': c[1], 'pins': c[2],
             'body': c[3], 'hmax': c[4], 'pitch': c[6],
         }
+        # 兼容 products 的封装名（尾缀 L 可有可无）：DFN-8L 与 DFN-8 都能命中同一行
+        rows.setdefault(re.sub(r'L$', '', c[0]), rows[c[0]])
     return rows
 
 
@@ -52,14 +54,31 @@ def main():
         return D.get(base)
 
     out = []
+    # 字典里用占位文本（「见规格书…」/「—」）时，保留 quality.json 里已有的实值，
+    # 否则重建会把此前从 PDF 补出来的尺寸静默抹成一句话。
+    PLACEHOLDER = ('—', '', '尺寸未在datasheet提供')
+    prev = {e['pkg']: e for e in json.load(open(f'{W}/data/quality.json', encoding='utf-8')).get('package_detail', [])}
+
+    def keep(prev_v, dict_v):
+        if dict_v and not dict_v.startswith('见规格书') and dict_v not in PLACEHOLDER:
+            return dict_v
+        return prev_v or dict_v
+
     for pk, n in sorted(pk_cnt.items(), key=lambda kv: -kv[1]):
         row = dict_lookup(pk)
+        p = prev.get(pk, {})
         if row:
+            body = row['body']
+            pb = p.get('body') or ''
+            if pb.startswith(body) and pb.count('/') > body.count('/'):   # 旧值带引脚跨距（(宽)3.9 / (宽)5.3）时保留
+                body = pb
             out.append({
                 'pkg': pk, 'n': n,
-                'pins': row['pins'], 'body': row['body'],
-                'hmax': row['hmax'], 'pitch': row['pitch'],
-                'official': row['official_name'],
+                'pins': keep(p.get('pins'), row['pins']),
+                'body': body,
+                'hmax': keep(p.get('hmax'), row['hmax']),
+                'pitch': keep(p.get('pitch'), row['pitch']),
+                'official': row['official_name'] or p.get('official', ''),
             })
         else:
             out.append({'pkg': pk, 'n': n, 'pins': '—', 'body': '—', 'hmax': '—', 'pitch': '—', 'official': ''})

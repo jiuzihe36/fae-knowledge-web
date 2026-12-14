@@ -176,14 +176,6 @@
   "cdm_class": "C3",
   "latch_ma": "200 mA"
  },
- "EM74CBT3257_Product_DS_V1.0.pdf": {
-  "hbm": "ESD protection: HBM ESDA/JEDEC JS-001 Class 2 exceeds 2000 V",
-  "cdm": "",
-  "latchup": "",
-  "hbm_class": "2",
-  "cdm_class": "",
-  "latch_ma": ""
- },
  "EM74CBTLV3125_Product_DS_V1.0.pdf": {
   "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A exceeds 6000 V",
   "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3 exceeds 2000 V",
