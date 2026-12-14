@@ -48,14 +48,6 @@
   "cdm_class": "C3",
   "latch_ma": "200 mA"
  },
- "EM74AHC_AHCT1G08_Product_DS_V1.5.pdf": {
-  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A exceeds 7000 V",
-  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3 exceeds 2000 V",
-  "latchup": "Latch-up performance exceeds 200 mA",
-  "hbm_class": "3A",
-  "cdm_class": "C3",
-  "latch_ma": "200 mA"
- },
  "EM74AHC_AHCT1G09_Product_DS_V1.2.pdf": {
   "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A exceeds 7000 V",
   "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3 exceeds 2000 V",
@@ -165,14 +157,6 @@
   "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3 exceeds 2000 V",
   "latchup": "Latch-up performance exceeds 200 mA",
   "hbm_class": "3A",
-  "cdm_class": "C3",
-  "latch_ma": "200 mA"
- },
- "EM74AUP1G07_Draft_DS_V0.1.pdf": {
-  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 Class 2 exceeds 3000 V",
-  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 Class C3 exceeds 2000 V",
-  "latchup": "Latch-up performance exceeds 200 mA",
-  "hbm_class": "2",
   "cdm_class": "C3",
   "latch_ma": "200 mA"
  },
@@ -1000,14 +984,6 @@
   "cdm_class": "C3",
   "latch_ma": "100 mA"
  },
- "EM74LVC1G08_Product_DS_V1.2.pdf": {
-  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3B",
-  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
-  "latchup": "Latch-up performance exceeds 100 mA",
-  "hbm_class": "3B",
-  "cdm_class": "C3",
-  "latch_ma": "100 mA"
- },
  "EM74LVC1G09_Product_DS_V1.1.pdf": {
   "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3B",
   "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
@@ -1541,14 +1517,6 @@
   "cdm_class": "",
   "latch_ma": ""
  },
- "EXS0102_Product_DS_V1.1.pdf": {
-  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 class 2 exceeds 2500 V",
-  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 class C3 exceeds 2000 V",
-  "latchup": "Latch-up performance exceeds 250 mA",
-  "hbm_class": "2",
-  "cdm_class": "C3",
-  "latch_ma": "250 mA"
- },
  "EXS0104_Product_DS_V1.1.pdf": {
   "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 class 2 exceeds 2500 V",
   "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 class C3 exceeds 1000 V",
@@ -1558,14 +1526,6 @@
   "latch_ma": "100 mA"
  },
  "EXS0106_Product_DS_V1.0.pdf": {
-  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 class 2 exceeds 2500 V",
-  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 class C3 exceeds 1000 V",
-  "latchup": "Latch-up performance exceeds 100 mA",
-  "hbm_class": "2",
-  "cdm_class": "C3",
-  "latch_ma": "100 mA"
- },
- "EXS0108_Product_DS_V1.0.pdf": {
   "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 class 2 exceeds 2500 V",
   "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 class C3 exceeds 1000 V",
   "latchup": "Latch-up performance exceeds 100 mA",
@@ -1588,5 +1548,45 @@
   "hbm_class": "3A",
   "cdm_class": "C3",
   "latch_ma": "250 mA"
+ },
+ "EM74AHC_AHCT1G08_Product_DS_V1.6.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A exceeds 7000 V",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3 exceeds 2000 V",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74AUP1G07_Product_DS_V1.0.pdf": {
+  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 Class 2 exceeds 3000 V",
+  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 Class C3 exceeds 2000 V",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74LVC1G08_Product_DS_V1.3.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3B",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "3B",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EXS0102_Product_DS_V1.2.pdf": {
+  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 class 2 exceeds 2500 V",
+  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 class C3 exceeds 2000 V",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EXS0108_Product_DS_V1.1.pdf": {
+  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 class 2 exceeds 2500 V",
+  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 class C3 exceeds 1000 V",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
  }
 }
