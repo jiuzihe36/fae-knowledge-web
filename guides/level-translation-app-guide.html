@@ -226,6 +226,28 @@
 <li>[ ] 总线保持：原设计是否依赖内部上下拉（决定 LVC vs LVCH）</li>
 <li>[ ] 状态：是否 Draft（1T45），能否承诺量产</li>
 </ul>
+<h2 id="_1">典型案例</h2>
+<h3 id="118-v-mcu-33-v-i2c-400-khz">案例 1：1.8 V MCU 接 3.3 V I²C 传感器（开漏双向，400 kHz）</h3>
+<ul>
+<li><strong>场景</strong>：1.8 V 主控接 1 个 3.3 V I²C 从器件，速率 400 kHz（Fast-mode）；SCL/SDA 两根开漏、双向分时，板上没留外部上拉，也只留了 2 个通道位置。</li>
+<li><strong>选型</strong>：<code>EXS0102DC</code>（VSSOP-8L，2 bit）。空间紧可选 <code>EXS0102GE</code>（DFN-8L，1.40×1.00 mm，高 ≤0.4 mm）；三种封装脚位不同，不可直接互换。</li>
+<li><strong>接法 / 配置</strong>：VCC(A) = 1.8 V 接主控侧，VCC(B) = 3.3 V 接从器件侧（满足 VCC(A) ≤ VCC(B)）；A1/A2 接 SCL/SDA，B1/B2 接对应总线；靠内部 10 kΩ 上拉，不装外部上拉。OE 按 4.1 节经 10 kΩ 下拉到 GND（不浮空），需要常开时由 1.8 V 侧 GPIO 拉高使能（VIH 最小 0.65 × VCC(A) = 1.17 V，VIL 最大 0.35 × VCC(A) = 0.63 V）。两电源脚各就近 0.1 µF 去耦。</li>
+<li><strong>核对</strong>：开漏数据率 2 Mbps，400 kHz 为 20%（2 Mbps ÷ 400 kHz = 5 倍余量）；VCC(A)=1.8 V 在 1.3–5.5 V 内、VCC(B)=3.3 V 在 1.65–5.5 V 内；−40~85 ℃、VCC(A)=1.8±0.15 V、VCC(B)=3.3±0.3 V 下 tPLH/tPHL 最大 6.4/5.5 ns（A→B）、5.0/4.5 ns（B→A），相对 400 kHz 的 2.5 µs 周期可忽略（&lt;0.26%）；输出低电平最大 0.4 V（IO = 1 mA）；IOFF 最大 ±4 μA（−40~85 ℃）。总线电容大时按 0.8473 × 10 kΩ × C 核算上升沿（C = 30 pF 时约 254 ns）。</li>
+</ul>
+<h3 id="218-v-soc-33-v-spi-nor-flash40-mbps">案例 2：1.8 V SoC 读 3.3 V SPI NOR Flash，40 Mbps 边界</h3>
+<ul>
+<li><strong>场景</strong>：1.8 V SoC 经 4 线 SPI（SCLK / MOSI / MISO / CS#）接 3.3 V NOR Flash，目标 SCLK 40 MHz（40 Mbps），读回路径 Flash → SoC 要在下一个采样沿前稳定。</li>
+<li><strong>选型</strong>：<code>EXS0104PW</code>（TSSOP-14L，4 bit，自动方向）。4 根线全占满，无需 DIR 信号；40 Mbps 已到 EXS 全系 fdata 上限，超过 40 Mbps 只能换 8T245 路线（<code>EM74LVC8T245PW</code> / 需总线保持时 <code>EM74LVCH8T245PW</code>）。</li>
+<li><strong>接法 / 配置</strong>：VCC(A) = 1.8 V 接 SoC，VCC(B) = 3.3 V 接 Flash（VCC(A) ≤ VCC(B)）；A 侧接 SCLK/MOSI/CS#，MISO 走 B→A；OE 经 10 kΩ 下拉到 GND，由 SoC GPIO 拉高使能；每个电源脚 0.1 µF 去耦。读时序预算：T = 1/40 Mbps = 25 ns，半周期 12.5 ns；B→A tpd 最大 5.0 ns，留给 Flash tCLQV 与 PCB 的余量 = 12.5 − 5.0 = 7.5 ns；按 Flash tCLQV = 6 ns 计，只剩 12.5 − 5.0 − 6.0 = 1.5 ns。</li>
+<li><strong>核对</strong>：fdata 40 Mbps 为规格上限（推荐工作范围，−40~125 ℃ 表列），无超频余量；−40~85 ℃、VCC(A)=1.8±0.15 V、VCC(B)=3.3±0.3 V 下 tPLH/tPHL 最大 6.4/5.5 ns（A→B）、5.0/4.5 ns（B→A）。结论：40 Mbps 仅在 Flash tCLQV ≤ 6 ns 且 PCB 偏斜 &lt; 1.5 ns 时可接受；要拉开余量把 SCLK 降到 25 MHz（半周期 20 ns，余量 = 20 − 5.0 − 6.0 = 9.0 ns）。不要用 8T245 解决 40 Mbps 的读时序——其 tpd 最大 26.3 ns（−40~85 ℃，VCC(A)=1.8±0.15 V、VCC(B)=3.3±0.3 V），比半周期 12.5 ns 还大。</li>
+</ul>
+<h3 id="318-v-soc-gpio-33-v-en1t45draft">案例 3：1.8 V SoC 单向 GPIO 控 3.3 V 域 EN（1T45，Draft）</h3>
+<ul>
+<li><strong>场景</strong>：1.8 V SoC 的 GPIO 输出控制 3.3 V 电源域使能 EN，单向、负载只有高阻 EN 脚，无双向需求；1 个通道，板面只放得下 SOT23-6 级封装。</li>
+<li><strong>选型</strong>：<code>EM74LVC1T45GV</code>（SOT23-6L，1 bit，<strong>Draft</strong>）。更小封装可选 <code>EM74LVC1T45GW</code>（SOT363）、<code>EM74LVC1T45GS</code>（DFN1×1-6L）、<code>EM74LVC1T45GM</code>（DFN1×1.45-6L）、<code>EM74LVC1T45YZP</code>（BGA1.39×0.89-6B）。<strong>Draft 口径</strong>：规格书 Draft Rev 0.3（2026-10-15），官方目录未列，仅可按 Draft 送样评估、不承诺量产交期。</li>
+<li><strong>接法 / 配置</strong>：VCC(A) = 1.8 V 接 SoC，VCC(B) = 3.3 V 接 EN 域；A 接 GPIO，B 接 EN；DIR 直接接 VCC(A)（高 = A→B），不得浮空（无内部下拉）；两电源脚各 0.1 µF 去耦。DIR 高电平核对：VCC(A) = 1.8 V 落在 1.4–1.95 V 档，VIH 最小 0.65 × VCC(A) = 1.17 V，接 1.8 V 满足；VIL 最大 0.35 × VCC(A) = 0.63 V。</li>
+<li><strong>核对</strong>：两侧 1.2–5.5 V 覆盖 1.8/3.3 V；−40~85 ℃、VCC(A)=1.8±0.15 V、VCC(B)=3.3±0.3 V 下 tPLH 最大 8.0 ns、tPHL 最大 7.9 ns（A→B）；25 ℃ typ tPLH/tPHL 5.3/5.2 ns（Table 7，VCC(A)=1.2 V、VCC(B)=3.3 V 条件）。EN 翻转 &lt;1 MHz 时 8.0 ns 占周期 &lt;1%。静态电流 ICC（A+B）最大 4 μA（VCC = 1.65–5.5 V 档；1.2–5.5 V 档 16 μA），IOFF 最大 ±10 μA；输出 VOH ≥ VCCO − 0.1 V、VOL ≤ 0.1 V（IO = ±100 μA）。A 侧掉电时靠 IOFF 防反灌，B 侧不要继续被驱动。</li>
+</ul>
 <h2 id="7">7. 来源</h2>
 <ul>
 <li>实体页：[[exs0102]]、[[exs0104]]、[[exs0106]]、[[exs0108]]、[[lvc1t45]]、[[em74lvc8t245-em74lvch8t245]]、[[em74lvc4245a]]、[[em74lv1t04]]</li>

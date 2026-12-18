@@ -354,6 +354,28 @@
 <li>[ ] 是否车规项目（本组均未声明 AEC-Q100，另找 <code>-Q100</code> 系列）</li>
 <li>[ ] 是否 Draft 料（<code>EMS4485</code> 不可量产）</li>
 </ul>
+<h2 id="_2">典型案例</h2>
+<h3 id="133-v-mic-agnd-pop">案例 1：3.3 V 耳机座 MIC / AGND 双路静音（防插拔 pop）</h3>
+<ul>
+<li><strong>场景</strong>：手机/平板 3.5 mm 耳机座，L/R 已由主音频开关处理，需在插拔瞬间同时切断 MIC 与 AGND 两路；系统 3.3 V 供电，耳机 MIC 偏置与线路电平最高 1.5 Vrms，要求静态功耗低、关断隔离高。</li>
+<li><strong>选型</strong>：<code>EMS3518DRB</code>（双 SPST 耗尽型，DFN3x3-8L 3×3 mm）。两路独立 VDDx，可分别控制 MIC 与 AGND。不要用 <code>EMS3157GW</code> 这类通用模拟开关替代：其推荐 VA 为 0 ~ VCC（绝对最大 −0.3 ~ 6.5 V，products.json），信号不能过零。</li>
+<li><strong>接法 / 配置</strong>：VDD1/VDD2 各接 3.3 V 轨，VDDx 兼作控制：3.3 V = 隔离、&lt;0.4 V = 导通（耗尽型，掉电直通）；用 GPIO 经负载开关控制 VDDx，不要用 1.8 V GPIO 直接驱动供电脚。信号峰值 = 1.5 Vrms × √2 = 2.12 V，相对 3.3 V 供电下隔离态下限 −3.0 V 余量 0.88 V；VDD 脚就近去耦，MIC 偏置电阻放在开关靠耳机座一侧。</li>
+<li><strong>核对</strong>：<code>EMS3518DRB</code> 推荐 VDDx 2.0–5.0 V、VSW(ON) −3.0 ~ +5.0 V；VDDx = 3.3 V 时 VSW(OFF) −3.0 ~ +3.3 V（p4 Table 5），±2.12 V 在导通与隔离两态均满足。RON 0.85 Ω（typ，ISW = 50 mA，VSW = −3~3 V）、RFLAT 8.7 mΩ，THD+N −102 dB（0.7 Vrms、1 kHz、32 Ω），OIRR −115 dB（32 Ω、20 kHz）/−100~−108 dB（1 kΩ），tON 200 μs / tOFF 170 μs（1 kΩ、10 pF、VSW = 1.5 V），ESD HBM ±5 kV。DFN3x3-8L 3×3 mm、间距 0.65 mm、高 ≤0.8 mm（p2 Table 1、p11）。</li>
+</ul>
+<h3 id="2type-c-usb20-hs-15-vrms">案例 2：Type-C 口 USB2.0 HS 与模拟音频复用（1.5 Vrms 线路电平）</h3>
+<ul>
+<li><strong>场景</strong>：USB Type-C 设备取消 3.5 mm 座，D+/D− 与 R/L 共用连接器：USB2.0 HS 数据与 1.5 Vrms 模拟音频二选一，VCC 3.3 V，1.8 V MCU 控制，VBUS 直连。</li>
+<li><strong>选型</strong>：<code>EMS4321RSW</code>（DPDT，QFN1.4×1.8-10L）。同规格可评估 <code>EMS4320RSW</code>（同为 QFN1.4×1.8-10L、2.5–5.5 V）。</li>
+<li><strong>接法 / 配置</strong>：D+/R、D−/L 分别接 Type-C D± 与音频 R/L；SEL 接 1.8 V GPIO，内部 4 MΩ 下拉，默认态确定，无需外加电阻。音频峰值 = 1.5 Vrms × √2 = 2.12 V，相对 VAUDIO 推荐 ±2.5 V 余量 0.38 V；若做 2 Vrms（±2.83 V）会超推荐工作区，只能降幅或换方案。VBUS 脚按推荐 0–12 V 设计（绝对最大 12 V，p5 Table 4；p1 特性页写 13 V，取严 12 V）。</li>
+<li><strong>核对</strong>：<code>EMS4321RSW</code> VCC 2.5–5.5 V，VAUDIO −2.5 ~ +2.5 V；RONAudio 0.9 Ω typ / 1.2 Ω max（VL/R = −2~2 V、ION = 60 mA），ΔRON/RFLAT 0.02 Ω；THD −105 dB（32 Ω、0.7 Vrms）/ −110 dB（1 kΩ、1.5 Vrms），OIRR 音频 −100 dB、USB −40 dB（240 MHz、50 Ω），USB BW 1000 MHz、RONUSB 3.4 Ω typ / 4.5 Ω max；D±/R、D−/L OVP 阈值 4.8 V。VCC = 3.3 V 时 VIH 1.5 V / VIL 0.5 V（3–3.5 V 档），1.8 V GPIO 高电平余量 0.3 V，可直驱。ICC-A 66 μA / ICC-U 35 μA；ESD HBM ±3 kV，外露 Type-C 口需外加 TVS。封装 1.4×1.8 mm、间距 0.4 mm、高 ≤0.6 mm（p2 Table 1）。</li>
+</ul>
+<h3 id="335-mm-fm-draft">案例 3：3.5 mm 耳机座地线/麦克风切换与 FM 天线（Draft 评估）</h3>
+<ul>
+<li><strong>场景</strong>：手机/平板保留 3.5 mm 座，需在 SLEEVE 与 RING2 之间切换以兼容不同耳机线序，并让 FM 天线信号经地线通路通过；VDD 3.3 V，待机电流敏感。</li>
+<li><strong>选型</strong>：<code>EMS4798YFG</code>（WLCSP-9B 1.17×1.17 mm，<strong>Draft</strong> V1.0，未量产，仅作评估）。注意它只切 MIC/地线（推荐 VIO 0–3.3 V），不承担 L/R 负压摆幅；负压音频通路仍需 <code>EMS3580RSV</code> / <code>EMS4320RSW</code> 一类。</li>
+<li><strong>接法 / 配置</strong>：VDD 接 3.3 V（2.6–5.0 V），SELECT 接 1.8 V GPIO：VDD = 3.3 V 时 VIH min 1.4 V、VIL max 0.4 V，1.8 V 高电平余量 0.4 V；内部 RPD 460 kΩ typ，悬空为下拉。SELECT/MICP/RING2/SLEEVE 推荐最高 3.3 V，5 V MCU 必须加电平转换或分压。FM 信号经内部地线 FET（RF1/RF2）通过，地线通路按 110 mΩ 低阻设计。</li>
+<li><strong>核对</strong>：<code>EMS4798YFG</code> VDD 2.6–5.0 V；地线 FET RON 110 mΩ typ（VDD = 2.6 V、IGND = 10 mA，p6 Table 6；概述段写 115 mΩ，两处不一致，按表值并注明口径），MIC 线开关 RS1A/RS1B 5.3 Ω typ；IQ 0.1 μA typ / 1 μA max（VDD = 4.5 V、VMICP = 1.8 V–VDD、检测完成后）；tON 1.4 μs / tOFF 70 ns / tBBM 1.4 μs（VIS = 0.4 V、RL = 50 Ω）；THD(MIC) 0.01% typ（p1）；ESD HBM &gt; 2000 V（Class 2）、CDM &gt; 1000 V（Class C3）。<strong>Draft 状态</strong>：实体页 tags 标 draft、confidence low，Rev.1.0 载带/Reel 尺寸留空，量产前须以正式版规格书复核。</li>
+</ul>
 <h2 id="7">7. 来源</h2>
 <ul>
 <li>实体页：[[ems3515]]、[[ems3550]]、[[ems3580]]、[[ems4320]]、[[ems4485]]</li>

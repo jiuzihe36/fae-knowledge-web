@@ -1432,7 +1432,7 @@
         'placeholder="按场景名 / 型号 / 功能筛选（如 USB、I2C、缓冲）" autocomplete="off">' +
         '<span id="appCount" class="count-pill">' + d.total + " 个场景</span></div></div>";
       html += '<div id="appGrid" class="app-grid">' + appCardsHtml(d.items, PENDING_APP_Q) + "</div>";
-      /* 应用指南（14 篇，来自 wiki applications，由 build_guides.py 渲染成 guides/ 静态页） */
+      /* 应用指南（16 篇，来自 wiki applications，由 build_guides.py 渲染成 guides/ 静态页） */
       html += '<h3 class="page-h3">应用指南</h3><div id="guideBox" class="guide-list">' +
         '<span class="muted">加载中…</span></div>';
     }

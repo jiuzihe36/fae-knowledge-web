@@ -291,6 +291,28 @@
 <li>[ ] 型号带封装尾缀且与焊盘一致（<code>PW</code> = TSSOP，<code>D</code> = SOP）</li>
 <li>[ ] 车规需求单独确认（本线无 Q100 料）</li>
 </ul>
+<h2 id="_2">典型案例</h2>
+<h3 id="133-v-4">案例 1：3.3 V 子卡热插拔，4 位管理总线上电即隔离</h3>
+<ul>
+<li><strong>场景</strong>：3.3 V 背板，4 位单端管理总线（信号 0–3.3 V），子卡带电插拔；背板先上电、子卡后插，要求近零延迟且不整形边沿，环境 −40~+125 ℃。</li>
+<li><strong>选型</strong>：<code>EM74CBTLV3125PW</code>（TSSOP-14L，4-bit，2.3–3.6 V）；8 位用两颗。需要驱动长线或扇出时改用 <code>EM74LVC245APW</code>，不要用无源开关硬推。</li>
+<li><strong>接法 / 配置</strong>：4 个 nOE 并接后经 10 kΩ 上拉至 3.3 V，MCU 只在 VCC 稳定后拉低接管；插卡顺序 GND → 3.3 V → 信号 → nOE 拉低。复位/上电默认态计算：II max ±20 µA（125 ℃），10 kΩ 上压降 = 20 µA × 10 kΩ = 0.2 V，nOE 高电平 = 3.3 V − 0.2 V = 3.1 V。子卡储能电容经预充/热插拔控制器限流，不指望开关限流（ISW 绝对最大 ±128 mA）。</li>
+<li><strong>核对</strong>：推荐 VCC 2.3–3.6 V、VSW 0–VCC，3.3 V 信号在范围内（绝对最大 VSW = VCC + 0.5 V）；RON 在 VCC 3.0–3.6 V、ISW 24 mA 下 typ 2.5 Ω，max 4.5 Ω（−40~+85 ℃）/ 5.5 Ω（−40~+125 ℃），24 mA 通路压降 2.5 Ω × 24 mA = 60 mV typ、5.5 Ω × 24 mA = 132 mV max（125 ℃）；tpd max 0.3 ns（−40~+85 ℃）/ 0.4 ns（−40~+125 ℃），ten typ 2.8 ns、max 4.2 ns（85 ℃）/ 5.3 ns（125 ℃）@3.0–3.6 V；nOE 3.1 V &gt; VIH min 2.0 V（3.0–3.6 V 档），余量 1.1 V；子卡断电 VCC = 0 时 IOFF ±10 µA（85 ℃）/ ±50 µA（125 ℃），满足「断电板卡不加载总线」。</li>
+</ul>
+<h3 id="233-v-1-of-2">案例 2：3.3 V 四线管理总线 1-of-2 分段与热切换</h3>
+<ul>
+<li><strong>场景</strong>：3.3 V 管理总线 4 根（SCL/SDA + 中断 + 复位），400 kHz 开漏信号，需在本地主控与调试口之间 2 选 1，且一侧可能断电；要求切换不扰动总线、延迟可忽略。</li>
+<li><strong>选型</strong>：<code>EM74CBTLV3257PW</code>（TSSOP-16L，quad 1-of-2，2.3–3.6 V，公共 S/OE）；4 选 1 的管理总线改用 <code>EM74CBTLV3253PW</code>（双 1-of-4，1OE/2OE 独立）。</li>
+<li><strong>接法 / 配置</strong>：OE 经 10 kΩ 上拉至 3.3 V（OE = HIGH 时全部关断，与 S 无关）；S 经 10 kΩ 下拉到 GND 给确定电平，避免悬空停在中间电平（ΔICC 300 µA @85 ℃ / 2000 µA @125 ℃，VCC = 3.6 V）；两侧 4.7 kΩ 上拉保留，无源开关不产生上拉。热切换按「OE 拉高关断 → 改 S → OE 拉低使能」，不依赖先断后通保证。</li>
+<li><strong>核对</strong>：OE 默认态 10 kΩ 压降 = 20 µA × 10 kΩ = 0.2 V（II max ±20 µA @125 ℃），3.1 V &gt; VIH min 2.0 V（3.0–3.6 V 档）；RON typ 2.5 Ω / max 4.5 Ω（85 ℃）/ 5.5 Ω（125 ℃）@3.0–3.6 V，按 3 mA 灌电流计压降 7.5 mV typ、16.5 mV max（125 ℃）；tdis(OE) max 5.0 ns（85 ℃）/ 6.0 ns（125 ℃），ten(OE) max 4.3 ns（85 ℃）/ 5.3 ns（125 ℃），最坏关断窗口 6.0 ns + 5.3 ns = 11.3 ns，远小于 400 kHz 的 2.5 µs 周期；tpd max 0.3 ns（85 ℃）/ 0.4 ns（125 ℃）；f(−3dB) typ 240 MHz（VCC = 3.3 V，RL = 50 Ω）；VCC = 0 时 IOFF ±10 µA（85 ℃）/ ±50 µA（125 ℃）。</li>
+</ul>
+<h3 id="35-v-8">案例 3：5 V 背板 8 位双向总线，断电板卡不能倒灌</h3>
+<ul>
+<li><strong>场景</strong>：5 V 背板，8 位双向数据总线，插板中有一块可能单独断电维护；总线仍带电，要求断电板卡不拉低总线、不向本板 VCC 倒灌，重载 32 mA、5 V TTL 电平。</li>
+<li><strong>选型</strong>：<code>EM74LVC245APW</code>（TSSOP-20L，1.65–5.5 V，8 位三态收发器，带 IOFF）；仅「整板同时上电、不需断电隔离」的纯 5 V 缓冲可用 <code>EM74HCT541PW</code>（4.5–5.5 V，VIH 2.1 V），但它无 IOFF 且有输入钳位二极管，不能用于本场景。</li>
+<li><strong>接法 / 配置</strong>：OE 经 10 kΩ 上拉至 5 V（上电时随 VCC 一起为高、默认高阻；VCC = 0 时由 IOFF 保持高阻），DIR 经 10 kΩ 固定电平（如高电平 A→B），不得悬空；5 V 总线接 A/B 端口，输入与三态输出均允许 0–5.5 V；插拔顺序 GND → VCC → 信号。OE 默认态计算：II max ±10 µA（125 ℃，VCC = 5.5 V），10 kΩ 压降 = 10 µA × 10 kΩ = 0.1 V，OE = 5 V − 0.1 V = 4.9 V。</li>
+<li><strong>核对</strong>：VCC 推荐 1.65–5.5 V 覆盖 5 V 轨；VCC = 0、VI 或 VO = 5.5 V 时 IOFF ±10 µA（85 ℃）/ ±20 µA（125 ℃）；VIH min = 0.7VCC，5.5 V 时 3.85 V，4.9 V 余量 1.05 V；VCC = 4.5 V、IO = ±32 mA 时 VOH ≥3.8 V（85 ℃）/ 3.4 V（125 ℃）、VOL ≤0.55 V（85 ℃）/ 0.8 V（125 ℃）；tpd max 6.5 ns（85 ℃）/ 7.6 ns（125 ℃）、ten max 13.9 ns / 15.0 ns、tdis max 13.3 ns / 14.1 ns（4.5–5.5 V 档）；IO 绝对最大 ±50 mA。对照：<code>EM74HCT541PW</code> 的输入钳位电流 IIK ±20 mA（VI &lt; −0.5 V 或 VI &gt; VCC + 0.5 V），无 IOFF 指标——断电板卡接在带电 5 V 总线上时钳位二极管把总线电流灌入 VCC 轨，故只适合整板同时上电的场合（其 VOH ≥3.84 V @ −6 mA、VCC = 4.5 V、85 ℃，125 ℃ 为 3.7 V；tpd max 20 ns @4.5 V / 85 ℃、25 ns / 125 ℃）。</li>
+</ul>
 <h2 id="7">7. 来源</h2>
 <ul>
 <li>实体页：[[em74cbtlv3257]]、[[em74cbtlv3253]]、[[em74cbtlv3125]]、[[em74cbtlv3126]]、[[em74lvc245a-em74lvch245a]]、[[em74hc541-em74hct541]]</li>

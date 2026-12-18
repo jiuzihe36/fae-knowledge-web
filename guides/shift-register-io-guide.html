@@ -153,6 +153,31 @@
 <li>[ ] 控制线数量与 MCU 引脚预算（3 线 vs 并口）</li>
 <li>[ ] 上电默认态要求（595 上电为 0）</li>
 </ul>
+<h2 id="_1">典型案例</h2>
+<blockquote>
+<p>三个案例都按 5 V 系统、−40~+85 °C 档核算。除注明「假设」的客户 BOM 参数（LED 的正向压降 VF）外，所有数值均取自对应实体页的电气特性表。</p>
+</blockquote>
+<h3 id="18-8-8-595-mcu-3">案例 1：8 位 8 段数码管静态显示（8 片 595 级联，MCU 只用 3 线）</h3>
+<ul>
+<li><strong>场景</strong>：5 V 单板驱动 8 位共阴数码管（8 段 × 8 位 = 64 段），全静态点亮、每段目标 5 mA；要求整屏一次刷新、移位过程看不到鬼影；LED 为红光，VF ≈ 2.0 V（客户 BOM 假设值）；环境按 −40~+85 °C 档核算。</li>
+<li><strong>选型</strong>：<code>EM74HC595AD</code>（SOP-16L，2.0–6.0 V）× 8；布局紧的用 <code>EM74HC595APW</code>（TSSOP-16L，体宽 4.4 mm）。不用 <code>EM74HC164AD</code>：无输出锁存，移位过程中段码会逐段乱跳（见 §4 第 1 条）。若客户原按 4094 布线，可换 <code>EM74HC4094D</code>（同类带锁存，但引脚定义不同、不能直插替换；该型号规格书为 Draft V0.9，量产前须确认）。</li>
+<li><strong>接法 / 配置</strong>：MCU 3 线 —— SER → 第 1 片 DS，Q7' → 下一片 DS 串成 8 片链（接 Q7' 不是 Q7）；SHCP、STCP 各自并联到 8 片；OE 直接接地（低有效），MR 由 MCU 引出（复位用、正常运行时保持高）。限流电阻按 R = (VCC − VF − VOL) / I_LED：VOL 取规格书 4.5 V / IO = 6.0 mA 条件下的最大值 0.33 V，R = (5.0 − 2.0 − 0.33) / 5 mA = 534 Ω → 取 560 Ω，实得 I = 2.67 V / 560 Ω = 4.77 mA。每片 8 段全亮 8 × 4.77 = 38.2 mA，整屏 64 段 64 × 4.77 = 305 mA（计入 5 V 电源预算）。刷新：64 bit ÷ 100 kHz = 640 µs/帧 ≈ 1.5 kHz，64 个 SHCP 之后再给 1 个 STCP 脉冲。</li>
+<li><strong>核对</strong>：实体页 Table 6 —— VOL ≤ 0.33 V @ IO = 6.0 mA、VCC = 4.5 V（−40~+85 °C 档），本设计 4.77 mA 比该测试条件低 1.23 mA（约 20% 余量），用 0.33 V 反推的电流自洽；每片 38.2 mA 未超 Table 4 的 IGND 限值 −70 mA，单路 4.77 mA 远小于 IO 绝对最大 ±35 mA；静态 ICC 13.7 µA（Typ，@ VCC = 6.0 V），动态 CPD 55 pF → 55 pF × 5² × 100 kHz ≈ 0.14 mW，加上输出 8 × 4.77 mA × 0.33 V = 12.6 mW，合计约 12.7 mW ≪ Ptot 500 mW。时序 Table 7：tpd SHCP→Q7' max 15 ns @ VCC = 4.5 V、fmax 24 MHz（min，同条件、−40~+85 °C 档），100 kHz 位时钟余量约 240×；tSU DS→SHCP 13 ns（min）、th 3 ns，10 µs 位周期下走数据无压力。8 片 SHCP 输入电容 8 × 1.2 pF = 9.6 pF，100 kHz 下不必再加缓冲。上电不闪：按 §2.1 上电默认态 595 输出为 0，共阴数码管全灭；为不依赖上电随机态，MR 由 MCU 引出，初始化时先给 MR 一个低脉冲、再把全 0 移入并打 STCP。</li>
+</ul>
+<h3 id="224-3-165-mcu-4">案例 2：24 路拨码 + 按键回读（3 片 165 级联，MCU 4 线）</h3>
+<ul>
+<li><strong>场景</strong>：5 V 工控板要回读 16 位拨码（参数设定）+ 8 个面板按键，共 24 路；按键侧用 10 kΩ 上拉 + 100 nF 对地做硬件去抖；MCU 只剩 4 根 GPIO；要求移位期间输入变化也不丢状态。</li>
+<li><strong>选型</strong>：<code>EM74HC165AD</code>（SOP-16L，2.0–6.0 V）× 3。若「移位过程中输入还在变、必须先把输入锁住再移」，改用 <code>EM74HC597D</code>（2.8–6.0 V，并行存储寄存器 + 输入锁存，装载/清零可覆盖）—— 注意 597 最低 2.8 V，2.0 V 系统不能用；5 V 系统 TTL 驱动可选同档 <code>EM74HCT597D</code>（4.5–5.5 V）。</li>
+<li><strong>接法 / 配置</strong>：每片接 8 路 D0–D7；PL 三片并联到 1 根 GPIO，CP 并联（可挂 SPI SCK），CE 接地（CE 拉高会关掉 CP 输入）；级联走 第 1 片 Q7 → 第 2 片 DS、第 2 片 Q7 → 第 3 片 DS、第 3 片 Q7 → MCU 数据脚；未用输入接 GND 或 VCC。去抖网络 τ = 10 kΩ × 100 nF = 1 ms，按键变化后等 5τ = 5 ms 再拉 PL 锁存（拨码是静态输入，无需等待）。读一帧 24 bit：24 ÷ 100 kHz = 240 µs。</li>
+<li><strong>核对</strong>：实体页 Table 7（VCC = 4.5 V、−40~+85 °C 档）—— tW PL LOW 15 ns（min）、trec PL→CP/CE 15 ns、tSU Dn→PL 15 ns、th 4 ns：MCU 给 1 µs 的 PL 低脉冲，约 66× 余量；RC 的 5 ms 稳定时间远大于 15 ns 的 tSU。CP 脉宽 20 ns（min）、fmax 24 MHz（min，同条件），100 kHz 余量约 240×；tpd CP→Q7 max 15 ns，3 片 Q7→DS 链 3 × 15 = 45 ns，远小于 10 µs 位周期。静态 ICC 12.7 µA（Typ）/ 20 µA（max，@ VCC = 6.0 V），3 片合计 ≤ 60 µA。输入电容 CI 1.5 pF/路，24 路共 36 pF，与 100 nF 去抖电容相比可忽略。</li>
+</ul>
+<h3 id="38-spi-1-138-16">案例 3：8 路 SPI 从机片选扩展（1 片 138；两片可到 16 路）</h3>
+<ul>
+<li><strong>场景</strong>：5 V 主板，MCU 的 SPI（SCK 1 MHz）挂 8 个从机，片选需互斥、低有效；只占 3 根 GPIO；要求上电复位期间 8 路 CS 全部保持高（无效），避免从机被误选；下一版要扩到 16 路。</li>
+<li><strong>选型</strong>：<code>EM74HC138D</code>（SOP-16L，2.0–6.0 V）；紧凑布局用 <code>EM74HC138PW</code>（TSSOP-16L）。地址若来自 3.3 V/TTL 器件选 <code>EM74HCT138D</code>（4.5–5.5 V，TTL 输入电平）；5 V CMOS 推挽直接用 HC 即可。</li>
+<li><strong>接法 / 配置</strong>：A0–A2 接 3 根 GPIO；E1、E2 接地；E3 接 MCU 的 1 根 GPIO 当总使能 —— 按规格书概述「Every output will be HIGH unless E1 and E2 are LOW and E3 is HIGH」，复位期间把 E3 拉 LOW，Y0–Y7 全高、CS 全部无效。Y0–Y7 直连各从机 CS，每路 10 kΩ 上拉到 5 V：被选中的那路灌 5 V / 10 kΩ = 0.5 mA。扩 16 路：两片 138 共用 A0–A2，A3 接第 1 片 E1、接第 2 片 E3（其余使能接地）→ 4 根地址线得到 16 路互斥片选。</li>
+<li><strong>核对</strong>：实体页 Table 7 —— tpd An→Yn max 37 ns @ VCC = 4.5 V（−40~+85 °C 档）/ 42 ns（−40~+125 °C 档），2.0 V 时 max 120 ns / 130 ns；1 MHz SCK 周期 1000 ns，扣掉 37 ns 后从机 CS 的建立预算还有 963 ns。输出灌 0.5 mA，远小于 Table 6 的 VOL 测试条件 IO = 4.0 mA（VOL ≤ 0.33 V @ VCC = 4.5 V），低电平余量充足；单路 0.5 mA 远小于 IO 绝对最大 ±25 mA。ICC 20 µA（max，@ VCC = 6.0 V，85 °C 档）/ 40 µA（125 °C 档）；CI 4.0 pF（Typ，静态特性表），两片并联后每根地址线 8 pF。规格书概述给的上限是 4 片 '138 + 1 个反相器做 1-of-32（5 线 → 32 线）。</li>
+</ul>
 <h2 id="6">6. 来源</h2>
 <ul>
 <li>实体页：[[em74hc595a]]、[[em74hc164a]]、[[em74hc165a]]、[[em74hc597-em74hct597]]、[[em74hc4094-em74hct4094]]、[[em74hc138-em74hct138]]</li>

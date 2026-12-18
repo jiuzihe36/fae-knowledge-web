@@ -370,6 +370,28 @@
 <li>[ ] 型号尾缀与封装（<code>EM74HCT245D</code> SOP-20L / <code>EM74AHCT1G00GV</code> SOT23-5L / <code>EM74LVC1T45GV</code> <strong>Draft</strong> SOT23-6L）</li>
 <li>[ ] 状态：1T45 系列为 <strong>Draft</strong>，可送样、不承诺量产交期</li>
 </ul>
+<h2 id="_1">典型案例</h2>
+<h3 id="133-v-mcu-4-5-v-hct">案例 1：3.3 V MCU 的 4 路片选进 5 V 域 HCT 译码门（只改门槛、不改输出摆幅）</h3>
+<ul>
+<li><strong>场景</strong>：3.3 V MCU（±10% 电源）的 4 路 GPIO 片选/使能送进 5 V 域做与非译码，脉宽 ≥1 µs（≤1 MHz）；输出只进 5 V 侧逻辑，不需要降压。原设计用 <code>EM74HC00D</code>，典型现场问题是常温能通、低压批或高低温批误触发。</li>
+<li><strong>选型</strong>：<code>EM74HCT00D</code>（SOP-14L，4 路 2 输入与非门，TTL 输入）；只用一路门时用 <code>EM74AHCT1G00GV</code>（SOT23-5L，tpd max 8.0 ns @4.5–5.5 V、CL=15 pF，ΔICC 1.35 mA/脚）。</li>
+<li><strong>接法 / 配置</strong>：MCU GPIO 推挽直连 HCT 输入（3.3 V ≤ VCC=5 V，未超推荐 VI 上限，不需要串限流电阻；只有输入高于 VCC 时才需按规格书串限流电阻）；同脚位把原 HC 换成 HCT，VCC=5.0 V（4.5–5.5 V 档）。VCC 就近去耦，未用输入接 VCC 或 GND；门电路没有 DIR/OE。</li>
+<li><strong>核对</strong>：<code>EM74HCT00D</code> VIH min 2.0 V（4.5–5.5 V 全档）、VIL max 0.8 V；3.3 V−10%=2.97 V，对 VIH 余量 2.97−2.0=<strong>0.97 V</strong>；驱动 VOL ≤0.4 V 时对 VIL 余量 0.8−0.4=<strong>0.4 V</strong>。原 <code>EM74HC00D</code> 在 4.5 V 供电下 VIH min 3.15 V，3.3 V−5%=3.135 V 已经越界——这就是误触发的根因。速率：<code>EM74HCT00D</code> tpd max 19 ns（VCC=4.5 V），占 1 µs 脉宽 19 ns/1000 ns=<strong>1.9%</strong>，满足；要更快换 <code>EM74AHCT1G00GV</code>（8.0 ns max）。代价：ΔICC 每脚 1.55 mA（VI=VCC−2.1 V、VCC=5.5 V、−40~85 ℃），4 脚同时为 3.3 V 高电平按此估 4×1.55=<strong>6.2 mA</strong> 静态增量；低功耗/电池产品待机预算过不了就改案例 2 的 1T45（<strong>Draft</strong>）方案。</li>
+</ul>
+<h3 id="233-v-mcu-1-mbps-uart-tx-5-v5-v-ab">案例 2：3.3 V MCU 的 1 Mbps UART TX 升到 5 V，5 V 侧整轨可掉电（固定 A→B）</h3>
+<ul>
+<li><strong>场景</strong>：3.3 V MCU 的 UART TX（1 Mbps，推挽）送 5 V 域 CMOS 输入；单向、方向设计期定死、单通道；待机时 5 V 支路整轨关断、3.3 V 常开，要求不反灌。</li>
+<li><strong>选型</strong>：<code>EM74LVC1T45GV</code>（SOT23-6L，<strong>Draft</strong> Rev 0.3，可送样、不承诺量产交期）。若只要反相且不需要掉电高阻，可改用 <code>EM74LV1T04GV</code>（VCC=5 V 时 VIH 2.03 V，输出跟随 VCC）。</li>
+<li><strong>接法 / 配置</strong>：VCC(A)=3.3 V（收 3.3 V 信号的一侧），VCC(B)=5.0 V（输出侧）；<strong>DIR 接 VCC(A)（高）= A→B</strong>，DIR 不许浮空，本器件没有 OE。两侧 VCC 各自就近去耦；待机时关断 VCC(B)，A/B 两口自动进高阻。</li>
+<li><strong>核对</strong>：A 侧 VCCI=3.3 V 档 VIH min 2.2 V、VIL max 0.8 V；3.3 V−10%=2.97 V，高电平余量 2.97−2.2=<strong>0.77 V</strong>。B 侧为推挽输出、摆幅跟随 VCC(B)=5 V：VOH min 按 Table 6 的 VCCO=4.5 V、IO=−32 mA 行是 3.8 V（−40~85 ℃）/3.7 V（−40~125 ℃），对 5 V CMOS 输入按 0.7·5 V=3.5 V 核，余量 3.8−3.5=<strong>0.3 V</strong>（85 ℃）/3.7−3.5=<strong>0.2 V</strong>（125 ℃）。速率：Draft Rev 0.3 Table 9，VCC(A)=3.3 V±0.3 V、VCC(B)=5.0 V±0.5 V、A→B，−40~+85 ℃ 下 tPLH max 4.4 ns、tPHL max 4.0 ns（−40~+125 ℃ 档 4.9/4.4 ns），占 1 Mbps 位宽 1000 ns 的 4.4/1000=<strong>0.44%</strong>。待机/掉电：双侧上电 ICC ≤16 µA；VCC(B)=0 V 时 B 口 IOFF ≤±10 µA（−40~+125 ℃ 档）、A/B 自动高阻；5 V 侧整轨掉电时 B 口不得外接带电器件（suspend 时 VO 绝对最大 4.6 V）。</li>
+</ul>
+<h3 id="35-v-33-v-mcu-gpio-ba">案例 3：5 V 域缓冲器输出降到 3.3 V MCU GPIO（固定 B→A）</h3>
+<ul>
+<li><strong>场景</strong>：5 V 板卡上的 <code>EM74HCT245D</code> 输出（5 V CMOS 摆幅）送 3.3 V MCU GPIO 计数输入，最大 100 kHz；单向、MCU 不能承受 5 V，输出必须降到 3.3 V。</li>
+<li><strong>选型</strong>：<code>EM74LVC1T45GV</code>（SOT23-6L，<strong>Draft</strong>）；若源端是双极 TTL 输出（VOH 只有 2.4 V 量级）则过不了 1T45 的 5 V 侧 VIH 3.5 V，应改用 <code>EM74LV1T04GV</code>（VCC=3.3 V 时 VIH 1.41 V，余量 2.4−1.41=<strong>0.99 V</strong>，注意它是反相输出）。</li>
+<li><strong>接法 / 配置</strong>：VCC(B)=5.0 V（收 5 V 信号的一侧），VCC(A)=3.3 V（输出侧）；<strong>DIR 接 GND（低）= B→A</strong>（DIR 参考 VCC(A)，不许浮空）；5 V 侧输入推荐 VI 0–5.5 V；A 侧推挽输出直进 MCU GPIO，无需外部上拉；两侧就近去耦，无 OE。</li>
+<li><strong>核对</strong>：B 侧 VCCI=5.0 V 档 VIH min 0.7·5.0=<strong>3.5 V</strong>、VIL max 0.3·5.0=1.5 V（4.5 V 供电时 VIH 3.15 V）。源端 <code>EM74HCT245D</code> 在 VCC=4.5 V、IO=−20 µA 时 VOH ≥4.4 V、IO=6 mA 时 VOL ≤0.4 V：对 VIH 余量 4.4−3.5=<strong>0.9 V</strong>（4.5 V 供电档 4.4−3.15=1.25 V），对 VIL 余量 1.5−0.4=<strong>1.1 V</strong>。A 侧输出跟随 VCC(A)=3.3 V：VOH ≥3.3−0.1=<strong>3.2 V</strong>（IO=−100 µA），对 MCU VIH 按 0.7·VCC≈2.3 V 核，余量 3.2−2.3=<strong>0.9 V</strong>；VOL ≤0.1 V（IO=100 µA）。速率：Table 9 同条件 B→A，−40~+85 ℃ 下 tPLH max 5.4 ns、tPHL max 4.5 ns（−40~+125 ℃ 档 6.0/5.0 ns），对 100 kHz（半周期 5 µs）占比 0.11%。</li>
+</ul>
 <h2 id="8">8. 来源</h2>
 <ul>
 <li>实体页：[[em74hc00-em74hct00]]（HC/HCT 阈值与 ΔICC）、[[em74ahc1g00-em74ahct1g00]]（AHCT 阈值、5.5 V 容限）、[[em74hc245-em74hct245]]（HCT245 的 2.7 V 下限与单 VCC 架构）、[[em74lv1t04]]（单电源低阈值升/降压）、[[lvc1t45]]（<strong>Draft Rev 0.3</strong>，固定方向全部参数）、[[exs0102]]、[[exs0104]]（自动方向、阈值与 10 kΩ 上拉）</li>

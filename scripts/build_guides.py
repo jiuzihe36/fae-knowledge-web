@@ -9,6 +9,7 @@
 用法: python3 scripts/build_guides.py
 """
 import json, re
+from datetime import date
 from pathlib import Path
 
 import markdown
@@ -33,6 +34,8 @@ SCENES = {
     "open-drain-i2c-guide": ["开漏输出与电平转换", "开漏线与逻辑", "I2C 总线与中断驱动"],
     "latch-decoder-guide": ["数据锁存与状态保持", "地址译码与片选"],
     "ttl-compat-fixed-direction-guide": ["5V TTL 电平兼容", "单向电平转换（DIR 型）"],
+    "exb-auto-direction-guide": ["双向数据总线电平转换"],
+    "cabin-infotainment-guide": ["音频信号切换", "USB/HDMI 高速信号切换", "双向数据总线电平转换", "车规应用（AEC-Q100）"],
 }
 
 PAGE = """<!DOCTYPE html>
@@ -120,7 +123,7 @@ for f in sorted(WIKI.glob("*.md")):
         "words": len(re.findall(r"[\u4e00-\u9fa5]", body)),
     })
 
-json.dump({"generated": "2026-11-06", "total": len(items), "items": items},
+json.dump({"generated": date.today().isoformat(), "total": len(items), "items": items},
           open(SITE / "data" / "guides.json", "w", encoding="utf-8"),
           ensure_ascii=False, separators=(",", ":"))
 

@@ -291,6 +291,31 @@
 <li><strong>忽略锁存/电流回灌</strong>：耗尽型负压开关（如 [[ems3515]]）用于隔离负压路径，不要在普通 USB 开关上硬接负压。</li>
 <li><strong>车规与消费不分</strong>：车上用 Q100 版本（[[ems23157-q100]]），消费用无后缀版本。</li>
 </ol>
+<h2 id="_1">典型案例</h2>
+<blockquote>
+<p>以下案例的器件参数逐条取自对应型号实体页「电气特性全集」（EMS4000_Product_DS_V1.7、EMS4100_Product_DS_V1.4、EMS4321_Product_DS_V1.0），型号尾缀与站点产品库一致；三款源文件均为正式版 Product_DS（非 Draft）。文中标注「推算」的数值为由规格书参数代入公式所得，非规格书原表数字。</p>
+</blockquote>
+<h3 id="1type-c-usb20-d-vbus-d">案例 1：Type-C 母座 USB2.0 D± 双口切换，防相邻 VBUS 短接到 D± 的过压浪涌</h3>
+<ul>
+<li><strong>场景</strong>：手机/平板 Type-C 母座的 D+/D- 需在 SoC PHY 与副口（调试/扩展）之间 2:1 切换；系统 VDD=3.3 V 单电源，控制 GPIO 为 1.8 V 电平；插拔时相邻 VBUS 可能短到 C0±，要求不加外部 TVS 也能扛住过压浪涌；未插入时整机待机要省电。</li>
+<li><strong>选型</strong>：<code>EMS4000MS</code>（MSOP-10L，3.0×3.0 mm，高≤1.1 mm，2.5–4.5 V，-40~+125 ℃）；堆叠空间紧可选同规格表的 <code>EMS4000DRC</code>（DFN3x3-10L，3.0×3.0 mm，高≤0.8 mm）。</li>
+<li><strong>接法 / 配置</strong>：VDD=3.3 V 就近放 0.1 µF 去耦；C0± 接 Type-C 座 D±，L0± 接 SoC PHY、L1± 接副口；SEL/EN̅ 由 1.8 V GPIO 直驱；EN̅ 经上拉接 VDD 时器件关断，IDD 由 EN̅=0 V 的 typ 42 µA 降到 EN̅=3.5 V 的 typ 10 µA。C0± 侧不外加 TVS，靠片内 OVP 动作。</li>
+<li><strong>核对</strong>：带宽 BW（RL=50 Ω，CL=0 pF，0 dBm）min 0.9 GHz / typ 1 GHz，插入损耗标称 -1 dB@200 MHz、-2 dB@650 MHz、-3 dB@1 GHz（p1），对 480 Mbps hi-speed 有充足余量；RON typ 10 Ω / max 13 Ω（VIS=0–0.4 V，IOUT=8 mA），通道匹配 ΔRON typ 0.1 Ω / max 0.5 Ω。OVP 锁存阈值 VFP min 4.6 / typ 4.9 / max 5.2 V（迟滞 typ 300 mV），C0± 可扛 DC 7 V 并自动关断；10 V 短路到 C0±、RL=1 kΩ 时系统侧钳位 max 8 V、响应 tFP typ 200 / max 300 ns，恢复 tFPR typ 40 ns；C0± 满足 IEC 61000-4-5 ±20 V 浪涌而无需外置 TVS（p1）。控制电平 VIH min 1.6 V、VIL max 0.5 V：1.8 V 高电平余量 1.8−1.6=0.2 V，可直驱。隔离 Off typ -38 dB、串扰 typ -41 dB（f=250 MHz，RL=50 Ω，CL=0 pF），tON typ 80 ns、tBBM typ 640 ns、tPD typ 200 ps；ESD HBM（JS-001）Class 2 &gt;2000 V，Latch-up &gt;250 mA。</li>
+</ul>
+<h3 id="2usb-31-gen2-10-gbps-21-usb-c-soc">案例 2：USB 3.1 Gen2 10 Gbps 双通道差分 2:1 切换（USB-C 母座 ↔ SoC）</h3>
+<ul>
+<li><strong>场景</strong>：USB-C 超高速 TX/RX 两对差分 lane 需在母座与板上汇接点间 2:1 切换；VCC=1.8 V；差分摆幅最大 1800 mVpp、共模 0–2 V；控制信号为 1.8 V GPIO，希望悬空有确定状态；板面积受限。</li>
+<li><strong>选型</strong>：<code>EMS4100Q</code>（QFN1.8×2.6-16L，1.8×2.6 mm，高≤0.6 mm，1.5–5 V，-40~+125 ℃）；走线/焊接更宽松可选 <code>EMS4100N</code>（QFN2×3-18L，2×3 mm，高≤0.4 mm），同一份规格书 V1.4 的同一张 Table 5。</li>
+<li><strong>接法 / 配置</strong>：VCC=1.8 V 放 0.1 µF 去耦；TX/RX 按 p9 Fig.4 作 AC 耦合（规格书亦支持 DC 耦合，p1），共模保持在 0–2 V 内；SEL、_EN 直接接 1.8 V GPIO：_EN 内置 typ 2 MΩ 上拉、SEL 内置 typ 2 MΩ 下拉（Table 5），悬空即默认关断、默认选中同一端口，不需要外部上下拉；若 GPIO 有开漏/高阻阶段，应在 MCU 复位期间保持 _EN 为低或等 GPIO 初始化完成后使能。</li>
+<li><strong>核对</strong>：RON_HS typ 6.7 Ω / max 8 Ω（VIS=0.2 V，ION=8 mA），RFLAT_LP typ 0.8 Ω / max 1 Ω（VIS=0–1.2 V），通道匹配 RMATCH typ 0.1 Ω；CON typ 1.5 pF / COFF typ 1.0 pF（f=1.5 GHz），tPD typ 0.25 ns，tBBM typ 250 / max 500 ns。控制 VIH min 1.6 V（VCC=1.8–4.5 V）、VIL max 0.4 V，1.8 V GPIO 余量 0.2 V。功耗 IQ typ 28 µA（_EN=0）、IPD max 1 µA（_EN=VCC）。注意带宽要按 Table 5 数字核对：BW-3dB typ 3.5 GHz（RL=50 Ω，CL=0 pF，0 dBm），Off 隔离 typ -27 dB / 串扰 typ -43 dB（1.2 GHz，VIS=0.2 Vpp）；p1 Features 另标 Isolation -24 dB / Crosstalk -34 dB @1.25 Gbps，与 Table 5 条件不同，对外报数需注明取哪一项。绝对最大 TX/RX 输入 3.8 V，不允许把 5 V 直接灌入超高速脚。</li>
+</ul>
+<h3 id="3type-c-usb20">案例 3：Type-C 耳机模拟音频 + USB2.0 数据共用口，音频需负压摆幅</h3>
+<ul>
+<li><strong>场景</strong>：便携设备的 Type-C 口复用：USB2.0 数据与模拟耳机 L/R/MIC 共用连接器，音频以地为参考、天然摆到负压；VBUS 引脚可直连 Type-C VBUS；VCC=3.3 V 单电源；D± 端口需 OVP。</li>
+<li><strong>选型</strong>：<code>EMS4321RSW</code>（1.4×1.8 mm，高≤0.6 mm，2.5–5.5 V，-40~+85 ℃）。只切音频、不带 USB 路径的机型可选 <code>EMS3580RSV</code>（QFN1.8×2.6-16L，3.0–4.5 V，Stereo SPDT 带 pop/click 消除，RON 0.16 Ω（VIS=-3.3~3.3 V、IOUT=100 mA），THD+N typ -118 dB @100 kΩ/2 Vrms、10 Hz–22 kHz）。</li>
+<li><strong>接法 / 配置</strong>：VCC=3.3 V 放 0.1 µF 去耦；VBUS 引脚直连 Type-C VBUS（推荐 0–12 V，绝对最大 12 V），由 VBUS 与 SEL 组合选择音频/USB 通路；SEL 电平范围 0–VCC，3.3 V GPIO 直驱（VIH typ 1.5 V @3–3.5 V、VIL max 0.5 V）。音频 L/R 进开关前必须限幅在 −2.5 V ~ +2.5 V（推荐 VAUDIO；绝对最大 −3.0~+5.5 V），若前级 DAC/耳机幅度超出，先在源端串阻分压再进器件；D± 侧 OVP 阈值 VOVP typ 4.8 V，过压即断。按 Table 6 的 RONAudio max 1.2 Ω 与 32 Ω 耳机负载推算，串联压降带来的衰减 20·log10(32/(32+1.2))≈-0.32 dB（推算）；典型 0.7 Vrms 满幅对应峰值 0.7×√2≈0.99 V（推算），距 ±2.5 V 推荐上限余量约 1.5 V。</li>
+<li><strong>核对</strong>：音频 RONAudio typ 0.9 Ω / max 1.2 Ω（VL/R=-2~2 V，ION=60 mA），ΔRONAudio 0.02 Ω、RFLATAudio 0.02 Ω；THD typ -105 dB @32 Ω/0.7 Vrms、-110 dB @1 kΩ/1.5 Vrms（20 Hz–20 kHz），SNR typ -115 dB；音频隔离 OIRR typ -100 dB、串扰 XTALK typ -80 dB（1 kHz/32 Ω）。USB 侧 RONUSB typ 3.4 Ω / max 4.5 Ω（VD±=0–0.4 V，ION=10 mA），BW-3dB typ 1000 MHz（RT=50 Ω，CL=0 pF，0 dBm），隔离 -40 dB、串扰 -35 dB（240 MHz/50 Ω）。功耗 ICC：Audio ON typ 66 µA、USB ON typ 35 µA、OFF typ 35 µA；输出电流上限 USB ±100 mA、Audio ±200 mA；ESD HBM ±3000 V。音频摆幅 −2.5~+2.5 V 是推荐工作条件，不是双电源指标，VCC 仍为单 2.5–5.5 V。</li>
+</ul>
 <h2 id="8">8. 参考与数据来源</h2>
 <ul>
 <li>本体数据：<code>~/wiki/entities/</code>（每型号一节，含 VCC/Ron/封装/订购号）</li>

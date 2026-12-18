@@ -293,6 +293,28 @@
 <li>[ ] 是否只讲"部分产品通过"，未扩大为全线车规</li>
 <li>[ ] 交期/价格/PPAP 等级/IATF 是否转销售与质量，未口头承诺</li>
 </ul>
+<h2 id="_1">典型案例</h2>
+<h3 id="1-usb20">案例 1：座舱域控 USB2.0 高速口切换——客户想拿标准版顶车规</h3>
+<ul>
+<li><strong>场景</strong>：座舱域控要把一对 USB2.0 High-Speed（480 Mbps）D+/D− 在「车机 SoC」与「外部 USB 座/调试口」之间切换；安装位置为域控，环境温度 −40~+125 °C；控制 GPIO 为 1.8 V；客户 BOM 原本用标准版 <code>EMS23157MS</code>，问能否直接上到车规项目。</li>
+<li><strong>选型</strong>：<code>EMS23157MS-Q100</code>（双 SPDT，可同时切 D+/D− 两路，1.8 V 兼容控制，特性页标注适合 USB2.0 High-Speed 路由）。<strong>Draft V0.9</strong>：可送样评估，不承诺量产交期与价格。标准版 <code>EMS23157MS</code> 不能顶：没有 Q100 报告、订购号不带 <code>-Q100</code>；两版是两套文档（标准版 V1.3 / Q100 版 V0.9），参数不可互套。</li>
+<li><strong>接法 / 配置</strong>：VCC 用 3.3 V（推荐 1.5–5.5 V）；D+、D− 各占一个 SPDT 通道，A 端接 SoC，B0/B1 接车机与外部座；两个通道的控制脚并接到同一 1.8 V GPIO 同步切换；VCC 就近去耦。控制电平核对（25 °C 单列）：VCC=1.5–3.3 V 时 VIH Min 1.4 V、VIL Max 0.4 V，1.8 V 高电平余量 1.8 − 1.4 = 0.4 V（VCC 若改用 5 V，VIH Min 升到 1.6 V，余量只剩 0.2 V）。</li>
+<li><strong>核对</strong>：VCC 3.3 V 在 1.5–5.5 V 内，Tamb −40~+125 °C 在推荐工作范围；BW 800 MHz（−3 dB, CL=0 pF）覆盖 USB2.0 HS 的 480 Mbps，240 MHz 频点 OIRR −31 dB、XTALK −26 dB（Typ），CON/COFF 12/4 pF（100 kHz Typ）需计入眼图评估；Draft 的 RON 只给 3.5/4.5/5.5 V 三档（3.5 V 档 Typ 3.4 Ω / Max 4.0 Ω，且只有 25 °C 单列），3.3 V 下的 RON 与全温区值须向产品线确认，不能外推。<strong>证据缺口</strong>：AC 表仅 Typ（tON/tOFF 470/120 ns、tBBM 600 ns），无温度列与 Max，不能当 125 °C Max 用，要 −40~125 °C 的 AC 保证须先向产品线取完整数据；Draft 特性页也未列 ESD/latch-up 数值，向产品线取报告，不能套用 <code>EMS3157GW-Q100</code> 的 HBM Class 2 &gt;3000 V / CDM C3 &gt;2000 V。</li>
+</ul>
+<h3 id="2-spdt-125-c-max">案例 2：座舱音频 SPDT 路由——按 125 °C 全温区 Max 核算插损与时序</h3>
+<ul>
+<li><strong>场景</strong>：座舱功放模块做音频通道切换（单路 SPDT，在主功放与调试/备用通道之间切）；安装位置为座舱热区，环境温度最高 +125 °C；VCC 5 V；音频信号 600 mVpp（20 Hz–20 kHz），负载 32 Ω；控制为 1.8 V GPIO；客户要求按 125 °C Max 核算插损与切换时序。</li>
+<li><strong>选型</strong>：<code>EMS3157GW-Q100</code>（单 SPDT，True Isolation，SOT363 2.1×1.25 mm；<strong>Draft V0.92</strong>，可送样评估，不承诺量产交期与价格）。只需 1 路 SPDT，不必上双路 <code>EMS23157MS-Q100</code>；同系列标准版 <code>EMS3157GW</code> 不能当车规件报。</li>
+<li><strong>接法 / 配置</strong>：VCC 5 V（1.5–5.5 V 内）、VA 600 mVpp（0–VCC 内）；A 端接音源，B0/B1 接主功放与备用通道，负载 32 Ω；1.8 V GPIO 直驱 VSEL（VCC=3.4–5.5 V 时 VIH Min 1.6 V，余量 1.8 − 1.6 = 0.2 V；VIL Max 0.55 V，取 −40~+125 °C 列）。切换时先静音、等到 ≥ tBBM 再切回，避免 pop。插损核算：5 V 落在 4.5 V 与 5.5 V 档之间，按更低 VCC 的 4.5 V 档 Max 4.0 Ω 保守计算，20·log10(32/(32+4.0)) = −1.02 dB；若改用 5.5 V 供电，按 Max 3.5 Ω 得 20·log10(32/(32+3.5)) = −0.90 dB。</li>
+<li><strong>核对</strong>：Tamb −40~+125 °C 满足 Grade 1；125 °C 列 RON Max：5.5 V 档 3.5 Ω、4.5 V 档 4.0 Ω、3.5 V 档 5.5 Ω（25 °C Typ 1.9 Ω @5.5 V）；若插损预算 1 dB，5 V 供电按 4.0 Ω 算为 1.02 dB，超 0.02 dB，需把 VCC 提到 5.5 V（0.90 dB）或把预算放到 1.1 dB。时序按 125 °C Max：tON/tOFF 650/250 ns、tBBM 1100 ns（VA=1.5 V, CL=50 pF, RL=50 Ω）；若系统切换窗口为 1 µs，tBBM 1100 ns 已超 100 ns，固件等待要放到 ≥1.1 µs。其余：OIRR −80 dB @10 kHz、XTALK −82 dB @10 kHz、THD −80 dB（20 Hz–20 kHz, 600 mVpp, 32 Ω，Typ）、ICC Max 1.0 µA。以上均为 Draft V0.92 数值，正式版以规格书为准，量产交期与价格不承诺。</li>
+</ul>
+<h3 id="3tier1-bms-12-v-74lvc-ppap">案例 3：Tier1 BMS 样机——12 V 信号不能直连、74LVC 替代不在册、PPAP 怎么答</h3>
+<ul>
+<li><strong>场景</strong>：Tier1 客户 BMS 项目做样机：① 电池包内 12 V 采样/控制信号要做通道切换；② 原 74LVC1G 系列逻辑/电平转换器要找车规替代；客户同时索要 PPAP Level 3、IATF 16949 与 ESD 报告，并问交期。</li>
+<li><strong>选型</strong>：12 V 信号不能用两颗在册车规开关——<code>EMS3157GW-Q100</code> / <code>EMS23157MS-Q100</code> 推荐 VCC 1.5–5.5 V、VA 0–VCC，绝对最大 VA −0.3~6.5 V，12 V 是 6.5 V 绝对最大额定值的约 1.8 倍，必须前端降压/限幅到 ≤ VCC 再评估；74LVC 逻辑/电平转换<strong>无车规版本，转产品线评估</strong>并登记需求。若项目信号改为 ≤5.5 V 的音频/UART/USB2.0 路由，可送 <code>EMS3157GW-Q100</code>（SOT363 2.1×1.25 mm，SPQ 3000，丝印 7Q+YW）或 <code>EMS23157MS-Q100</code>（MSOP-10L 3.0×3.0 mm，SPQ 3000，丝印 23157Q+XYYWW）；两者均 Draft（V0.92 / V0.9）。</li>
+<li><strong>接法 / 配置</strong>：12 V 前端分压只能用于高阻采样节点，分压后必须 ≤ VCC，不能把 6.5 V 绝对最大当工作值（推荐上限只有 5.5 V）；信号路径的速率/阈值需重新核算，不能直接挂到开关。送样走销售/FAE 样品流程：样品订购号必须带 <code>-Q100</code> 完整尾缀，随附 Draft 规格书 + 已有测试报告并写明 Draft 状态，不给标准版样品。Draft 阶段只到「样品 + Draft 规格书 + 已有测试报告」，不签 PPAP 承诺、不报提交等级；设计冻结后由产品线/质量按客户等级准备。</li>
+<li><strong>核对</strong>：证据按料分开——<code>EMS3157GW-Q100</code> 器件页列 ESD HBM JS-001 Class 2 &gt;3000 V、CDM JS-002 Class C3 &gt;2000 V、Latch-up &gt;200 mA；<code>EMS23157MS-Q100</code> 的 Draft 特性页没有 ESD/latch-up 数值，向产品线取报告，不能拿 3157 的数套用。体系口径只有 ISO 9001，IATF 16949 未见对外表述，转质量；对外只说「部分产品通过 AEC-Q100 Grade 1」。交期与价格转销售，Draft 不承诺量产交期。</li>
+</ul>
 <h2 id="7">7. 来源</h2>
 <ul>
 <li>实体页：[[ems3157-q100]]、[[ems23157-q100]]</li>

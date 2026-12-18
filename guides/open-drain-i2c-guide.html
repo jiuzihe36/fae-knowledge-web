@@ -1065,6 +1065,28 @@
 <li>[ ] AUP1G07 是 Draft V0.1，报料时说明状态</li>
 <li>[ ] 对外报型号带封装尾缀（GV/GW/GS/GM/GX）</li>
 </ul>
+<h2 id="_1">典型案例</h2>
+<h3 id="133-v400-khz-i2c-100-pf-47-k-300-ns-22-k">案例 1：3.3 V、400 kHz 四节点 I²C 总线——100 pF 下 4.7 kΩ 超出 300 ns，改用 2.2 kΩ</h3>
+<ul>
+<li><strong>场景</strong>：3.3 V 主控 + 3 个从机，Fast mode 400 kHz；60 cm 排线加连接器，按每节点 CI = 5 pF 估 <code>C ≈ 4×5 pF + 60 cm×1 pF/cm + 连接器 20 pF = 100 pF</code>（假设，非实测）；环境 −40~85 °C。板上另有 1 路传感器推挽告警要并入 MCU 的开漏告警线。</li>
+<li><strong>选型</strong>：SDA/SCL 节点本身开漏，不额外加有源器件；推挽告警转开漏用 1 颗 <code>EM74LVC1G07GV</code>（SOT23-5L，VCC = 3.3 V）——同相开漏，不能用反相的 <code>EM74LVC1G06GV</code>。</li>
+<li><strong>接法 / 配置</strong>：SDA、SCL 各 2.2 kΩ 上拉到 3.3 V；1G07 的 VCC 接 3.3 V，A 接传感器推挽告警，Y 与 ALERT 线相连并共用 2.2 kΩ 上拉。<code>R_p(max) = t_r / (0.8473·C) = 300 ns / (0.8473 × 100 pF) = 3.54 kΩ</code>；若取 4.7 kΩ，<code>t_r = 0.8473 × 4.7 kΩ × 100 pF = 398 ns &gt; 300 ns</code>，跑不了 400 kHz，所以取 2.2 kΩ（<code>t_r = 186 ns</code>）。<code>R_p(min)</code>：总线规范口径 <code>(3.3 − 0.4) / 3 mA = 967 Ω</code>；器件能力按 24 mA、VCC = 3.0 V 档 <code>(3.3 − 0.55) / 24 mA = 115 Ω</code>（85 °C）、<code>(3.3 − 0.80) / 24 mA = 104 Ω</code>（125 °C）；取两者中较大的 967 Ω。2.2 kΩ 落在 967 Ω–3.54 kΩ 窗口内。</li>
+<li><strong>核对</strong>：2.2 kΩ 下最大灌电流 <code>3.3 V / 2.2 kΩ = 1.5 mA</code>（VOL 取 0.4 V 时 1.32 mA），低于 4 mA 保证点，VOL 不超过 4 mA 列 0.45 V（85 °C）/ 0.70 V（125 °C，按 VCC = 1.65 V 档保守套用）；3.3 V 域 VIL max = 0.8 V，最坏 125 °C 仍有 0.10 V 余量。高电平：4 节点 × IOZ max ±2 µA × 2.2 kΩ = 17.6 mV，节点 3.3 − 0.018 = 3.282 V，对 VIH min 2.0 V 余量 1.28 V。t_r 186 ns 对 300 ns 余量 1.6×；单线低电平常流 3.3 V / 2.2 kΩ = 1.5 mA。1G07 的 tpd 2.5 ns typ / 4.0 ns max（@3.0–3.6 V，85 °C）不在上升沿路径上。SDA/SCL 若由 MCU GPIO 直接驱动，其 IOL 以 MCU 规格为准；本节按 LVC 开漏口 24 mA 点作上限校核。</li>
+</ul>
+<h3 id="218-v100-khz-47-k-33-v">案例 2：1.8 V、100 kHz 电池设备——4.7 kΩ 上拉与 3.3 V 告警降域</h3>
+<ul>
+<li><strong>场景</strong>：1.8 V MCU + 2 个 1.8 V 传感器，I²C 100 kHz；10 cm 走线加连接器，3 节点 × 5 pF + 10 cm + 连接器 ≈ <code>C ≈ 40 pF</code>（假设，非实测）；环境 −40~85 °C；另有 1 路 3.3 V 传感器的推挽告警要送进 1.8 V MCU。</li>
+<li><strong>选型</strong>：<code>EM74LVC1G07GS</code>（DFN1x1-6L，VCC = 1.8 V）把 3.3 V 推挽告警转成 1.8 V 开漏；I²C 的 SDA/SCL 不经过它，各自 4.7 kΩ 上拉到 1.8 V。</li>
+<li><strong>接法 / 配置</strong>：SDA、SCL 各 4.7 kΩ 到 1.8 V；1G07GS 的 VCC 接 1.8 V，A 接 3.3 V 告警（VI 允许 0–5.5 V，VCC = 1.8 V 时 VIH min = 0.65 × 1.8 = 1.17 V），Y 开漏并经 4.7 kΩ 上拉到 1.8 V。<code>R_p(max) = 1000 ns / (0.8473 × 40 pF) = 29.5 kΩ</code>；4.7 kΩ 时 <code>t_r = 0.8473 × 4.7 kΩ × 40 pF = 159 ns</code>。<code>R_p(min)</code>：总线 3 mA 口径 <code>(1.8 − 0.4) / 3 mA = 467 Ω</code>；器件能力按 4 mA、VCC = 1.65 V 档 <code>(1.8 − 0.45) / 4 mA = 338 Ω</code>（85 °C）、<code>(1.8 − 0.70) / 4 mA = 275 Ω</code>（125 °C）；取较大的 467 Ω。4.7 kΩ 下最大灌电流 <code>1.8 V / 4.7 kΩ = 0.38 mA</code>，比 4 mA 点低一个数量级。</li>
+<li><strong>核对</strong>：0.38 mA &lt; 4 mA，VOL 不超过 4 mA 列 0.45 V（85 °C）/ 0.70 V（125 °C）。1.8 V 域 VIL max = 0.35·VCC = 0.63 V：85 °C 时 0.45 V &lt; 0.63 V，余量 0.18 V；<strong>125 °C 的 0.70 V 保证值已超过 0.63 V，不能按 4 mA 档背书</strong>——本案例限定 −40~85 °C，125 °C 需样机实测真实 VOL 或改用更低电流/更大上拉方案。高电平：3 节点 × 2 µA × 4.7 kΩ = 28 mV，节点 1.772 V，对 VIH min 1.17 V 余量 0.60 V。t_r 159 ns 对 1000 ns 余量 6.3×；单线低电平常流 1.8 V / 4.7 kΩ = 0.38 mA。1G07GS 在 1.65–1.95 V 的 tpd 为 2.6 ns typ / 7.4 ns max（85 °C）。I²C 两线按 LVC 1.8 V/4 mA 点作上限校核；若节点是自带规格的传感器，其 IOL 以各自手册为准。</li>
+</ul>
+<h3 id="34-5-v-21g09-10-k">案例 3：4 路故障线与汇总送 5 V 域——2×1G09 + 10 kΩ 上拉</h3>
+<ul>
+<li><strong>场景</strong>：4 个 3.3 V 模块各输出 1 路低有效故障（推挽，低 = 故障），后级只留 1 个 5 V 输入；40 cm 走线加连接器，2 个开漏输出 + 走线/连接器估 <code>C ≈ 2×5 pF + 40 cm×1 pF/cm + 连接器 10 pF = 60 pF</code>（假设，非实测）；低频事件，不要求 400 kHz；环境 −40~125 °C。</li>
+<li><strong>选型</strong>：2 颗 <code>EM74LVC1G09GV</code>（SOT23-5L，VCC = 3.3 V）——每颗先把两路故障做与，再开漏输出，两个 Y 并联成 4 输入线与；比 4 颗 <code>EM74LVC1G07GV</code> 少 2 颗、少 2 个节点电容（每颗 CI 5 pF）。代价是延迟：1G09 在 3.0–3.6 V 的 tpd 为 3.9 ns typ / 6.0 ns max（85 °C），慢于 1G07 的 2.5 / 4.0 ns；本场景为低频故障线，可忽略。</li>
+<li><strong>接法 / 配置</strong>：两颗 1G09 的 VCC 都接 3.3 V；A/B 分别接 4 路推挽故障信号（不得悬空）；两个 Y 并联，经 1 颗 10 kΩ 上拉到 5 V（上拉接接收端 5 V 域），节点逻辑 = A·B·C·D，任一路低即拉低。按 100 kHz 的 1000 ns 预算核算：<code>R_p(max) = 1000 ns / (0.8473 × 60 pF) = 19.7 kΩ</code>；10 kΩ 时 <code>t_r = 0.8473 × 10 kΩ × 60 pF = 508 ns</code>，满足 1000 ns 但<strong>不满足 400 kHz 的 300 ns</strong>（400 kHz 需 ≤ 5.9 kΩ）。<code>R_p(min)</code>：器件能力按 32 mA、VCC = 4.5 V 档 <code>(5.0 − 0.55) / 32 mA = 139 Ω</code>（85 °C）、<code>(5.0 − 0.80) / 32 mA = 131 Ω</code>（125 °C）；总线 3 mA 口径 <code>(5.0 − 0.4) / 3 mA = 1533 Ω</code>；取较大的 1533 Ω。10 kΩ 下最大灌电流 <code>5 V / 10 kΩ = 0.5 mA</code>。</li>
+<li><strong>核对</strong>：0.5 mA &lt; 4 mA 保证点，VOL 不超过 4 mA 列 0.45 V（85 °C）/ 0.70 V（125 °C，按 VCC = 1.65 V 档保守套用）；5 V 域 LVC 接收端 VIL max = 0.3·VCC（4.5 V 下限时为 1.35 V），最坏 0.70 V 仍余 0.65 V。高电平：2 个开漏输出 × IOZ max ±2 µA × 10 kΩ = 40 mV，节点 5 − 0.04 = 4.96 V，对 5 V 域 VIH min = 0.7 × 5 = 3.5 V 余量 1.46 V。t_r 508 ns 对 1000 ns 余量 1.97×；单线低电平常流 5 V / 10 kΩ = 0.5 mA。1G09 的 VO 推荐上限 5.5 V，上拉到 5 V 在范围内。</li>
+</ul>
 <h2 id="8">8. 来源</h2>
 <ul>
 <li>实体页：[[em74lvc1g06]]、[[em74lvc1g07]]、[[em74lvc1g09]]、[[em74lvc2g06]]、[[em74lvc2g07]]、[[em74aup1g07]]</li>

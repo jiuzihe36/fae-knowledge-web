@@ -244,6 +244,28 @@
 <li>[ ] 封装：D/PW/DB 等尾缀与 PCB 焊盘一致</li>
 <li>[ ] 车规：需要 AEC-Q100 时先确认是否硬性（本线无 Q100 料）</li>
 </ul>
+<h2 id="_1">典型案例</h2>
+<h3 id="133-v-mcu-5-v-8">案例 1：3.3 V MCU 接 5 V 背板的 8 位双向数据总线</h3>
+<ul>
+<li><strong>场景</strong>：3.3 V MCU 通过 8 位双向数据总线访问 5 V 背板，总线周期 50 ns（20 MHz），上电与复位期间要求总线处于高阻，环境 −40~+85 ℃。</li>
+<li><strong>选型</strong>：<code>EM74LVC245APW</code>（TSSOP-20L，推荐工作 1.65–5.5 V，功能工作可到 1.2 V；输入过压耐受 5.5 V，可直接收 5 V 背板信号）。若整板只有 5 V 电源、对端也是 5 V 逻辑，可换 <code>EM74HCT245D</code>（SOP-20L，4.5–5.5 V，TTL 阈值 VIH min 2.0 V @VCC = 4.5 V）；3.3 V 供电不能用 HCT。</li>
+<li><strong>接法 / 配置</strong>：VCC = 3.3 V，每颗电源脚就近 0.1 µF 去耦；A 侧接 MCU，B 侧接 5 V 背板（VI 允许 0–5.5 V）；OE 经 10 kΩ 上拉到 VCC，上电默认关断、输出高阻；DIR 由 MCU 推挽驱动并加 10 kΩ 上拉，复位期间不悬空。单程延时按 3.0–3.6 V 档 tpd max 9.7 ns 估算：9.7 ns / 50 ns = 19.4%，125 ℃ 档 11.3 ns 占 22.6%，剩 38.7 ns 留给外设访问与 MCU 建立/保持时间。</li>
+<li><strong>核对</strong>：VCC = 3.0–3.6 V 时 VIH min 2.0 V、VIL max 0.8 V（−40~+85 ℃ 与 −40~+125 ℃ 同值，实体页 Table 6）；VOH min 2.4 V @IO = −24 mA、VCC = 3.0 V（85 ℃；125 ℃ 为 2.2 V），VOL max 0.55 V @IO = 24 mA（85 ℃；125 ℃ 0.8 V）——对端 5 V HCT 输入（如 <code>EM74HCT541D</code> 的 VIH min 2.1 V @4.5–5.5 V）有 0.3 V 余量；IOZ ±5 µA（85 ℃）/ ±10 µA（125 ℃）@VCC = 5.5 V，ICC 10 µA（85 ℃）/ 20 µA（125 ℃）@VCC = 5.5 V，通道间偏斜 tsk(o) max 1 ns（85 ℃）/ 1.5 ns（125 ℃）。</li>
+</ul>
+<h3 id="25-v-22-ms">案例 2：5 V 工业板 2.2 ms 慢边沿输入整形</h3>
+<ul>
+<li><strong>场景</strong>：5 V 工业 IO 板，8 路 24 V 传感器经光耦/分压后并 10 kΩ 上拉 + 100 nF 对地滤波，信号 0–5 V、上升时间约 2.2 ms；要求整形成干净方波送 5 V PLC，环境 −40~+85 ℃。</li>
+<li><strong>选型</strong>：<code>EM74HCS125PW</code>（TSSOP-14L，2.0–6.0 V，四路施密特三态缓冲，nOE 低有效）；8 路用 2 片，nOE 直接接地。不要用普通 HC 缓冲：HC 家族在 VCC = 4.5 V 时要求输入边沿 ≤139 ns/V。</li>
+<li><strong>接法 / 配置</strong>：每路输入直接接 RC 节点（R = 10 kΩ、C = 100 nF，τ = 10 kΩ × 100 nF = 1 ms；10–90% 上升时间 = 2.2τ = 2.2 ms，充到 VT+ max 3.15 V 约需 t = −τ·ln(1 − 3.15/5) ≈ 0.99 ms）；输出接 5 V PLC，每片电源脚 0.1 µF 去耦。</li>
+<li><strong>核对</strong>：VCC = 4.5 V 时 VT+ 1.7/2.39/3.15 V（min/typ/max）、VT− 0.9/1.41/2.0 V、回差 VH 0.4/0.97/1.4 V（实体页 Table 10）：5 V 高电平高出 VT+ max 1.85 V，0 V 低电平低于 VT− min 0.9 V，最小回差 0.4 V。特性标注「Unlimited rise and fall times」，而 HC 家族 4.5 V 时 Δt/ΔV 上限 139 ns/V（见 [[em74hc541-em74hct541]]）：本设计 2.2 ms 对应 139 ns/V × 5 V = 695 ns 的上限，慢约 3165 倍，必须用施密特输入的 HCS。tpd max 20 ns @VCC = 4.5 V（85 ℃；125 ℃ 25 ns）；VOH min 3.84 V @IO = −6.0 mA、VCC = 4.5 V（85 ℃；125 ℃ 3.7 V），VOL max 0.33 V @IO = 6.0 mA（85 ℃；125 ℃ 0.4 V）；ICC max 1 µA @VCC = 6.0 V（85 ℃；125 ℃ 2 µA）；ESD：HBM Class 2 超过 3500 V、CDM Class C3 超过 2000 V。</li>
+</ul>
+<h3 id="333-v-mcu-3-8">案例 3：3.3 V MCU 用 3 根地址线扩 8 路片选</h3>
+<ul>
+<li><strong>场景</strong>：5 V 系统，3.3 V MCU 用 3 根 GPIO（A0–A2）给 8 路 5 V SPI 外设做低有效片选，SPI 时钟 1 MHz（周期 1 µs），环境 −40~+85 ℃。</li>
+<li><strong>选型</strong>：<code>EM74HCT138PW</code>（TSSOP-16L，4.5–5.5 V，3-8 译码、低有效输出、TTL 阈值 VIH min 2.0 V）。不能用 HC138：VCC = 4.5 V 时 CMOS 阈值 VIH min 3.15 V，3.3 V 高电平只剩 0.15 V 余量；若 MCU 本身是 5 V 逻辑，可用 <code>EM74HC138D</code>（SOP-16L）。</li>
+<li><strong>接法 / 配置</strong>：VCC = 5 V，E1、E2 接地，E3 接 VCC（常使能；也可由 MCU 拉低作总片选）；A0–A2 直连 3.3 V GPIO；Y0–Y7 各经 10 kΩ 上拉到 5 V 后接一路外设 CS。输出低电平时灌电流 = (5 V − 0.33 V) / 10 kΩ ≈ 0.47 mA，远低于 4.0 mA 的 VOL 测试条件；译码延时 37 ns（VCC = 4.5 V）占 1 µs 周期的 3.7%，首时钟前留 100 ns 建立，余量 63 ns（125 ℃ 档 42 ns，余量 58 ns）。</li>
+<li><strong>核对</strong>：推荐工作 VCC 4.5–5.5 V，VIH min 2.0 V、VIL max 0.8 V @VCC = 4.5–5.5 V（实体页 Table 6）——3.3 V 高电平余量 1.3 V，前级 3.3 V 驱动的 VOL 须 &lt; 0.8 V；VOH min 3.84 V @IO = −4.0 mA、VCC = 4.5 V（85 ℃；125 ℃ 3.7 V），VOL max 0.33 V @IO = 4.0 mA（85 ℃；125 ℃ 0.4 V）；tpd max 37 ns @VCC = 4.5 V（85 ℃；125 ℃ 42 ns）；ICC max 20 µA @VCC = 5.5 V（85 ℃；125 ℃ 40 µA）；CI typ 4.0 pF。</li>
+</ul>
 <h2 id="7">7. 来源</h2>
 <ul>
 <li>实体页：[[em74hc00-em74hct00]]、[[em74hc245-em74hct245]]、[[em74lvc245a-em74lvch245a]]、[[em74hc541-em74hct541]]、[[em74hcs125]]、[[em74lv1t04]]、[[em74cbtlv3257]]、[[em74hc138-em74hct138]]</li>

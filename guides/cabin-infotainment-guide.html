@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>车载座舱信号切换与电平接口应用指南 · 芯祥应用指南</title>
+<meta name="description" content="本篇按座舱一条典型信号链（显示 / USB / 音频 / 低速控制与 GPIO）逐段给出该用哪类器件、怎么核算参数，并附 3 个跨产品线案例，供车机、座舱域控与模组厂 FAE 直接引用。">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .guide-wrap { max-width: 980px; margin: 0 auto; padding: 0 20px 64px; }
+  .guide-nav { position: sticky; top: 0; z-index: 10; padding: 12px 0; margin-bottom: 8px;
+    background: var(--bg, #fff); border-bottom: 1px solid var(--border, #e3e6e9); font-size: 13px; }
+  .guide-nav a { color: inherit; text-decoration: none; opacity: .75; }
+  .guide-nav a:hover { opacity: 1; text-decoration: underline; }
+  .guide-body { font-size: 14.5px; line-height: 1.75; }
+  .guide-body h1 { font-size: 24px; margin: 24px 0 8px; }
+  .guide-body h2 { font-size: 18px; margin: 28px 0 10px; padding-top: 8px; border-top: 1px solid var(--border, #eee); }
+  .guide-body h3 { font-size: 15.5px; margin: 20px 0 8px; }
+  .guide-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 13px; display: block; overflow-x: auto; }
+  @media (max-width: 720px) {
+    .guide-body table { min-width: 620px; }
+    .guide-body th, .guide-body td { white-space: nowrap; }
+  }
+  .guide-body th, .guide-body td { border: 1px solid var(--border, #e3e6e9); padding: 7px 10px; text-align: left; vertical-align: top; }
+  .guide-body th { background: rgba(0,0,0,.03); }
+  .guide-body code { background: rgba(0,0,0,.05); padding: 1px 5px; border-radius: 4px; font-size: .92em; }
+  .guide-body pre { background: rgba(0,0,0,.04); padding: 12px 14px; border-radius: 8px; overflow-x: auto; }
+  .guide-body blockquote { margin: 12px 0; padding: 8px 14px; border-left: 3px solid var(--accent, #888); background: rgba(0,0,0,.025); }
+  .guide-body ul, .guide-body ol { padding-left: 22px; }
+  :root[data-theme="dark"] .guide-body th, :root:not([data-theme="light"]) .guide-body th { background: rgba(255,255,255,.06); }
+  :root[data-theme="dark"] .guide-body code, :root:not([data-theme="light"]) .guide-body code,
+  :root[data-theme="dark"] .guide-body pre, :root:not([data-theme="light"]) .guide-body pre { background: rgba(255,255,255,.07); }
+</style>
+</head>
+<body>
+<div class="guide-wrap">
+  <nav class="guide-nav"><a href="../index.html">← 返回产品目录</a> · <a href="../index.html#page=apps">应用场景</a></nav>
+  <article class="guide-body">
+<h1 id="_1">车载座舱信号切换与电平接口应用指南</h1>
+<blockquote>
+<p>面向车机 / 座舱域控的跨产品线选型指南。<strong>不谈车规流程（见 [[automotive-q100-guide]]）</strong>，只回答一条信号链上每一段该用哪类器件、怎么核参数：主控 SoC ⇄ 屏（HDMI/DP）、音频（模拟音频 / 耳机插孔）、USB（USB2.0 HS / USB3.1 Type-C）、低速控制与 GPIO（1.8 V ⇄ 3.3 V 电平桥）。
+参数取自 <code>entities/</code> 各页实读值（标注 Table 号）与 <code>products.json</code>；关键指标以对应规格书为准。<strong>在册车规料只有 <code>EMS3157GW-Q100</code>、<code>EMS23157MS-Q100</code> 两颗，且两份规格书都是 Draft</strong>；EXB 系列、<code>EM74LVC1T45GV</code> 同样是 Draft，下文逐一标注。</p>
+</blockquote>
+<p>本篇按座舱一条典型信号链（显示 / USB / 音频 / 低速控制与 GPIO）逐段给出该用哪类器件、怎么核算参数，并附 3 个跨产品线案例，供车机、座舱域控与模组厂 FAE 直接引用。</p>
+<h2 id="1">1. 座舱信号链速查</h2>
+<table>
+<thead>
+<tr>
+<th>链路</th>
+<th>典型信号</th>
+<th>该段最怕什么</th>
+<th>首选</th>
+<th>备选 / 注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>屏（中控 / 仪表 / 后排）</td>
+<td>HDMI 2.1 或 DP：4 对差分（3 数据 + 1 时钟）+ DDC + HPD</td>
+<td>插损、回损、通道间偏斜</td>
+<td><code>EMS4422RSB</code>（4 差分 2:1 + DDC/HPD）</td>
+<td>只有 2:1；3 路以上源要级联</td>
+</tr>
+<tr>
+<td>USB3.1 Type-C / 超高速</td>
+<td>2 对差分 TX/RX，10 Gbps，共模 0–2 V</td>
+<td>带宽、隔离、共模范围</td>
+<td><code>EMS4100Q</code> / <code>EMS4100N</code></td>
+<td>非车规（−40~+125 °C 但无 Q100）</td>
+</tr>
+<tr>
+<td>USB2.0 High-Speed</td>
+<td>D+/D− 一对差分，480 Mbps</td>
+<td>导通电容、带宽、串扰</td>
+<td><code>EMS23157MS</code>（双 SPDT，正好切 D+/D−）</td>
+<td>车规需求 → <code>EMS23157MS-Q100</code>（<strong>Draft</strong>）</td>
+</tr>
+<tr>
+<td>模拟音频（线路 / 功放）</td>
+<td>单端 600 mVpp，20 Hz–20 kHz，32 Ω</td>
+<td>RON 插损、THD、切换 pop</td>
+<td><code>EMS3157GW</code>（单 SPDT） / <code>EMS23157MS</code>（双 SPDT）</td>
+<td>车规 → <code>EMS3157GW-Q100</code>（<strong>Draft</strong>）</td>
+</tr>
+<tr>
+<td>耳机插孔</td>
+<td>3.5 mm 附件检测、SLEEVE/RING2 切换、MIC</td>
+<td>地线 FET 电阻、click-pop</td>
+<td><code>EMS4798YFG</code></td>
+<td>−40~+85 °C，不进域控热区</td>
+</tr>
+<tr>
+<td>低速控制 / GPIO</td>
+<td>I²C、DDC、中断、使能：1.8 V ⇄ 3.3 V</td>
+<td>方向、开漏上拉、OE 电平</td>
+<td><code>EXS0102DC</code> / <code>EXS0104PW</code> / <code>EXS0108PW</code></td>
+<td>推挽高速 → <code>EXB0104PW</code>（<strong>Draft</strong>）</td>
+</tr>
+<tr>
+<td>单向 GPIO / 时钟</td>
+<td>1 bit 固定方向</td>
+<td>DIR 谁给、封装</td>
+<td><code>EM74LVC1T45GV</code>（<strong>Draft</strong>）</td>
+<td>正式版替代：<code>EXS0102DC</code> 单向接法</td>
+</tr>
+<tr>
+<td>8 位并口 / 总线</td>
+<td>8 bit 推挽，方向可控</td>
+<td>tpd、DIR/OE</td>
+<td><code>EM74LVC8T245PW</code></td>
+<td>时序紧时用 EXS/EXB，不追 Mbps 只算 ns</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2">2. 型号速查表</h2>
+<table>
+<thead>
+<tr>
+<th>型号（订购号）</th>
+<th>环节</th>
+<th>关键能力（实读值）</th>
+<th>电压 / 温度</th>
+<th>封装</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EMS4422RSB</code></td>
+<td>显示</td>
+<td>4 差分 2:1 Mux/DeMux + DDC/HPD；BW 5.7 GHz；RON Typ 6.5 Ω / Max 9.5 Ω（VCC=3 V，II/O=−40 mA）；tpd Typ 80 ps</td>
+<td>VCC 1.5–5.0 V；TA −40~+85 °C</td>
+<td>QFN5×5-40L（SPQ 5000）</td>
+<td>正式版 V1.1</td>
+</tr>
+<tr>
+<td><code>EMS4100Q</code> / <code>EMS4100N</code></td>
+<td>USB3.1</td>
+<td>2 差分 2:1/1:2；BW 3.5 GHz；RON Typ 6.7 Ω / Max 8 Ω；Isolation −24 dB @1.25 Gbps</td>
+<td>VCC 1.5–5.0 V；−40~+125 °C（Tj −40~125 °C）</td>
+<td>QFN1.8×2.6-16L / QFN2×3-18L</td>
+<td>正式版 V1.4</td>
+</tr>
+<tr>
+<td><code>EMS23157MS</code></td>
+<td>USB2.0 / 音频</td>
+<td>双 SPDT；BW 800 MHz；RON Typ 1.9 Ω @5.5 V；THD −80 dB</td>
+<td>1.5–5.5 V；−40~+125 °C</td>
+<td>MSOP-10L 3.0×3.0</td>
+<td>正式版 V1.3</td>
+</tr>
+<tr>
+<td><code>EMS23157MS-Q100</code></td>
+<td>同上（车规）</td>
+<td>同族；AC 表仅 Typ、DC 表仅 25 °C 单列</td>
+<td>1.5–5.5 V；−40~+125 °C</td>
+<td>MSOP-10L</td>
+<td><strong>Draft V0.9</strong></td>
+</tr>
+<tr>
+<td><code>EMS3157GW</code></td>
+<td>音频 / 视频 / UART</td>
+<td>单 SPDT；BW 800 MHz；RON Typ 1.9 Ω / Max 2.5 Ω @5.5 V；tBBM Typ 600 ns</td>
+<td>1.5–5.5 V；−40~+125 °C</td>
+<td>SOT363 2.1×1.25</td>
+<td>正式版 V1.8</td>
+</tr>
+<tr>
+<td><code>EMS3157GW-Q100</code></td>
+<td>同上（车规）</td>
+<td>125 °C 列 RON Max 3.5 Ω @5.5 V；tON/tOFF Max 650/250 ns</td>
+<td>1.5–5.5 V；−40~+125 °C</td>
+<td>SOT363 2.1×1.25</td>
+<td><strong>Draft V0.92</strong></td>
+</tr>
+<tr>
+<td><code>EMS4798YFG</code></td>
+<td>耳机插孔</td>
+<td>GND FET 110 mΩ Typ（VDD=2.6 V, IGND=10 mA）；THD(MIC) 0.01% Typ；tBBM Typ 1.4 µs</td>
+<td>2.6–5.0 V；−40~+85 °C</td>
+<td>WLCSP-9B 1.17×1.17</td>
+<td>V1.0（实体页标 Draft_datasheet，载带表留空）</td>
+</tr>
+<tr>
+<td><code>EXS0102DC</code> / <code>EXS0102GE</code></td>
+<td>电平桥 2-bit</td>
+<td>自动方向；推挽 40 Mbps / 开漏 2 Mbps；内置 10 kΩ 上拉</td>
+<td>A 1.3–5.5 V / B 1.65–5.5 V；−40~+125 °C</td>
+<td>VSSOP-8L / DFN-8L</td>
+<td>正式版 V1.2</td>
+</tr>
+<tr>
+<td><code>EXS0104PW</code> / <code>EXS0104D</code> / <code>EXS0104RGY</code> / <code>EXS0104RSA</code></td>
+<td>电平桥 4-bit</td>
+<td>同族，4 bit</td>
+<td>同上</td>
+<td>TSSOP-14L / SOP-14L / QFN3.5×3.5-14L / QFN1.7×2-12L</td>
+<td>正式版 V1.1</td>
+</tr>
+<tr>
+<td><code>EXS0108PW</code> / <code>EXS0108UD</code></td>
+<td>电平桥 8-bit</td>
+<td>同族，8 bit</td>
+<td>同上</td>
+<td>TSSOP-20L / QFN3×3-20L</td>
+<td>正式版 V1.1</td>
+</tr>
+<tr>
+<td><code>EXB0104PW</code>（及 <code>EXB0104D</code> / <code>RGY</code> / <code>RSA</code>）</td>
+<td>电平桥 4-bit 推挽</td>
+<td>自动方向；1.8 V 档 40–60 Mbps（按温度档），2.5/3.3 V 档最高 100 Mbps；tpd Typ 5.5 ns（A→B，VCC(A)=1.2 V / VCC(B)=3.3 V）</td>
+<td>A 1.2–3.6 V / B 1.65–5.5 V；−40~+125 °C</td>
+<td>TSSOP-14L / SOP-14L / QFN3.5×3.5-14L / QFN1.7×2-12L</td>
+<td><strong>Draft V0.1（未量产）</strong></td>
+</tr>
+<tr>
+<td><code>EXB0102DC</code> / <code>EXB0102DCN</code></td>
+<td>电平桥 2-bit 推挽</td>
+<td>2 bit，同 EXB 架构</td>
+<td>同上</td>
+<td>VSSOP-8L / SOT23-8L</td>
+<td><strong>Draft V0.1</strong></td>
+</tr>
+<tr>
+<td><code>EM74LVC1T45GV</code>（等 5 封装）</td>
+<td>1-bit 固定方向</td>
+<td>DIR 定方向；ICC ≤16 μA；tPLH A→B 5.3 ns @VCC(B)=3.3 V</td>
+<td>A/B 各 1.2–5.5 V；−40~+125 °C</td>
+<td>SOT23-6L 等 5 种</td>
+<td><strong>Draft V0.3</strong></td>
+</tr>
+<tr>
+<td><code>EM74LVC8T245PW</code> / <code>EM74LVCH8T245PW</code></td>
+<td>8-bit 并口</td>
+<td>DIR + OE；tpd Max 26.3 ns（85 °C 表）/ 26.4 ns（125 °C 表），1.8 V→3.3 V</td>
+<td>VCC(A/B) 1.3–5.5 V（功能 1.2 V 起）；−40~+125 °C</td>
+<td>TSSOP-24L</td>
+<td>正式版 V1.2</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>说明：<strong><code>EMS4422RSB</code>、<code>EMS4100Q</code>/<code>EMS4100N</code>、<code>EMS4798YFG</code>、<code>EXS0102DC</code> 等 EXS 件、<code>EM74LVC8T245PW</code> 均非 AEC-Q100 件</strong>——温度范围到 −40~+125 °C 不等于车规，客户项目要 Q100 时按 [[automotive-q100-guide]] 的口径答「无车规版本，转产品线评估」。<code>EMS4100Q</code> 规格书没有独立 Recommended Operating Conditions 表（Table 5 表头 Ta=25 °C、VCC=1.8 V），温度只按 Tj −40~125 °C 与 products.json 口径报。</p>
+</blockquote>
+<h2 id="3">3. 核心参数怎么读</h2>
+<p><strong>① RON 与插损。</strong> 模拟开关的导通电阻和负载分压，插损 = 20·log10(R_L / (R_L + RON))。音频 32 Ω 负载下：RON 1.9 Ω → −0.50 dB，2.5 Ω → −0.65 dB，3.5 Ω → −0.90 dB，5.5 Ω → −1.38 dB。所以「Typ 1.9 Ω」和「125 °C 列 Max 3.5 Ω」报出去是两个数，<strong>按全温区 Max 算</strong>。</p>
+<p><strong>② 带宽、隔离、电容要一起看。</strong> 800 MHz（<code>EMS3157GW</code> / <code>EMS23157MS</code>）对应 USB2.0 HS；3.5 GHz 对应 <code>EMS4100Q</code> 的 USB3.1；5.7 GHz 对应 <code>EMS4422RSB</code> 的 HDMI 2.1。但 BW 只是门槛，USB2.0 这一档还要看 CON/COFF 12/4 pF（100 kHz Typ）和 240 MHz 处的 OIRR −31 dB / XTALK −26 dB（Typ）。</p>
+<p><strong>③ 切换时序三个数。</strong> tON/tOFF 是通道打开/关断时间；tBBM 是先断后合时间，决定切换瞬间两路不会短接。固件等待按 tBBM 的 Max 定，不按 Typ：<code>EMS3157GW-Q100</code> 125 °C 列 tBBM Max 1100 ns，Typ 只有 600 ns。</p>
+<p><strong>④ 控制脚电平。</strong> 这几颗模拟开关都标「1.8 V 兼容控制逻辑」：VCC 1.5–3.3 V 时 VIH Min 1.4 V、VIL Max 0.4 V（<code>EMS3157GW</code> Table 6）；VCC 升到 3.4–5.5 V 时 VIH Min 升到 1.6 V。1.8 V GPIO 在 5 V 供电下只剩 0.2 V 余量，3.3 V 供电有 0.4 V。</p>
+<p><strong>⑤ 电平桥两个硬约束。</strong> EXS 系列 / EXB 系列都要求 <strong>VCC(A) ≤ VCC(B)</strong>（推荐工作条件注脚），A 侧是低电压侧；OE 为高有效（低 = 高阻，<code>EXB0102DC</code> Table 3），上电/掉电期间应置低保持高阻（<code>EXS0104PW</code> 应用信息 p23）。</p>
+<h2 id="4">4. 按信号链选型</h2>
+<h3 id="41-hdmi-dp">4.1 显示（HDMI / DP 切换）</h3>
+<ul>
+<li>4 对差分 + DDC + HPD 一起切：<code>EMS4422RSB</code>。4 差分通道 2:1、双向、低偏斜；DDC 与 HPD 走片内低速通道（RON 6 Ω Typ / 9.5 Ω Max，同 VCC=3 V 条件）。</li>
+<li>高速通道推荐电压 VSW-HS 0–3.3 V、绝对最大 3.8 V；低速通道 VSW-LS 0–VCC+0.3 V。<strong>别把 3.3 V 以上的电平送到 D0–D3</strong>。</li>
+<li>DDC 是 I²C 开漏：SoC 侧 1.8 V、屏侧 3.3 V 时用 <code>EXS0102DC</code> 做 2-bit 电平桥（SCL/SDA 各一位），再进 <code>EMS4422RSB</code>。</li>
+<li>温度：<code>EMS4422RSB</code> 只有 −40~+85 °C 档（Recommended Operating Conditions p7 Table 5）。屏后/座舱位置可用；域控热区要 +125 °C 则无在册车规料。</li>
+</ul>
+<h3 id="42-usbusb20-hs-usb31-type-c">4.2 USB（USB2.0 HS 与 USB3.1 Type-C）</h3>
+<ul>
+<li><strong>USB2.0 HS（480 Mbps）</strong>：<code>EMS23157MS</code> 双 SPDT，D+、D− 各占一路，两路控制脚并一起切；特性页明确标「Suitable For USB2.0 High-Speed Routing」。</li>
+<li><strong>USB3.1（10 Gbps）/ Type-C</strong>：<code>EMS4100Q</code>（QFN1.8×2.6-16L）或 <code>EMS4100N</code>（QFN2×3-18L）；2 差分通道 1:2/2:1，共模 0–2 V，差分幅度最大 1800 mVpp，支持 AC/DC 耦合；SEL 内部 2 MΩ 下拉、_EN 内部 2 MΩ 上拉（Typ）。</li>
+<li>车规：USB2.0 这一档可报 <code>EMS23157MS-Q100</code>（<strong>Draft</strong>）；USB3.1 这档<strong>没有车规版</strong>（<code>EMS4100Q</code> / <code>EMS4100N</code> 无 Q100 型号）。</li>
+</ul>
+<h3 id="43">4.3 音频（线路 / 功放 / 耳机插孔）</h3>
+<ul>
+<li>单路音频切换：<code>EMS3157GW</code>（SOT363），带宽 800 MHz、THD −80 dB（20 Hz–20 kHz, 600 mVpp, 32 Ω, Typ）；双路（立体声或「音频 + 另一路」）用 <code>EMS23157MS</code>。</li>
+<li>车规音频：<code>EMS3157GW-Q100</code>（<strong>Draft</strong>）或 <code>EMS23157MS-Q100</code>（<strong>Draft</strong>）。</li>
+<li>耳机插孔检测与 SLEEVE/RING2 切换：<code>EMS4798YFG</code>（WLCSP-9B），地线走一对低阻 GND FET（110 mΩ Typ），支持 FM 经地线传输；2.6–5.0 V、−40~+85 °C，用于座舱域控以外的插孔小板/线束端。</li>
+<li>音频插损按负载算：32 Ω 下 RON Max 3.5 Ω 已是 −0.90 dB，RON 5.5 Ω 是 −1.38 dB；按 125 °C Max 做预算。</li>
+</ul>
+<h3 id="44-gpio18-v-33-v">4.4 电平桥与 GPIO（1.8 V ⇄ 3.3 V）</h3>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>选型</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I²C / DDC / 1-Wire 等开漏双向，≤2 Mbps</td>
+<td><code>EXS0102DC</code>（2 bit）/ <code>EXS0104PW</code>（4 bit）/ <code>EXS0108PW</code>（8 bit）</td>
+<td>自动方向、无需 DIR、内置 10 kΩ 上拉（<code>EXS0104PW</code> 应用信息 p22–23）</td>
+</tr>
+<tr>
+<td>推挽双向，≤40 Mbps</td>
+<td>同上 EXS</td>
+<td>推挽上限 40 Mbps（p1 Features）</td>
+</tr>
+<tr>
+<td>推挽双向，40–100 Mbps</td>
+<td><code>EXB0104PW</code>（<strong>Draft</strong>，4 bit）</td>
+<td>1.8 V 档 40–60 Mbps（按温度档），2.5/3.3 V 档最高 100 Mbps</td>
+</tr>
+<tr>
+<td>1 bit 单向固定（GPIO、时钟、使能）</td>
+<td><code>EM74LVC1T45GV</code>（<strong>Draft</strong>）或 <code>EXS0102DC</code> 单向接法</td>
+<td>DIR 接固定电平即单向；1T45 5.3 ns Typ，EXS 有正式版</td>
+</tr>
+<tr>
+<td>8 位并口 / 宽总线，方向可控</td>
+<td><code>EM74LVC8T245PW</code>（总线保持需求选 <code>EM74LVCH8T245PW</code>）</td>
+<td>DIR + OE，tpd Max 26.3/26.4 ns（85/125 °C 表）；只适合低速并口</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5">5. 典型案例</h2>
+<h3 id="1-hdmi-21-ddc-18-v33-v">案例 1：中控屏 / 后排屏 HDMI 2.1 二选一，DDC 跨 1.8 V⇄3.3 V</h3>
+<ul>
+<li><strong>场景</strong>：座舱域控一颗 SoC 的 1 路 HDMI 2.1 输出要分时送中控屏与后排娱乐屏；4 对差分（D0–D3）+ DDC（SCL/SDA）+ HPD 全要切；VCC 3.3 V；控制 GPIO 1.8 V；安装位置为屏后，环境 −40~+85 °C；SoC 侧 I²C 为 1.8 V，屏侧 DDC 为 3.3 V。</li>
+<li><strong>选型</strong>：<code>EMS4422RSB</code>（4 差分 2:1 + DDC/HPD，正式版 V1.1）；DDC 电平桥用 <code>EXS0102DC</code>（2 bit，A 侧 1.8 V / B 侧 3.3 V）。备选：若只需切 2 对差分（如 USB3.1）换 <code>EMS4100Q</code>；若安装位置要 +125 °C 则无在册车规料，转产品线评估。</li>
+<li><strong>接法 / 配置</strong>：<code>EMS4422RSB</code> VCC = 3.3 V（1.5–5.0 V 内），高速通道 0–3.3 V（推荐 VSW-HS）、低速通道 0–VCC+0.3 V；SEL/GPU_SEL/EN 由 1.8 V GPIO 直驱（VIH Min 1.4 V，余量 1.8 − 1.4 = 0.4 V；VIL Max 0.5 V）；DDC 走 <code>EXS0102DC</code> 后进 <code>EMS4422RSB</code> 的 SCL/SDA 通道；<code>EXS0102DC</code> VCC(A)=1.8 V、VCC(B)=3.3 V，满足 VCC(A) ≤ VCC(B)，OE 经 10 kΩ 下拉到 GND、由 SoC GPIO 拉高使能（上电/掉电期间保持高阻）；两只电源脚各就近 0.1 µF 去耦；切换后固件等 ≥ tsw 再开视频、上电后等 ≥ tstartup。</li>
+<li><strong>核对</strong>：<code>EMS4422RSB</code> BW 5.7 GHz（−3 dB）；ILOSS Typ −1.7 dB @3.0 GHz / 5.4 GHz（Min −2.0 dB）；OIRR Max −20 dB @3.0 GHz、XTALK Max −22 dB @3.0 GHz；tb-b Max 7 ps、tch-ch Max 35 ps；tpd Typ 80 ps；tsw Max 0.1 µs、tstartup/twakeup Max 10 µs；ICC Typ 100 µA（VCC=3.6 V，EN=L）、掉电 ICC-PD Typ 2 µA；IOFF Max ±10 µA；TA −40~+85 °C 覆盖屏后环境。RON 只有 VCC=3 V 档（Typ 6.5 Ω / Max 9.5 Ω，II/O=−40 mA，PORT A D0–D3），3.3 V 下无单独档位，按 3 V 档保守取值。<code>EXS0102DC</code>：推挽 40 Mbps / 开漏 2 Mbps，DDC 的 I²C 速率（100 kHz/400 kHz）远低于 2 Mbps；ICC(A)+ICC(B) Max 21 µA（−40~+85 °C 列）/ 105 µA（−40~+125 °C 列）；IOFF Max ±20 µA（125 °C 列）。<strong>边界</strong>：<code>EMS4422RSB</code> 与 <code>EXS0102DC</code> 均非 Q100 件；<code>EMS4422RSB</code> 最高 +85 °C。</li>
+</ul>
+<h3 id="2-usb20-hs">案例 2：域控 USB2.0 HS + 模拟音频切换，客户拿标准版要车规</h3>
+<ul>
+<li><strong>场景</strong>：座舱域控：① USB2.0 High-Speed 的 D+/D−（480 Mbps）在 SoC 与外部 USB 座之间切换；② 模拟音频（600 mVpp，20 Hz–20 kHz，32 Ω 负载）在主功放与调试通道之间切换；安装位置域控，环境 −40~+125 °C；控制 GPIO 1.8 V；客户 BOM 想直接用标准版 <code>EMS23157MS</code> 和 <code>EMS3157GW</code>。</li>
+<li><strong>选型</strong>：USB 用 <code>EMS23157MS-Q100</code>（双 SPDT，D+、D− 各占一路；<strong>Draft V0.9</strong>）；音频用 <code>EMS3157GW-Q100</code>（单 SPDT；<strong>Draft V0.92</strong>）。两颗都只到「样品 + Draft 规格书 + 已有测试报告」，不承诺量产交期与价格。标准版 <code>EMS23157MS</code> / <code>EMS3157GW</code> 不能顶车规：订购号不带 <code>-Q100</code>、无 Q100 报告，且标准版与 Q100 版是两套文档（V1.3 vs V0.9、V1.8 vs V0.92），参数不可互套。</li>
+<li><strong>接法 / 配置</strong>：<code>EMS23157MS-Q100</code> VCC = 3.3 V（1.5–5.5 V 内），D+、D− 在 VA 0–VCC 内，两路控制脚并接同一 1.8 V GPIO；VCC 1.5–3.3 V 时 VIH Min 1.4 V、VIL Max 0.4 V（25 °C 列），1.8 V 余量 0.4 V。<code>EMS3157GW-Q100</code> VCC = 5 V，音频信号 600 mVpp（0–VCC 内）；此时 VIH Min 1.6 V，1.8 V 余量只有 0.2 V，VIL Max 0.6 V（25 °C 列）——要更宽余量可把 VCC 降到 3.3 V，但 RON 会上升。切换时先静音，等待 ≥ tBBM 再切回；每只电源脚 0.1 µF 去耦。</li>
+<li><strong>核对</strong>：<code>EMS23157MS-Q100</code>：BW 800 MHz（−3 dB，CL=0 pF）、CON/COFF 12/4 pF（100 kHz Typ）、OIRR −80 dB @10 kHz / −31 dB @240 MHz、XTALK −82 dB @10 kHz / −26 dB @240 MHz（Typ）、THD −80 dB（Typ）、ICC Max 1.0 µA、tON/tOFF Typ 470/120 ns、tBBM Typ 600 ns。<strong>证据缺口</strong>：Draft V0.9 的 DC 表只有 25 °C 单列、AC 表只有 Typ（无温度列与 Max），ESD/latch-up 数值未列——不能把 Typ 当 125 °C Max 报，也不能套用 <code>EMS3157GW-Q100</code> 的 HBM &gt;3000 V / CDM &gt;2000 V。<code>EMS3157GW-Q100</code>：125 °C 列 RON Max 3.5 Ω @5.5 V（Typ 1.9 Ω @25 °C）、5.5 Ω @3.5 V，插损 32 Ω 负载下 20·log10(32/(32+3.5)) = −0.90 dB；tON/tOFF Max 650/250 ns、tBBM Max 1100 ns（VA=1.5 V, CL=50 pF, RL=50 Ω）；ESD HBM JS-001 Class 2 &gt;3000 V、CDM JS-002 Class C3 &gt;2000 V、Latch-up &gt;200 mA；Tamb −40~+125 °C 满足 Grade 1 温度档。</li>
+</ul>
+<h3 id="3soc-18-v-33-vi2c20-mbps-spi8">案例 3：SoC 1.8 V ⇄ 外设 3.3 V：I²C、20 Mbps SPI、8 位并口分三路选</h3>
+<ul>
+<li><strong>场景</strong>：座舱域控 SoC IO 为 1.8 V，需要接 3.3 V 域三组信号：① 触摸/传感器 I²C（开漏，400 kHz，2 根线）；② 4 线 SPI 推挽 20 Mbps；③ 8 位并口（按键扩展/显示模组），方向由 GPIO 控。环境 −40~+125 °C。</li>
+<li><strong>选型</strong>：① <code>EXS0102DC</code>（2 bit 自动方向，开漏内置 10 kΩ 上拉）；② <code>EXS0104PW</code>（4 bit，推挽上限 40 Mbps，20 Mbps 够）；③ <code>EM74LVC8T245PW</code>（8 bit，DIR + OE）。要 40 Mbps 以上：<code>EXB0104PW</code>（<strong>Draft</strong>，1.8 V 档 40–60 Mbps、2.5/3.3 V 档最高 100 Mbps）；要单 bit 固定方向：<code>EM74LVC1T45GV</code>（<strong>Draft</strong>）。</li>
+<li><strong>接法 / 配置</strong>：EXS 系列全部 VCC(A) = 1.8 V、VCC(B) = 3.3 V，满足 VCC(A) ≤ VCC(B)；无需上电顺序（p1：VCCA 或 VCCB 可先上电）；OE 经 10 kΩ 下拉、GPIO 拉高使能；未使用的 I/O 对 A/B 两侧接同电平（同为 VCCI 或同为 GND），不许单边悬空；每个电源脚 0.1 µF。<code>EM74LVC8T245PW</code>：VCC(A) = 1.8 V、VCC(B) = 3.3 V；DIR 高 = A→B、低 = B→A；OE 低有效，两脚都由 VCC(A) 域驱动（VCCI 1.4–1.95 V 时 VIH Min 0.65VCCI ≈ 1.17 V）；DIR、OE 都不许浮空；方向切换先拉高 OE 再改 DIR。</li>
+<li><strong>核对</strong>：<code>EXS0102DC</code> / <code>EXS0102GE</code>：推挽 40 Mbps / 开漏 2 Mbps（p1）、VIL Max 0.15 V、VOH Min 0.67VCC、VOL Max 0.4 V（IO=1 mA）、ICC(A)+ICC(B) Max 21 µA（−40~+85 °C 列）/ 105 µA（−40~+125 °C 列）、IOFF Max ±20 µA（125 °C 列）；tpd 为个位数 ns 量级（Table 8：VCC(B)=3.3 V、VCC(A)=1.3 V 时 tPLH Typ 6.2 ns），20 Mbps 半周期 25 ns 有充足余量。<code>EM74LVC8T245PW</code>：tpd Max 26.3 ns（−40~+85 °C 表）/ 26.4 ns（−40~+125 °C 表），条件 VCC(A)=1.8 V、VCC(B)=3.3 V；往返按 2×26.3 = 52.6 ns（125 °C 下 2×26.4 = 52.8 ns）已超过 20 Mbps 的 25 ns 半周期——<strong>20 Mbps SPI 不能用 8T245，必须走 EXS 或 EXB</strong>；8T245 只留给低速并口。<code>EXB0104PW</code> 为 <strong>Draft V0.1（未量产）</strong>：tpd Typ 5.5 ns（A→B，VCC(A)=1.2 V / VCC(B)=3.3 V）、tpd Max 6.8 ns（VCC(A)=1.8 V±0.15 V / VCC(B)=3.3 V，−40~+85 °C 列）、ICC ≤5 µA（−40~+85 °C 列；125 °C 列 15/20 µA）、ESD HBM 2500 V / CDM 1000 V。三者 ESD/温度不同，报料按各自规格书。</li>
+</ul>
+<h2 id="6">6. 设计要点</h2>
+<ul>
+<li><strong>电源与去耦</strong>：每只器件每个电源脚就近 0.1 µF；EXS/EXB 两侧电源独立，VCC(A) 是低电压侧且必须 ≤ VCC(B)。</li>
+<li><strong>控制脚不留浮空</strong>：EXS/EXB 的 OE 经 10 kΩ 下拉（上电/掉电期间保持高阻，系统就绪后再由 GPIO 拉高）；8T245 的 OE、DIR 与 1T45 的 DIR 都要确定电平。</li>
+<li><strong>未用通道</strong>：EXS/EXB 未使用的 I/O 对 A/B 两侧同态（同接 VCCI 或同接 GND），不要单边悬空；8T245 空余通道 A 侧接 GND 或 VCC(A)、B 侧悬空。</li>
+<li><strong>切换顺序</strong>：音频先静音、等 ≥ tBBM 再切；视频切换后等 ≥ tsw（<code>EMS4422RSB</code> Max 0.1 µs），上电后等 ≥ tstartup（Max 10 µs）。</li>
+<li><strong>高速通道电压</strong>：<code>EMS4422RSB</code> VSW-HS 0–3.3 V、<code>EMS4100Q/N</code> 共模 0–2 V / 差分 1800 mVpp；<code>EMS23157MS</code> / <code>EMS3157GW</code> 的 VA 上限是 VCC。</li>
+<li><strong>插损预算</strong>：按 RON 的<strong>全温区 Max</strong> 和实际负载算 20·log10(R_L/(R_L+RON))，不要用 Typ。</li>
+<li><strong>TS 温度档</strong>：<code>EMS4422RSB</code>、<code>EMS4798YFG</code> 最高 +85 °C；<code>EMS3157GW</code>/<code>EMS23157MS</code>（含 <code>-Q100</code> 版）到 +125 °C。座舱热区先确认安装位置环境温度。</li>
+<li><strong>总线保持</strong>：原设计靠外部上下拉省料才用 LVCH，<strong>LVC ↔ LVCH 只可 H 对 H 替</strong>。</li>
+<li><strong>Draft 口径</strong>：<code>EMS3157GW-Q100</code>、<code>EMS23157MS-Q100</code>、<code>EXB0102DC</code>/<code>EXB0104PW</code>、<code>EM74LVC1T45GV</code> 均为 Draft——可送样评估，不承诺量产交期与价格。</li>
+</ul>
+<h2 id="7">7. 常见误区</h2>
+<ol>
+<li><strong>「−40~+125 °C 就是车规」</strong>：<code>EMS4100Q/N</code>、<code>EMS4422RSB</code>、<code>EMS4798YFG</code> 都不是 Q100 件；在册车规料只有 <code>EMS3157GW-Q100</code>、<code>EMS23157MS-Q100</code> 两颗，且都是 Draft。</li>
+<li><strong>拿 800 MHz 的 <code>EMS23157MS</code> 去切 USB3.1</strong>：USB2.0 HS 480 Mbps 是它的目标；10 Gbps 要 <code>EMS4100Q/N</code>（3.5 GHz），HDMI 2.1 要 <code>EMS4422RSB</code>（5.7 GHz）。</li>
+<li><strong>把 EXS 当高速转换器</strong>：推挽 40 Mbps / 开漏 2 Mbps 是硬上限；要 100 Mbps 走 <code>EXB0104PW</code>（<strong>Draft</strong>），或者 8T245（但 tpd Max 26.3/26.4 ns 会卡时序）。</li>
+<li><strong>VCC(A) 与 VCC(B) 接反</strong>：EXS/EXB 要求 VCC(A) ≤ VCC(B)，A 侧必须放低电压（1.8 V）那一边。</li>
+<li><strong>用 8T245 做 I²C/DDC</strong>：DIR + OE 架构不成立，每根线双向翻转的总线要用 EXS（自动方向、开漏 2 Mbps）。</li>
+<li><strong>只看 Mbps 不算 ns</strong>：8T245 的 tpd Max 26.3 ns（85 °C 表）/ 26.4 ns（125 °C 表），往返按 52.6–52.8 ns，20 Mbps SPI（半周期 25 ns）进不去。</li>
+<li><strong>拿 25 °C Typ 做 125 °C 设计</strong>：<code>EMS23157MS-Q100</code> Draft 的 AC 表只有 Typ、DC 表只有 25 °C 单列；<code>EMS3157GW-Q100</code> 才有 125 °C 列的 Max。</li>
+<li><strong>拿目录数当规格书数</strong>：<code>EMS4798YFG</code> 官方目录曾列 75 mΩ GND FET，规格书 Table 6 是 110 mΩ Typ（VDD=2.6 V, IGND=10 mA）——对外按规格书。</li>
+<li><strong>忘了 tBBM</strong>：Typ 600 ns 与 125 °C Max 1100 ns 差近一倍，固件等待按 Max 放，否则音频 pop、视频切黑。</li>
+</ol>
+<h2 id="8">8. 选型核对清单</h2>
+<p><strong>信号链与器件</strong>
+- [ ] 这一段是显示 / USB / 音频 / 低速控制，带宽够不够（800 MHz / 3.5 GHz / 5.7 GHz）
+- [ ] 差分对数与极性：双 SPDT 还是 4 差分 2:1；DDC/HPD 是否一起切
+- [ ] 负载是多少 Ω，插损按 RON 全温区 Max 算过没有</p>
+<p><strong>电压与电平</strong>
+- [ ] VCC 在推荐范围；信号幅度 ≤ VCC（或按 VSW-HS / 共模范围）
+- [ ] 控制脚 VIH/VIL 与驱动电平核对（1.8 V 在 3.3 V 供电余量 0.4 V、5 V 供电 0.2 V）
+- [ ] EXS/EXB：VCC(A) ≤ VCC(B)，A 侧是低压侧
+- [ ] OE 是否下拉、DIR 是否确定电平、上电/掉电期间是否高阻</p>
+<p><strong>时序与温度</strong>
+- [ ] tBBM / tON / tOFF / tsw / tstartup 是否进预算（按 Max）
+- [ ] 8T245 的 tpd Max 26.3/26.4 ns 是否卡住 SPI 半周期
+- [ ] 安装位置环境温度是否 ≤ 器件上限（4422 / 4798 到 +85 °C，3157 / 23157 到 +125 °C）</p>
+<p><strong>状态与报料</strong>
+- [ ] 是否 Draft：<code>EMS3157GW-Q100</code>、<code>EMS23157MS-Q100</code>、<code>EXB0102DC</code>/<code>EXB0104PW</code>、<code>EM74LVC1T45GV</code>
+- [ ] 车规订单是否带 <code>-Q100</code> 尾缀；非在册料是否答「无车规版本，转产品线评估」
+- [ ] 订购号是否带封装尾缀、封装与 SPQ 是否核对</p>
+<h2 id="9">9. 来源</h2>
+<ul>
+<li>实体页：[[ems3157-q100]]、[[ems23157-q100]]、[[ems3157]]、[[ems23157]]、[[ems4422]]、[[ems4100]]、[[ems4798]]、[[exs0102]]、[[exs0104]]、[[exs0108]]、[[exb0102]]、[[exb0104]]、[[lvc1t45]]、[[em74lvc8t245-em74lvch8t245]]</li>
+<li>站点产品库：<code>data/products.json</code>（按 series 过滤 EXS / EXB / EMS 旁证型号、封装、温度、状态）</li>
+<li>相关应用指南：[[automotive-q100-guide]]（车规流程与口径）、[[level-translation-app-guide]]（电平转换路线对比）、[[usb-hdmi-switching-app-guide]]、[[audio-switch-app-guide]]</li>
+<li>原始规格书：<code>raw/datasheets/EMS3157-Q100_Draft_DS_V0.92.json</code>、<code>EMS23157-Q100_Drft_DS_V0.9.json</code>、<code>EMS4422_Product_DS_V1.1.json</code>、<code>EMS4100_Product_DS_V1.4.json</code>、<code>EMS4798_Product_DS_V1.0.json</code>、<code>EXB0104_Draft_DS_V0.1.json</code>、<code>EXB0102_Draft_DS_V0.1.json</code>、<code>EXS0102_Product_DS_V1.2.json</code>、<code>EM74LVC_LVCH1T45_Draft_DS_V0.3.json</code>、<code>EM74LVC_LVCH8T245_Product_DS_V1.2.json</code></li>
+</ul>
+<blockquote>
+<p>本文为应用指导，不替代数据手册。对外报料一律带封装尾缀；交期与价格走销售。</p>
+</blockquote>
+  </article>
+</div>
+</body>
+</html>

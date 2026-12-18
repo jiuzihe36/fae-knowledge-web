@@ -191,6 +191,31 @@
 <li>[ ] 供电域：1.8/2.5/3.3 V → LVC；5 V → AHC/HC/HCS</li>
 <li>[ ] 输出负载与驱动电流</li>
 </ul>
+<h2 id="_2">典型案例</h2>
+<blockquote>
+<p>案例中的阈值、tpd、漏电流取自实体页「电气特性全集」对应 Table（注明温度列）；R、C 为设计取值，时间/频率是把阈值代入 RC 公式的计算结果，不是测量值。定型前按 min/max 复核，并在样机上量波形。</p>
+</blockquote>
+<h3 id="133-v-200-mvp-p">案例 1：3.3 V 光耦隔离输入的慢边沿整形（叠加 200 mVp-p 纹波）</h3>
+<ul>
+<li><strong>场景</strong>：3.3 V MCU 控制板，24 V 现场开关量经光耦隔离后送 MCU。光耦集电极用 10 kΩ 上拉到 3.3 V、100 nF 到 GND，节点再进施密特；边沿按该 RC 估算 10–90% 为 2.2 ms。变频器现场耦合在节点上叠加约 200 mVp-p 纹波，单通道，−40~+85 °C。</li>
+<li><strong>选型</strong>：<code>EM74LVC1G17GV</code>（SOT23-5L，同相施密特，1.65–5.5 V，−40~+125 °C）；需要反相时用 <code>EM74LVC1G14GV</code>（SOT23-5L）。不选 <code>EM74AHC1G17GV</code>：@3.0 V 档 VT+ max 2.2 V（3.3 V 摆幅对 VT+ max 余量 1.1 V）、VH min 0.3 V 与 LVC 的 0.31 V 相当，宽迟滞只体现在上限 1.2 V，对本场景 200 mV 纹波没有额外保证。</li>
+<li><strong>接法 / 配置</strong>：光耦集电极 → 10 kΩ 上拉到 3.3 V → 100 nF 到 GND → 100 Ω 串阻 → A；Y 直连 MCU GPIO（推挽输出，无需外部上拉），VCC 就近 100 nF 去耦。τ = 10 kΩ × 100 nF = 1 ms，10–90% 上升时间 ≈ 2.2τ = 2.2 ms。判据：2×tpd（Table 7，VCC = 3.0–3.6 V，max 7.5 ns @−40~+125 °C）= 15 ns，t_r 约为它的 1.5×10⁵ 倍，普通门会在阈值附近多次翻转，必须用施密特。漏电流：II max ±1 µA（Table 6）× 10 kΩ = 10 mV，占 VH min 0.31 V 的 3.2%。</li>
+<li><strong>核对</strong>：@VCC = 3.0 V 档、−40~+85 °C（Table 10）：VT+ 1.29–1.71 V、VT− 0.88–1.24 V、VH 0.31–0.70 V。3.3 V 供电的阈值介于 3.0 V 与 4.5 V 两档之间，另用 4.5 V 档 VT+ max 2.36 V 复核：高电平 3.3 V 余量 0.94 V（对 3.0 V 档 1.71 V 余量 1.59 V）；低电平 0 V 对 VT− min 0.88 V 余量 0.88 V。200 mVp-p 纹波 &lt; VH min 0.31 V，余量 0.11 V。输出：VOH ≥ VCC − 0.1 = 3.2 V、VOL ≤ 0.10 V（IO = ±100 µA，Table 6），可直接进 3.3 V GPIO；tpd max 7.5 ns、ICC max 4 µA（VCC = 5.5 V）。满足。</li>
+</ul>
+<h3 id="25-v-hc14-6">案例 2：5 V 六键面板去抖（一颗六路 HC14 覆盖 6 键）</h3>
+<ul>
+<li><strong>场景</strong>：5 V（4.5–5.5 V）家电控制面板，6 个机械轻触按键，每键独立送 MCU GPIO；触点抖动 1~10 ms；要求按一次只出一个沿、按下即时响应；面板到主板排线约 15 cm，−40~+85 °C。</li>
+<li><strong>选型</strong>：<code>EM74HC14PW</code>（TSSOP-14L，六路反相施密特，2.0–6.0 V，六路刚好覆盖 6 键）；要 SOP 封装换 <code>EM74HC14D</code>（SOP-14L）；若只有 1~2 键，用 <code>EM74LVC1G17GV</code>（同相）或 <code>EM74LVC1G14GV</code>（反相，SOT23-5L）更省面积；前级是 3.3 V 逻辑需 TTL 阈值时选 <code>EM74HCT14PW</code>（4.5–5.5 V）。</li>
+<li><strong>接法 / 配置</strong>：每键一路：15 kΩ 上拉到 5 V，1 µF 到 GND，按键经 100 Ω 串阻到 GND，RC 节点直连一个 HC14 输入，反相输出送 MCU。按 4.5 V 低压角核算：τ_充 = 15 kΩ × 1 µF = 15 ms；τ_放 = 100 Ω × 1 µF = 0.1 ms。释放（向 4.5 V 充电）：按 VT+ min 1.7 V 为 7.1 ms、VT+ max 3.15 V 为 18.1 ms（−15 ms × ln(1 − 1.7/4.5) = 7.1 ms；−15 ms × ln(1 − 3.15/4.5) = 18.1 ms）。按下（向 0 V 放电）：VT− max 2.0 V 为 0.081 ms、VT− min 0.9 V 为 0.16 ms。抖动：按下后触点弹开 1 ms，节点只回升到 4.5 × (1 − e^(−1/15)) = 0.29 V &lt; VT− min 0.9 V，输出不释放；要回升到 0.9 V 需 −15 ms × ln(1 − 0.9/4.5) = 3.4 ms，&lt; 3.4 ms 的弹开间隙都被吃掉。</li>
+<li><strong>核对</strong>：@VCC = 4.5 V、−40~+85 °C（Table 10）：VT+ 1.7–3.15 V（typ 2.39）、VT− 0.9–2.0 V（typ 1.41）、VH 0.4–1.4 V（typ 0.97）。按 4.5 V 低压角，高电平 4.5 V 对 VT+ max 3.15 V 余量 1.35 V、低电平 0 V 对 VT− min 0.9 V 余量 0.9 V；噪声容限按 VH min 0.4 V，排线耦合噪声峰峰值需 &lt; 0.4 V（超过就加串阻/屏蔽或加大 C）。II max ±1 µA × 15 kΩ = 15 mV（VH min 的 3.75%）；tpd max 20 ns（4.5 V、−40~+85 °C）/ 25 ns（125 °C）；VOH ≥ 3.84 V、VOL ≤ 0.33 V（IO = ±4 mA、4.5 V、−40~+85 °C），可直接进 5 V GPIO；ICC max 20 µA @VCC = 6.0 V（85 °C）/ 40 µA（125 °C）；每键按下电流 4.5 V / 15 kΩ = 0.3 mA（6 键同时按下 1.8 mA）。特性表标明 Unlimited rise and fall times，10 ms 级输入边沿在保证范围内。满足。</li>
+</ul>
+<h3 id="35-v-rc-hc14">案例 3：5 V 蜂鸣器 RC 振荡器（复用 HC14 一路）</h3>
+<ul>
+<li><strong>场景</strong>：5 V（4.5–5.5 V）家电主板，需要约 1 kHz 的蜂鸣器提示音；MCU 定时器已被占用，只要求音调/节奏、不要求频率精度，−40~+85 °C。</li>
+<li><strong>选型</strong>：<code>EM74HC14D</code>（SOP-14L，六路反相施密特，取 1 路；剩余门输入接 VCC 或 GND，不可悬空）；板上已有 <code>EM74HC14PW</code> 时可直接用其空闲通道。必须用反相施密特（HC14 / <code>EM74LVC1G14GV</code>），同相 1G17 接 R 反馈是正反馈，一上电就锁死、不起振。</li>
+<li><strong>接法 / 配置</strong>：R = 47 kΩ 从 Y 反馈到 A，C = 22 nF 从 A 到 GND；Y 经 1 kΩ 驱动蜂鸣器三极管基极。按 @4.5 V typ 阈值（VT+ 2.39 V、VT− 1.41 V，Table 10）：RC = 47 kΩ × 22 nF = 1.034 ms；t_充 = RC × ln[(4.5 − 1.41)/(4.5 − 2.39)] = 0.3817 RC = 0.395 ms；t_放 = RC × ln(2.39/1.41) = 0.5277 RC = 0.546 ms；T = 0.940 ms，f ≈ 1.06 kHz，高电平占空比 42.0%。按 4.5 V 低压角核算，5 V 时阈值略高、频率会再高一些。</li>
+<li><strong>核对</strong>：@VCC = 4.5 V、−40~+85 °C（Table 10）：VT+ 1.7–3.15 V、VT− 0.9–2.0 V、VH 0.4–1.4 V（typ 2.39 / 1.41 / 0.97 V）。频率只是按 typ 阈值的估算，min/max 极值组合和 VCC 变化都会明显改变 k（第 3.3 节），只能当量级，必须在样机上量频校准。漏电流：II max ±1 µA × 47 kΩ = 47 mV（VH min 0.4 V 的 11.8%）；CI 7 pF 占 C 的 0.03%；tpd max 20 ns（4.5 V、−40~+85 °C）只占周期 0.002%；输出电流峰值 (4.5 − 1.41) / 47 kΩ ≈ 66 µA，远低于 ±25 mA（Table 4）。1.06 kHz 只适合蜂鸣器/闪灯节奏，不能作通信时钟或 MCU 主时钟；占空比 42%，不是 50%。满足提示音用途；要精密频率应改晶振或 MCU 定时器。</li>
+</ul>
 <h2 id="7">7. 来源</h2>
 <ul>
 <li>实体页：[[em74lvc1g14]]、[[em74lvc1g17]]、[[em74ahc1g17-em74ahct1g17]]、[[em74hc14-em74hct14]]、[[em74hcs125]]、[[em74hcs11]]</li>

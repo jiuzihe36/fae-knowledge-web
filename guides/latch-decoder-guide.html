@@ -614,6 +614,28 @@ WR# ─┴──► NOR(74HC02) ──► 573 的 LE（高有效窗口）
 <li>[ ] 上电初始化是否写了确定值（不依赖"上电全 0"）</li>
 <li>[ ] 时序：t_SU / t_h 是否对准了正确的沿（573 对 LE，574 对 CP），数值查各自规格书动态表</li>
 </ul>
+<h2 id="_2">典型案例</h2>
+<h3 id="133-v-mcu-5-v-8-573">案例 1：3.3 V MCU 驱动 5 V 的 8 路继电器面板（573 整字节刷新）</h3>
+<ul>
+<li><strong>场景</strong>：3.3 V MCU 控制 5 V 供电的 8 路继电器/状态指示面板，整字节刷新；写选通 WR# 低电平 200 ns，环境温度上限 85 °C。客诉：沿用 HC 版 573 时 3.3 V 高电平偶尔写不进。</li>
+<li><strong>选型</strong>：<code>EM74HCT573D</code>（SOP-20L）或 <code>EM74HCT573PW</code>（TSSOP-20L）。3.3 V 逻辑驱动 5 V 供电必须选 HCT：HC 版在 V_CC = 4.5 V 时 V_IH 最小 3.15 V，3.3 V 高电平只剩 0.15 V 余量；HCT 的 V_IH 最小 2.0 V，余量 1.3 V。需要边沿采样或总线有毛刺时改 <code>EM74HCT574D</code> / <code>EM74HCT574PW</code> / <code>EM74HCT574DB</code>（固件同步改）。</li>
+<li><strong>接法 / 配置</strong>：V_CC = 5.0 V（HCT 推荐 4.5–5.5 V），OE 接地常使能；D0–D7 接 MCU 数据口；LE 由 <code>WR#</code> 与片选译码经 NOR 合成高有效窗口（见 4.5）；Q 每路经 1 kΩ 接 NPN 基极驱动继电器线圈并加续流二极管。时序预算：WR# 低 200 ns，LE 高电平宽度需 ≥ t_W = 19 ns（−40~+85 °C）/ 22 ns（+125 °C），按 125 °C 档余量 200 − 22 = 178 ns；数据须在 LE 下降沿前 ≥ t_SU = 13 ns（85 °C）/ 15 ns（125 °C）稳定、沿后保持 ≥ t_h = 3 ns，200 ns 窗口内数据保持有效即可满足。</li>
+<li><strong>核对</strong>：实体页 Table 6（静态，PDF p8）：HCT 版 V_IH min 2.0 V、V_IL max 0.8 V，3.3 V/0 V 驱动满足；V_OL max 0.33 V @ I_O = 6.0 mA、V_CC = 4.5 V（−40~+85 °C；125 °C 档 0.4 V），8 路同时 6 mA 共 48 mA，低于 I_CC 绝对最大 70 mA（Table 5）；单脚 I_O 绝对最大 ±35 mA，线圈不能直挂 Q。t_pd max 25 ns（85 °C）/ 30 ns（125 °C）@ V_CC = 4.5 V（Table 7）。全部满足，3.3 V 高电平余量从 HC 的 0.15 V 提升到 1.3 V。</li>
+</ul>
+<h3 id="2573-574-ssop-20l">案例 2：573 换 574 后“少写一拍”（SSOP-20L 焊盘）</h3>
+<ul>
+<li><strong>场景</strong>：5 V 总线上的 8 位并行输出，3.3 V MCU，每 10 µs 写一次（100 kHz）；原 BOM 用 573（LE 常高做直通），新板改成 SSOP-20L 焊盘，只有 574 有 <code>DB</code> 尾缀。换料后固件没改，现象是“上电后一直旧值 / 少写一拍”。</li>
+<li><strong>选型</strong>：<code>EM74HCT574DB</code>（SSOP-20L，体宽 5.3 mm）；SOP-20L 用 <code>EM74HCT574D</code>，TSSOP-20L 用 <code>EM74HCT574PW</code>。573 只有 D/PW、没有 DB 尾缀，SSOP 焊盘不能贴 573。3.3 V MCU 同样选 HCT（V_IH min 2.0 V）。</li>
+<li><strong>接法 / 配置</strong>：V_CC = 5.0 V，OE 接地（或按总线分区由 MCU 控制高阻），D0–D7 接总线；CP 必须由“写选通反相”产生真正的低→高沿，不能像 573 那样把控制脚长期拉高。100 kHz 周期 10 µs，取 CP 高 500 ns、低 ≥ 9.5 µs；数据在 CP 上升沿前 100 ns 稳定、沿后保持到下一次写。若沿用原固件（控制脚恒高），574 只在第一个上升沿采样一次，后续数据变化不响应。</li>
+<li><strong>核对</strong>：实体页 Table 7（动态，PDF p10）@ V_CC = 4.5 V：t_SU = 15 ns（85 °C）/ 18 ns（125 °C）、t_h = 5 ns、t_W（CP 高或低）= 20 ns（85 °C）/ 24 ns（125 °C）、f_max = 24 MHz（85 °C）/ 20 MHz（125 °C）、t_pd = 25 ns（85 °C）/ 30 ns（125 °C）。CP 高 500 ns ≥ 24 ns，低 9.5 µs ≥ 24 ns；100 kHz 远低于 20 MHz；数据建立 100 ns &gt; 18 ns（余量 82 ns），保持远大于 5 ns。静态表：HCT V_IH min 2.0 V、V_IL max 0.8 V，3.3 V 驱动满足；I_O 绝对最大 ±35 mA、I_CC 70 mA、P_tot 500 mW（Table 5）。时序满足，但前提是固件把 CP 当“沿”驱动。</li>
+</ul>
+<h3 id="316-8-spi-259-2-138-1">案例 3：16 路点名保持 + 8 路 SPI 片选（259 × 2 加 138 × 1）</h3>
+<ul>
+<li><strong>场景</strong>：3.3 V MCU、5 V 供电，需要 16 路“一次只改一路”的继电器保持输出（平时不刷新）和 8 个 SPI 从机的低有效片选（SPI 时钟 1 MHz）。要求尽量少占 MCU 引脚，且上电要全部关断。</li>
+<li><strong>选型</strong>：保持输出用 2 片 <code>EM74HCT259D</code>（SOP-16L）或 <code>EM74HCT259PW</code>（TSSOP-16L）；片选用 1 片 <code>EM74HCT138D</code>（SOP-16L）或 <code>EM74HCT138PW</code>（TSSOP-16L）。选 259 不选 573：16 路 259 方案占 1 D + 3 A + 2 LE = 6 根（MR 共用另 1 根），573 方案要 8 D + 2 LE = 10 根；选 138 是因为 8 路片选是低有效且不需要保持（259 译码输出高有效且带锁存，极性相反不能互换）。</li>
+<li><strong>接法 / 配置</strong>：两片 259 共用 D、A0–A2、MR；LE 各自独立（第 1 片 LE 写 0–7 路，第 2 片 LE 写 8–15 路）。写一路：先送 A0–A2 与 D，LE 拉高 ≥ 24 ns 再拉低锁存；地址/数据相对 LE 下降沿满足 t_SU ≥ 15 ns（85 °C）/ 18 ns（125 °C）、t_h ≥ 5 ns。上电时 MR 拉低 ≥ 38 ns（HCT、125 °C 档；85 °C 档 31 ns）把 16 路全清为低，再回高。138 与 259 可共用 A0–A2；138 的 E1、E2 接地、E3 接 V_CC，Y0–Y7 直接接 8 个从机的 CS#；259 的 Q 经 NPN + 续流二极管驱动继电器（Q 只提供基极电流）。SPI 1 MHz 周期 1000 ns，138 输出在地址变化后最迟 42 ns 建立，软件在改地址后留 ≥ 42 ns 再发 SCLK（占周期 4.2%）。</li>
+<li><strong>核对</strong>：259 实体页 Table 6：HCT 版 V_IH min 2.0 V、V_IL max 0.8 V（3.3 V 驱动满足）；V_OL max 0.33 V @ I_O = 4.0 mA、V_CC = 4.5 V（85 °C；125 °C 档 0.4 V），I_O 绝对最大 ±25 mA，整片 I_CC 70 mA、P_tot 500 mW。Table 7：t_pd（D/An/LE→Q）17 ns（85 °C）/ 20 ns（125 °C）、t_W（LE）20 ns（85 °C）/ 24 ns（125 °C）、t_SU 15 ns（85 °C）/ 18 ns（125 °C）、t_h 5 ns、t_W（MR 低）31 ns（85 °C）/ 38 ns（125 °C）@ V_CC = 4.5 V，接法里的 24 ns 与 38 ns 均按 125 °C 档取上限。138 实体页 Table 7：t_pd（An→Yn）37 ns（85 °C）/ 42 ns（125 °C）@ V_CC = 4.5 V，1 MHz SPI 下 42 ns 占 4.2%，余量 958 ns；I_O 绝对最大 ±25 mA、I_CC 50 mA。注意 259 没有三态、输出高有效，不能当 138 或总线端口用；138 的 Yn 不能直接当 573 的 LE，必须与 WR# 门控（本文 4.5）。</li>
+</ul>
 <h2 id="8">8. 来源</h2>
 <ul>
 <li>实体页：[[em74hc573-em74hct573]]、[[em74hc574-em74hct574]]、[[em74hc259-em74hct259]]、[[em74hc138-em74hct138]]</li>

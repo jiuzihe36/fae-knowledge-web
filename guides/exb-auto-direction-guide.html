@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXB 自动方向电平转换应用指南 · 芯祥应用指南</title>
+<meta name="description" content="EXB 系列是芯祥的自动方向电平转换收发器（推挽输出、无需 DIR），本篇按「型号速查 → 与 EXS 分工 → 参数解读 → 场景选型 → 典型案例 → 设计与核对」展开，供 FAE 与硬件工程师选型和评审直接引用。">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .guide-wrap { max-width: 980px; margin: 0 auto; padding: 0 20px 64px; }
+  .guide-nav { position: sticky; top: 0; z-index: 10; padding: 12px 0; margin-bottom: 8px;
+    background: var(--bg, #fff); border-bottom: 1px solid var(--border, #e3e6e9); font-size: 13px; }
+  .guide-nav a { color: inherit; text-decoration: none; opacity: .75; }
+  .guide-nav a:hover { opacity: 1; text-decoration: underline; }
+  .guide-body { font-size: 14.5px; line-height: 1.75; }
+  .guide-body h1 { font-size: 24px; margin: 24px 0 8px; }
+  .guide-body h2 { font-size: 18px; margin: 28px 0 10px; padding-top: 8px; border-top: 1px solid var(--border, #eee); }
+  .guide-body h3 { font-size: 15.5px; margin: 20px 0 8px; }
+  .guide-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 13px; display: block; overflow-x: auto; }
+  @media (max-width: 720px) {
+    .guide-body table { min-width: 620px; }
+    .guide-body th, .guide-body td { white-space: nowrap; }
+  }
+  .guide-body th, .guide-body td { border: 1px solid var(--border, #e3e6e9); padding: 7px 10px; text-align: left; vertical-align: top; }
+  .guide-body th { background: rgba(0,0,0,.03); }
+  .guide-body code { background: rgba(0,0,0,.05); padding: 1px 5px; border-radius: 4px; font-size: .92em; }
+  .guide-body pre { background: rgba(0,0,0,.04); padding: 12px 14px; border-radius: 8px; overflow-x: auto; }
+  .guide-body blockquote { margin: 12px 0; padding: 8px 14px; border-left: 3px solid var(--accent, #888); background: rgba(0,0,0,.025); }
+  .guide-body ul, .guide-body ol { padding-left: 22px; }
+  :root[data-theme="dark"] .guide-body th, :root:not([data-theme="light"]) .guide-body th { background: rgba(255,255,255,.06); }
+  :root[data-theme="dark"] .guide-body code, :root:not([data-theme="light"]) .guide-body code,
+  :root[data-theme="dark"] .guide-body pre, :root:not([data-theme="light"]) .guide-body pre { background: rgba(255,255,255,.07); }
+</style>
+</head>
+<body>
+<div class="guide-wrap">
+  <nav class="guide-nav"><a href="../index.html">← 返回产品目录</a> · <a href="../index.html#page=apps">应用场景</a></nav>
+  <article class="guide-body">
+<h1 id="exb">EXB 自动方向电平转换应用指南</h1>
+<blockquote>
+<p>面向 FAE 与系统工程师。EXB 是芯祥的<strong>推挽输出、自动方向（auto direction sensing）、3-state</strong> 双电源电平转换收发器家族：2-bit 的 EXB0102 与 4-bit 的 EXB0104，覆盖 1.2 V / 1.5 V / 1.8 V / 2.5 V / 3.3 V / 5.0 V 节点互转。
+本文参数逐字取自实体页与产品库；关键指标以对应规格书为准。</p>
+<p><strong>Draft 口径（2026-12-18）</strong>：EXB0102 / EXB0104 在库规格书均为 <strong>Draft Rev 0.1</strong>（EXB0102：2026-04-05，25 页；EXB0104：2026-03-27，28 页），产品库状态为 <strong>Draft / Draft（未量产）</strong>。本文<strong>可送样评估，不承诺量产交期与价格</strong>；正式版发布后须整页按新档复核。</p>
+</blockquote>
+<p>EXB 系列是芯祥的自动方向电平转换收发器（推挽输出、无需 DIR），本篇按「型号速查 → 与 EXS 分工 → 参数解读 → 场景选型 → 典型案例 → 设计与核对」展开，供 FAE 与硬件工程师选型和评审直接引用。</p>
+<h2 id="1">1. 型号速查</h2>
+<p>全系共同条件：VCC(A) 1.2–3.6 V、VCC(B) 1.65–5.5 V，<strong>VCC(A) ≤ VCC(B)</strong>；Tamb −40~+125 °C（规格书同时给 −40~+85 °C 与 −40~+125 °C 两档）；ESD HBM class 2 &gt;2500 V、CDM class C3 &gt;1000 V；Latch-up &gt;100 mA（JESD 78B Class II）。</p>
+<table>
+<thead>
+<tr>
+<th>型号（带尾缀）</th>
+<th>位数</th>
+<th>封装</th>
+<th>封装尺寸</th>
+<th>SPQ</th>
+<th>状态 / 规格书</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EXB0102DC</code></td>
+<td>2-bit</td>
+<td>VSSOP-8L</td>
+<td>2.3×2.0 mm；高 ≤1 mm</td>
+<td>3000</td>
+<td>Draft；V0.1 / 2026-04-05</td>
+</tr>
+<tr>
+<td><code>EXB0102DCN</code></td>
+<td>2-bit</td>
+<td>SOT23-8L</td>
+<td>2.92×1.6 mm；高 ≤1.25 mm</td>
+<td>3000</td>
+<td>Draft；V0.1 / 2026-04-05</td>
+</tr>
+<tr>
+<td><code>EXB0104D</code></td>
+<td>4-bit</td>
+<td>SOP-14L</td>
+<td>体宽 3.9 mm（14 leads）</td>
+<td>3000</td>
+<td>Draft（未量产）；V0.1 / 2026-03-27</td>
+</tr>
+<tr>
+<td><code>EXB0104PW</code></td>
+<td>4-bit</td>
+<td>TSSOP-14L</td>
+<td>体宽 4.4 mm（14 leads）</td>
+<td>3000</td>
+<td>Draft（未量产）；V0.1 / 2026-03-27</td>
+</tr>
+<tr>
+<td><code>EXB0104RGY</code></td>
+<td>4-bit</td>
+<td>QFN3.5×3.5-14L</td>
+<td>3.5×3.5×0.8 mm（14 terminals）</td>
+<td>3000</td>
+<td>Draft（未量产）；V0.1 / 2026-03-27</td>
+</tr>
+<tr>
+<td><code>EXB0104RSA</code></td>
+<td>4-bit</td>
+<td>QFN1.7×2-12L</td>
+<td>1.7×2×0.5 mm（12 terminals）</td>
+<td>3000</td>
+<td>Draft（未量产）；V0.1 / 2026-03-27</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>8L 两种封装脚位不同、不可直接互换</strong>：<code>EXB0102DC</code>（VSSOP-8L）为 <code>1=B2, 2=GND, 3=VCC(A), 4=A2, 5=A1, 6=OE, 7=VCC(B), 8=B1</code>；<code>EXB0102DCN</code>（SOT23-8L）为 <code>1=VCC(B), 2=B1, 3=B2, 4=OE, 5=GND, 6=A2, 7=A1, 8=VCC(A)</code>（EXB0102 Table 2）。<code>EXB0104RSA</code> 为 12 端子，其余 14L，layout 前须核对 pinout。
+<code>EXB0102DC</code> / <code>EXB0102DCN</code> 丝印均为 <code>B0102 / XYYWW</code>，上料防错只看前缀 <code>B0102</code>。</p>
+</blockquote>
+<h2 id="2-exs-vs">2. 与 EXS 的分工：推挽 vs 开漏</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>EXB（本指南）</th>
+<th>EXS（对照，[[exs0102]] 等）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输出级</td>
+<td><strong>推挽（push-pull）</strong>、3-state</td>
+<td><strong>开漏（open-drain）</strong>，带内部上拉</td>
+</tr>
+<tr>
+<td>方向控制</td>
+<td>自动方向，无 DIR 引脚</td>
+<td>自动方向，无 DIR 引脚</td>
+</tr>
+<tr>
+<td>速率</td>
+<td>3.3 V/5.0 V 档最高 100 Mbps（EXB0102 全温）；EXB0102 1.5 V 档全温 40 Mbps</td>
+<td>推挽 40 Mbps / 开漏 2 Mbps</td>
+</tr>
+<tr>
+<td>VCC(A)</td>
+<td><strong>1.2–3.6 V</strong></td>
+<td><strong>1.3–5.5 V</strong></td>
+</tr>
+<tr>
+<td>VCC(B)</td>
+<td>1.65–5.5 V</td>
+<td>1.65–5.5 V</td>
+</tr>
+<tr>
+<td>VCC(A) ≤ VCC(B)</td>
+<td>必须</td>
+<td>必须</td>
+</tr>
+<tr>
+<td>输入阈值（A/B 与 OE）</td>
+<td>VIH min 0.65VCCI；VIL max 0.35VCCI</td>
+<td>A/B：VIH A 侧 VCC(A)−0.2 V（1.3–1.95 V）或 VCC(A)−0.4 V（2.3–5.5 V）、B 侧 VCC(B)−0.4 V，VIL max 0.15 V；OE：VIH min 0.65VCC(A)、VIL max 0.35VCC(A)</td>
+</tr>
+<tr>
+<td>VOH / VOL 条件</td>
+<td>VOH ≥ VCCO−0.4 V @ IO = −20 µA；VOL ≤ 0.4 V @ IO = 20 µA</td>
+<td>VOH ≥ 0.67VCC @ IO = −20 µA；VOL ≤ 0.4 V @ IO = 1 mA</td>
+</tr>
+<tr>
+<td>输入边沿 Δt/ΔV</td>
+<td>max 40 ns/V</td>
+<td>max 10 ns/V</td>
+</tr>
+<tr>
+<td>OE</td>
+<td>高有效；LOW → 两侧高阻</td>
+<td>高有效；LOW → 两侧高阻</td>
+</tr>
+<tr>
+<td>内部上拉</td>
+<td><strong>无</strong>（实体页无上拉项）</td>
+<td>有（每 I/O 10 kΩ，见 <code>level-translation-app-guide.md</code>）</td>
+</tr>
+<tr>
+<td>上电顺序</td>
+<td>实体页只给 IOFF，<strong>未写“无上电顺序要求”</strong></td>
+<td>明确 “No power-supply sequencing required”</td>
+</tr>
+<tr>
+<td>适用总线</td>
+<td>推挽 SPI / UART / GPIO</td>
+<td>开漏 I²C / SMBus / 1-Wire，及 ≤40 Mbps 推挽</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>一句话分工：<strong>推挽、要快（&gt;40 Mbps）选 EXB；开漏、要内部上拉或 A 侧到 5 V 选 EXS。</strong> 两条路线都是自动方向，不要拿 EXB 外加上拉去顶 I²C。</p>
+</blockquote>
+<h2 id="3">3. 核心参数解读</h2>
+<h3 id="31-a">3.1 电压域：A 侧永远是低压侧</h3>
+<ul>
+<li>推荐工作条件（Table 5）：VCC(A) 1.2–3.6 V，VCC(B) 1.65–5.5 V，<strong>VCC(A) 必须 ≤ VCC(B)</strong>。1.8 V ↔ 3.3 V 时 A 接 1.8 V、B 接 3.3 V；3.3 V ↔ 5.0 V 时 A 接 3.3 V、B 接 5.0 V；反过来接不成立。</li>
+<li>绝对最大额定值（Table 4）：VCC(A)、VCC(B) −0.5~6.5 V；IO ±50 mA；ICC(A) 或 ICC(B) 100 mA；Ptot 250 mW（Tamb −40~+125 °C）；Tstg −65~150 °C。</li>
+<li><strong>“输入耐压 5.5 V”不等于工作时可超压</strong>：Active 模式 VI 上限为 VCCI（A 侧即 VCC(A)、B 侧即 VCC(B)）；只有 Power-down 或 3-state 模式，An 才允许 0–3.6 V、Bn 才允许 0–5.5 V（Table 5）。</li>
+<li>功能表（Table 3）：OE=L → An、Bn 均高阻；OE=H → 双向传输；VCC(A)=VCC(B)=GND → 高阻。任一电源为 GND 时进入 power-down，IOFF 电路禁用输出并阻断倒灌（IOFF typ ±2 µA、max ±10 µA）。</li>
+</ul>
+<h3 id="32-vohvol-io-20-a-20-a">3.2 阈值与电平余量：VOH/VOL 只保证 IO = −20 µA / 20 µA</h3>
+<p>EXB 的输入阈值是固定比例 CMOS 阈值：VIH min = 0.65×VCCI，VIL max = 0.35×VCCI；输出 VOH min = VCCO−0.4 V（IO = −20 µA），VOL max = 0.4 V（IO = 20 µA）。按实体页公式计算：</p>
+<table>
+<thead>
+<tr>
+<th>电源轨</th>
+<th>VIH min（0.65×VCC）</th>
+<th>VIL max（0.35×VCC）</th>
+<th>VOH min（VCC−0.4）</th>
+<th>VOL max</th>
+<th>高/低电平余量（对同轨 0.65/0.35 阈值）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.2 V</td>
+<td>0.78 V</td>
+<td>0.42 V</td>
+<td>0.8 V</td>
+<td>0.4 V</td>
+<td><strong>20 mV</strong></td>
+</tr>
+<tr>
+<td>1.5 V</td>
+<td>0.975 V</td>
+<td>0.525 V</td>
+<td>1.1 V</td>
+<td>0.4 V</td>
+<td>125 mV</td>
+</tr>
+<tr>
+<td>1.8 V</td>
+<td>1.17 V</td>
+<td>0.63 V</td>
+<td>1.4 V</td>
+<td>0.4 V</td>
+<td>230 mV</td>
+</tr>
+<tr>
+<td>2.5 V</td>
+<td>1.625 V</td>
+<td>0.875 V</td>
+<td>2.1 V</td>
+<td>0.4 V</td>
+<td>475 mV</td>
+</tr>
+<tr>
+<td>3.3 V</td>
+<td>2.145 V</td>
+<td>1.155 V</td>
+<td>2.9 V</td>
+<td>0.4 V</td>
+<td>755 mV</td>
+</tr>
+<tr>
+<td>5.0 V</td>
+<td>3.25 V</td>
+<td>1.75 V</td>
+<td>4.6 V</td>
+<td>0.4 V</td>
+<td>1.35 V</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>1.2 V 档的数据边界（必读）</strong>：VOH/VOL 的 A 侧测试条件写的是 <strong>VCC(A) = 1.4 V to 3.6 V</strong>，动态全温表 Table 10/11 从 <strong>VCC(A) = 1.5 V</strong> 起列；1.2 V 档只有 25 °C 典型表（Table 9，VCC(B)=1.8 V 列：tpd A→B 7.5 ns、B→A 6.6 ns、fdata 70 Mbps、tW 15 ns）。上表 1.2 V 行是按公式外推，<strong>不是 1.2 V 档的保证值</strong>；1.2 V 应用量产前须向原厂确认。
+<strong>负载能力</strong>：VOH/VOL 只在 IO = −20 µA（VOH）与 IO = 20 µA（VOL）下规定，规格书没有 1 mA 级带载指标；不要用 EXB 直接驱动 LED、长线或大电容负载。</p>
+</blockquote>
+<h3 id="33-fdatatwtpd">3.3 速率：fdata、tW、tpd 是三个口径</h3>
+<ul>
+<li><strong>fdata</strong> 是数据率上限；<strong>tW</strong> 是最小输入脉宽；<strong>tpd</strong> 是传输延迟。三者条件不同，紧时序应用要同时核对，不能只看 Mbps。</li>
+<li>EXB0102DC/DCN 全温 fdata（Table 10/11，单位 Mbps，格内为“−40~+85 °C / −40~+125 °C”）：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>VCC(A)</th>
+<th>VCC(B)=1.8 V</th>
+<th>2.5 V</th>
+<th>3.3 V</th>
+<th>5.0 V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.5 V</td>
+<td>40 / 40</td>
+<td>40 / 40</td>
+<td>40 / 40</td>
+<td>40 / 40</td>
+</tr>
+<tr>
+<td>1.8 V</td>
+<td>49 / 45</td>
+<td>60 / 55</td>
+<td>60 / 55</td>
+<td>60 / 55</td>
+</tr>
+<tr>
+<td>2.5 V</td>
+<td>—</td>
+<td>85 / 75</td>
+<td>100 / 80</td>
+<td>100 / 100</td>
+</tr>
+<tr>
+<td>3.3 V</td>
+<td>—</td>
+<td>—</td>
+<td>100 / 100</td>
+<td>100 / 100</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>25 °C 典型（Table 9，VCC(A)=1.2 V）：B=1.8/2.5/3.3/5.0 V 依次 70 / 80 / 80 / 80 Mbps。
+全温 tW min：1.5 V 档 25 ns；1.8 V 档 17–22 ns；2.5 V 档 10–14 ns；3.3 V 档 10 ns（Table 10/11）。</p>
+</blockquote>
+<ul>
+<li>EXB0102DC/DCN 全温 tpd max（Table 10/11，单位 ns，格内为“−40~+85 °C / −40~+125 °C”）：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>VCC(A) / VCC(B)</th>
+<th>A→B max</th>
+<th>B→A max</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.5 V / 3.3 V</td>
+<td>10.0 / 13.0</td>
+<td>11.7 / 14.7</td>
+</tr>
+<tr>
+<td>1.8 V / 3.3 V</td>
+<td>6.8 / 9.8</td>
+<td>7.6 / 10.6</td>
+</tr>
+<tr>
+<td>2.5 V / 3.3 V</td>
+<td>5.2 / 8.2</td>
+<td>5.1 / 8.1</td>
+</tr>
+<tr>
+<td>3.3 V / 3.3 V</td>
+<td>4.7 / 7.7</td>
+<td>4.9 / 7.9</td>
+</tr>
+<tr>
+<td>3.3 V / 5.0 V</td>
+<td>4.0 / 7.0</td>
+<td>3.8 / 6.8</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>25 °C 典型（Table 9，VCC(A)=1.2 V）：A→B 7.5 / 6.0 / 5.5 / 5.2 ns，B→A 6.6 / 5.6 / 5.1 / 4.9 ns（VCC(B)=1.8/2.5/3.3/5.0 V）。
+<strong>温度降额明显</strong>：1.8 V/3.3 V 从 85 °C 到 125 °C，A→B max 由 6.8 ns 升到 9.8 ns、B→A 由 7.6 ns 升到 10.6 ns，fdata 由 60 Mbps 降到 55 Mbps。125 °C 应用必须按 Table 11 选型。
+通道间偏斜 tsk(o)：typ 0.2 ns，全温 max 0.5 ns；输出 transition time tt：A 口 typ 4.3/4.3/4.3/4.4 ns，B 口 typ 2.7/2.1/1.8/1.5 ns（25 °C，B=1.8/2.5/3.3/5.0 V）。</p>
+</blockquote>
+<h3 id="34-oe3-state">3.4 OE、3-state 与掉电</h3>
+<ul>
+<li>OE 参考 VCC(A)，<strong>高有效</strong>；OE=LOW 时两侧输出高阻（Table 3）。OE 输入电压 0–5.5 V，II typ ±2 µA、max ±5 µA；CI typ 2 pF。</li>
+<li><strong>使能慢、关断快</strong>：ten（OE→A/B）typ 0.5 µs、全温 max <strong>1.0 µs</strong>；tdis（OE→A，无外部负载）typ 8.3 ns、−40~+85 °C max 17.9 ns；OE→B typ 10.4/9.4/9.3/8.8 ns、max 21.0/16.6/15.1/14.4 ns（B=1.8/2.5/3.3/5.0 V）。OE 适合做上电隔离/默认关断，不适合做高速总线切换。</li>
+<li><strong>OE 无内部下拉记录</strong>（实体页未列）：需要上电默认关断时，外部 10 kΩ 下拉到 GND，再由 VCC(A) 域 GPIO 拉高。</li>
+<li>掉电：IOFF 在 VCC(A)=0 V 或 VCC(B)=0 V 时阻断倒灌，typ ±2 µA、max ±10 µA；但<strong>实体页没有写“无上电顺序要求”</strong>，VCC(A) ≤ VCC(B) 在上电/掉电过程中也要保证，具体时序须向原厂确认。</li>
+</ul>
+<h3 id="35-esd">3.5 静态电流、动态功耗与 ESD</h3>
+<ul>
+<li>EXB0102DC/DCN：ICC(A)+ICC(B) typ 8 µA、max 40 µA；单侧 ICC(A)/ICC(B) typ 3 µA，OE=LOW max 15 µA、OE=HIGH max 20 µA（VCC(A)=1.4–3.6 V、VCC(B)=1.65–5.5 V）。</li>
+<li>EXB0104D/PW/RGY/RSA：单侧 ICC(A)/ICC(B) max 5 µA、总 max 10 µA（−40~+85 °C 档）；125 °C 档实体页注：II/IOZ/IOFF 为 ±5/±10/±10 µA、ICC 为 15/20 µA 档。<strong>同族两页 ICC 给法不同，引用时按各自实体页，不要互相套用。</strong></li>
+<li>输入电容：CI（OE）typ 2 pF（EXB0104D/PW/RGY/RSA 为 2.8 pF）；CI/O A 口 typ 4 pF、B 口 typ 7.5 pF。</li>
+<li>动态功耗估算（按规格书 CPD 定义，未计负载电容）：P = CPD × VCC² × f。EXB0102DC/DCN 的 B 口、A→B 方向 CPD typ 30 pF（3.3/3.3–5.0 V 列）；3.3 V、10 MHz 时单通道约 30 pF × 3.3² × 10 MHz = <strong>3.27 mW</strong>，4 通道同时翻转约 <strong>13.1 mW</strong>，低于 Ptot 250 mW 的绝对最大额定值。</li>
+<li>ESD：HBM ANSI/ESDA/JEDEC JS-001 class 2 &gt;2500 V；CDM ANSI/ESDA/JEDEC JS-002 class C3 &gt;1000 V；Latch-up &gt;100 mA（JESD 78B Class II）。</li>
+</ul>
+<h3 id="36">3.6 封装与脚位</h3>
+<table>
+<thead>
+<tr>
+<th>脚号</th>
+<th><code>EXB0102DC</code>（VSSOP-8L）</th>
+<th><code>EXB0102DCN</code>（SOT23-8L）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>B2</td>
+<td>VCC(B)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GND</td>
+<td>B1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>VCC(A)</td>
+<td>B2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A2</td>
+<td>OE</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A1</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>6</td>
+<td>OE</td>
+<td>A2</td>
+</tr>
+<tr>
+<td>7</td>
+<td>VCC(B)</td>
+<td>A1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>B1</td>
+<td>VCC(A)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>两种 8L 封装引脚完全重排，<strong>不是 pin-to-pin 替代</strong>。EXB0104D/PW/RGY/RSA 的 4 种封装中，SOP-14L/TSSOP-14L/QFN3.5×3.5-14L 为 14 端子，QFN1.7×2-12L 为 12 端子，layout 前必须按规格书 pinout 核对。</p>
+</blockquote>
+<h2 id="4">4. 典型场景选型</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>推荐</th>
+<th>理由 / 边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.5/1.8/2.5/3.3 V ↔ 3.3/5.0 V 的 SPI、QSPI（≤4 线）</td>
+<td><code>EXB0104PW</code> / <code>EXB0104RGY</code> / <code>EXB0104RSA</code> / <code>EXB0104D</code></td>
+<td>4-bit 推挽、自动方向；3.3 V/5.0 V 档最高 100 Mbps（EXB0102 数据，EXB0104 按规格书 Table 10/11）</td>
+</tr>
+<tr>
+<td>UART、GPIO、复位/中断、使能等 ≤2 线</td>
+<td><code>EXB0102DC</code> / <code>EXB0102DCN</code></td>
+<td>2-bit，8L 小封装；1.8 V/3.3 V 档全温 60/55 Mbps</td>
+</tr>
+<tr>
+<td>1.2–1.8 V 低压域 ↔ 1.8–3.3 V</td>
+<td><code>EXB0102DC</code> / <code>EXB0102DCN</code> / <code>EXB0104D</code> / <code>EXB0104PW</code> / <code>EXB0104RGY</code> / <code>EXB0104RSA</code></td>
+<td>A 侧低至 1.2 V；1.2 V 档静态/全温数据边界见 §3.2，须先确认</td>
+</tr>
+<tr>
+<td>I²C / SMBus / 1-Wire 等开漏总线</td>
+<td><strong>不选 EXB</strong>，转 EXS（<code>EXS0102DC</code> / <code>EXS0104PW</code> / <code>EXS0106PW</code> / <code>EXS0108PW</code>）</td>
+<td>EXB 为推挽、无内部上拉、规格书无开漏指标</td>
+</tr>
+<tr>
+<td>&gt;100 Mbps 或 8-bit 固定方向</td>
+<td><strong>不选 EXB</strong>，转 <code>EM74LVC8T245PW</code> 等</td>
+<td>EXB 最高 100 Mbps、最多 4-bit</td>
+</tr>
+<tr>
+<td>4-bit 以上但 ≤100 Mbps</td>
+<td>多片 <code>EXB0104PW</code> / <code>EXB0104RGY</code> 并联</td>
+<td>通道独立；tsk(o) 全温 max 0.5 ns；未用通道 A/B 两侧同态</td>
+</tr>
+<tr>
+<td>A 侧需要 5 V（如 5 V ↔ 1.8 V）</td>
+<td><strong>不选 EXB</strong>，转 EXS</td>
+<td>EXB 的 VCC(A) 只到 3.6 V；EXS 的 VCC(A) 1.3–5.5 V</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5">5. 典型案例</h2>
+<h3 id="115-v-fpga-33-v-spi-nor-flash4-10-mhz">案例 1：1.5 V FPGA 组 ↔ 3.3 V SPI NOR Flash（4 线，10 MHz）</h3>
+<ul>
+<li><strong>场景</strong>：1.5 V FPGA bank 读写 3.3 V SPI NOR Flash，4 线（CS、SCK、MOSI、MISO），SCLK 10 MHz，工业 −40~+85 °C；需要 4 个通道且不能加 DIR 控制线。</li>
+<li><strong>选型</strong>：<code>EXB0104PW</code>（TSSOP-14L，体宽 4.4 mm，4-bit 正好覆盖 4 线）。备选 <code>EXB0104RGY</code>（QFN3.5×3.5-14L，3.5×3.5×0.8 mm）或 <code>EXB0104RSA</code>（QFN1.7×2-12L，1.7×2×0.5 mm，12 端子，pinout 与 14L 不同，layout 前核对）。</li>
+<li><strong>接法 / 配置</strong>：VCC(A)=1.5 V 接 FPGA 侧，VCC(B)=3.3 V 接 Flash 侧；A1–A4 接 CS/SCK/MOSI/MISO，B1–B4 对应接 Flash；OE 接 VCC(A)（高有效，常开；若需上电默认关断，改 10 kΩ 下拉 + FPGA GPIO，注意 ten 全温 max 1.0 µs）；VCC(A)、VCC(B) 各就近 0.1 µF 去耦（建议值）。上电时保证 3.3 V 先于或同时于 1.5 V 建立，避免 VCC(A) &gt; VCC(B)。</li>
+<li><strong>核对</strong>：按 EXB0104 Table 7/10/11（VCC(A)=1.5 V±0.1 V、VCC(B)=3.3 V±0.3 V）：① 阈值 A 侧 VIH 0.65×1.5=0.975 V、VIL 0.525 V，B 侧 VIH 0.65×3.3=2.145 V、VIL 1.155 V；② 电平 VOH ≥ 1.5−0.4=1.1 V（A）/ 3.3−0.4=2.9 V（B），VOL ≤ 0.4 V（VOH @ IO = −20 µA、VOL @ IO = 20 µA）；③ 时序 tpd A→B max 10.0 ns（85 °C）/ 13.0 ns（125 °C），B→A max 11.7 ns / 14.7 ns，10 MHz 半周期 50 ns，往返 21.7 ns / 27.7 ns，留给 Flash tCLQV 与板级余量 <strong>28.3 ns / 22.3 ns</strong>；④ 结论：10 MHz 时序满足。<strong>注意</strong>：EXB0104 实体页只抄录了 1.5 V 档全温 tpd/ten/tdis/tt，1.5 V 档 fdata 与 tW 列未抄录，量产前须回规格书 Table 10/11（PDF p12–20）补核；25 °C 典型表（VCC(A)=1.2 V、VCC(B)=3.3 V，Table 9）为 tpd 5.5/5.1 ns、fdata 80 Mbps、tW 13 ns，仅作量级参考。</li>
+</ul>
+<h3 id="233-v-mcu-5-v-rs-485-uart2-3-mbps">案例 2：3.3 V MCU ↔ 5 V RS-485 收发器 UART（2 线，3 Mbps）</h3>
+<ul>
+<li><strong>场景</strong>：3.3 V MCU 与 5 V RS-485 收发器之间的 UART（TX、RX），3 Mbps，−40~+85 °C。直接用 3.3 V 驱动 5 V CMOS 输入时，若 5 V 接收门限按 0.65×5=3.25 V 计，3.3 V 只高 50 mV，余量不足；5 V 输出也可能超过 3.3 V MCU 的输入耐压。</li>
+<li><strong>选型</strong>：<code>EXB0102DCN</code>（SOT23-8L，2.92×1.6 mm，高 ≤1.25 mm，2-bit 正好 TX/RX）。备选 <code>EXB0102DC</code>（VSSOP-8L，2.3×2.0 mm，高 ≤1 mm），但两者脚位不同、不可直接替换。</li>
+<li><strong>接法 / 配置</strong>：SOT23-8L 脚位：1=VCC(B)=5.0 V，2=B1，3=B2，4=OE，5=GND，6=A2，7=A1，8=VCC(A)=3.3 V（Table 2）。A1/A2 接 MCU 的 TX/RX，B1/B2 接收发器的 RX/TX（注意交叉）；OE 接 VCC(A)（高有效，常开）或由 MCU GPIO 控制；VCC(A)、VCC(B) 各 0.1 µF 去耦。上电顺序：5 V 先于或同时于 3.3 V；若无法保证，OE 用 10 kΩ 下拉，待两轨稳定后再拉高。</li>
+<li><strong>核对</strong>：按 EXB0102 Table 5/7/10/11（VCC(A)=3.3 V±0.3 V、VCC(B)=5.0 V±0.5 V）：① 电压 3.3 V 在 1.2–3.6 V 内、5.0 V 在 1.65–5.5 V 内，且 3.3 ≤ 5.0；② 电平 B 侧 VOH ≥ 5.0−0.4=4.6 V，对 5 V 门限 3.25 V 余量 1.35 V；A 侧 VOH ≥ 3.3−0.4=2.9 V，对 3.3 V 门限 2.145 V 余量 0.755 V；VOL ≤ 0.4 V（VOH @ IO = −20 µA、VOL @ IO = 20 µA）；③ 时序 tpd A→B max 4.0 ns（85 °C）/ 7.0 ns（125 °C），B→A max 3.8 ns / 6.8 ns；fdata 100 Mbps（两温度档）；tW min 10 ns。3 Mbps UART 位宽 333 ns，往返 7.8 ns（85 °C）/ 13.8 ns（125 °C），占位宽 2.3% / 4.1%；tW 10 ns 远小于半位宽 166.7 ns；④ 结论：满足，余量充足。</li>
+</ul>
+<h3 id="318-v-soc-33-v-gpio2-1-mhz">案例 3：1.8 V SoC ↔ 3.3 V 传感器复位/中断 GPIO（2 线，1 MHz，小封装）</h3>
+<ul>
+<li><strong>场景</strong>：1.8 V SoC 控制 3.3 V 传感器模块的 RESET、INT 两路推挽 GPIO，速率 ≤1 MHz，−40~+85 °C；板面紧张，希望用 2×2 mm 级 8L 封装。</li>
+<li><strong>选型</strong>：<code>EXB0102DC</code>（VSSOP-8L，2.3×2.0 mm，高 ≤1 mm）。备选 <code>EXB0102DCN</code>（SOT23-8L，2.92×1.6 mm，高 ≤1.25 mm，脚位不同）。</li>
+<li><strong>接法 / 配置</strong>：VSSOP-8L 脚位：1=B2，2=GND，3=VCC(A)=1.8 V，4=A2，5=A1，6=OE，7=VCC(B)=3.3 V，8=B1（Table 2）。A1/A2 接 SoC GPIO，B1/B2 接传感器 RESET/INT；OE 接 VCC(A)（或 10 kΩ 上拉到 VCC(A)，确保不浮空）；两电源各 0.1 µF 去耦。</li>
+<li><strong>核对</strong>：按 EXB0102 Table 7/10/11（VCC(A)=1.8 V±0.15 V、VCC(B)=3.3 V±0.3 V）：① 阈值 A 侧 VIH 1.17 V、VIL 0.63 V，B 侧 VIH 2.145 V、VIL 1.155 V；② 电平 VOH A ≥ 1.4 V（对 1.17 V 余量 0.23 V）、B ≥ 2.9 V（对 2.145 V 余量 0.755 V），VOL ≤ 0.4 V（VOH @ IO = −20 µA、VOL @ IO = 20 µA）；③ 时序 tpd A→B max 6.8 ns（85 °C）/ 9.8 ns（125 °C），B→A max 7.6 ns / 10.6 ns；fdata 60 Mbps（85 °C）/ 55 Mbps（125 °C）；tW min 17 ns / 19 ns；tsk(o) max 0.5 ns。1 MHz GPIO 周期 1000 ns、半周期 500 ns，往返 14.4 ns（85 °C）/ 20.4 ns（125 °C），tW 17/19 ns 远小于 500 ns；④ 结论：满足。若把 A 侧降到 1.2 V，静态 VOH/VOL 条件从 VCC(A)=1.4 V 起、全温表从 1.5 V 起，1.2 V 档只有 25 °C 典型动态表，须先向原厂确认（§3.2）。</li>
+</ul>
+<h2 id="6">6. 设计要点</h2>
+<ol>
+<li><strong>电源去耦</strong>：VCC(A)、VCC(B) 各就近放 0.1 µF（建议值，非规格书参数）；两侧地单点回流。</li>
+<li><strong>VCC(A) ≤ VCC(B) 全程成立</strong>：上电、掉电、休眠都要保证；A 轨可能先于 B 轨上电时，用 OE 下拉 + 时序控制，或调整电源时序。</li>
+<li><strong>OE 不浮空</strong>：OE 高有效；默认关断用 10 kΩ 下拉；ten 全温 max 1.0 µs，只适合上电隔离/慢速使能，不适合高速切换。</li>
+<li><strong>未用通道</strong>：同一 I/O 对 A/B 两侧必须同态（同接 VCCI 或同接 GND），不要单边悬空（Table 5 注）。</li>
+<li><strong>负载限制</strong>：VOH/VOL 只在 IO = −20 µA / 20 µA 下保证；不要直接带 LED、长线、大电容；需要带载时后级加缓冲。</li>
+<li><strong>输入边沿</strong>：Δt/ΔV max 40 ns/V（比 EXS 的 10 ns/V 宽松）；过慢边沿仍会增加直通电流与功耗，按规格书条件约束。</li>
+<li><strong>Active 模式不超压</strong>：VI ≤ VCCI；不要用“5.5 V 耐压”把 5 V 信号直接送进 A 侧。</li>
+<li><strong>脚位核对</strong>：<code>EXB0102DC</code> 与 <code>EXB0102DCN</code> 脚位完全重排；<code>EXB0104RSA</code> 是 12 端子、其余 14L，layout 前逐脚核对。</li>
+<li><strong>温度降额</strong>：125 °C 按 Table 11 取值，不要用 25 °C 典型值或 85 °C 上限。</li>
+<li><strong>Draft 管理</strong>：送样评估可以，量产交期与价格不承诺；正式版发布后按新档整页复核。</li>
+</ol>
+<h2 id="7">7. 常见误区</h2>
+<ol>
+<li><strong>把 EXB 当 I²C/开漏电平转换</strong>：EXB 是推挽输出、无内部上拉，规格书没有开漏指标；I²C/SMBus/1-Wire 选 EXS（<code>EXS0102DC</code> / <code>EXS0104PW</code> / <code>EXS0106PW</code> / <code>EXS0108PW</code>）。</li>
+<li><strong>把 A 侧当高压侧</strong>：VCC(A) 必须 ≤ VCC(B)。3.3 V ↔ 1.8 V 要把 1.8 V 接 A；A 侧不能接 5 V（只到 3.6 V）。</li>
+<li><strong>只看 100 Mbps 不看温度/电压档</strong>：EXB0102 的 1.5 V 档全温只有 40 Mbps；1.8 V/3.3 V 在 125 °C 降到 55 Mbps、tpd max 升到 9.8/10.6 ns；2.5 V/3.3 V 在 125 °C 降到 80 Mbps。</li>
+<li><strong>把 5.5 V 耐压当工作电压</strong>：Active 模式 VI ≤ VCCI；A 侧 Active 上限就是 VCC(A)（最高 3.6 V），5.5 V 只适用于 Power-down/3-state 模式。</li>
+<li><strong>把 VOH/VOL 当带载能力</strong>：VOH/VOL 只在 IO = −20 µA / 20 µA 下规定，VOL 0.4 V max；EXS 的 VOL 才在 1 mA 下规定。带载场景不能直接替换。</li>
+<li><strong>OE 浮空或默认使能</strong>：OE 浮空时状态不确定；上电期间可能半使能。需要默认关断就下拉，并注意 ten 1.0 µs。</li>
+<li><strong>以为 EXB 和 EXS 可直接替换</strong>：A 侧电压范围、输入阈值、内部上拉、速率、Δt/ΔV、VOH/VOL 条件全不同；只有“自动方向、OE 高有效、VCC(A) ≤ VCC(B)”是共通的。</li>
+<li><strong>忽略 1.2 V 档的数据缺口</strong>：1.2 V 档只有 25 °C 典型动态表，VOH/VOL 条件从 1.4 V 起、全温表从 1.5 V 起；按公式外推的 20 mV 余量不能当保证值。</li>
+<li><strong>混用两种 8L 封装脚位</strong>：VSSOP-8L 与 SOT23-8L 的 1–8 脚定义完全不同，不能 pin-to-pin 替换。</li>
+<li><strong>把 Draft 当量产料报</strong>：EXB0102DC/DCN、EXB0104D/PW/RGY/RSA 均为 Draft V0.1（未量产），报交期会翻车。</li>
+</ol>
+<h2 id="8">8. 选型核对清单</h2>
+<ul>
+<li>[ ] 总线类型：推挽（SPI/UART/GPIO）选 EXB；开漏（I²C/1-Wire）转 EXS</li>
+<li>[ ] 电压：A 侧 1.2–3.6 V、B 侧 1.65–5.5 V，且 VCC(A) ≤ VCC(B)</li>
+<li>[ ] 通道数：2-bit 选 <code>EXB0102DC</code> 或 <code>EXB0102DCN</code>，4-bit 选 <code>EXB0104D</code> / <code>EXB0104PW</code> / <code>EXB0104RGY</code> / <code>EXB0104RSA</code>；多片扩位时未用通道 A/B 同态</li>
+<li>[ ] 速率：按目标温度档核对 fdata、tW、tpd 三者（85 °C / 125 °C）</li>
+<li>[ ] 时序：往返 tpd + 对端 tCLQV/tCO 是否进半周期预算；多通道偏斜 tsk(o) max 0.5 ns</li>
+<li>[ ] 电平余量：VOH ≥ VCCO−0.4 V @ −20 µA、VOL ≤ 0.4 V @ 20 µA；1.2 V 档余量仅 20 mV（外推值）</li>
+<li>[ ] 控制脚：OE 是否有确定电平/下拉；ten 全温 max 1.0 µs 是否可接受</li>
+<li>[ ] 电源时序：VCC(A) 是否可能先于 VCC(B) 上电；IOFF 倒灌是否可接受</li>
+<li>[ ] 封装/脚位：VSSOP-8L 与 SOT23-8L 脚位不同；QFN 12L 与 14L 端子数不同</li>
+<li>[ ] 状态：Draft V0.1，仅做送样评估；不承诺量产交期与价格</li>
+<li>[ ] ESD/温度：HBM &gt;2500 V、CDM &gt;1000 V；−40~+125 °C 是否满足</li>
+</ul>
+<h2 id="9">9. 来源</h2>
+<ul>
+<li>实体页：[[exb0102]]、[[exb0104]]、[[exs0102]]（对照）</li>
+<li>概念页：[[level-shifter]]</li>
+<li>产品库：<code>/Users/hu/项目/站点/fae-knowledge-web/data/products.json</code>（<code>series == 'EXB'</code> 共 6 个型号）</li>
+<li>原始规格书：<code>raw/datasheets/EXB0102_Draft_DS_V0.1.json</code>、<code>raw/datasheets/EXB0104_Draft_DS_V0.1.json</code></li>
+<li>对照指南：<code>applications/level-translation-app-guide.md</code></li>
+</ul>
+<blockquote>
+<p>本文为应用指导，不替代数据手册。对外报料一律带封装尾缀；交期与价格走销售。</p>
+</blockquote>
+  </article>
+</div>
+</body>
+</html>
