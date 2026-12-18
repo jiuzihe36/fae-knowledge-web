@@ -60,7 +60,7 @@ PROCESS_GROUPS = OrderedDict([
     ('2–5.5V 高速 CMOS', ['74AHC']),
     ('通用模拟开关', ['EMS', 'EL']),
     ('总线开关（TTL 兼容）', ['74CBT']),
-    ('电平转换专用', ['EXS']),
+    ('电平转换专用', ['EXS', 'EXB']),
 ])
 SERIES2PROC = {}
 for g, sl in PROCESS_GROUPS.items():
@@ -72,11 +72,11 @@ def proc_of(series):
     return SERIES2PROC.get(series, '其他')
 
 
-BIT_RE = re.compile(r'^EXS(\d{2})(\d{2})')
+BIT_RE = re.compile(r'^EX[SB](\d{2})(\d{2})')
 
 
 def bit_of(model):
-    """电平转换器：型号内数字 = 通道位数（EXS0102=2位 / 0104=4位 / 0108=8位）"""
+    """电平转换器：型号内数字 = 通道位数（EXS0102=2位 / 0104=4位 / 0108=8位，EXB 同规则）"""
     m = BIT_RE.match(model or '')
     if not m:
         return ''
