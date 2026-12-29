@@ -216,14 +216,6 @@
   "cdm_class": "C3",
   "latch_ma": "250 mA"
  },
- "EM74HC594_Draft_DS_V0.9.pdf": {
-  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 2 exceeds 3500 V",
-  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3 exceeds 2000 V",
-  "latchup": "Latch-up performance exceeds 250 mA",
-  "hbm_class": "2",
-  "cdm_class": "C3",
-  "latch_ma": "250 mA"
- },
  "EM74HC595A_Product_DS_V1.1.pdf": {
   "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A exceeds 6000 V",
   "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3 exceeds 2000 V",
@@ -944,14 +936,6 @@
   "cdm_class": "C3",
   "latch_ma": "250 mA"
  },
- "EM74LVC1G00_Product_DS_V1.1.pdf": {
-  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3B",
-  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
-  "latchup": "Latch-up performance exceeds 100 mA",
-  "hbm_class": "3B",
-  "cdm_class": "C3",
-  "latch_ma": "100 mA"
- },
  "EM74LVC1G02_Product_DS_V1.1.pdf": {
   "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3B",
   "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
@@ -1372,14 +1356,6 @@
   "cdm_class": "C3",
   "latch_ma": "250 mA"
  },
- "EMS3550_Product_DS_V1.0.pdf": {
-  "hbm": "HBM, JEDEC: JESD22-A114 -4 4 kV",
-  "cdm": "",
-  "latchup": "",
-  "hbm_class": "3A",
-  "cdm_class": "",
-  "latch_ma": ""
- },
  "EMS3580_Product_DS_V1.0.pdf": {
   "hbm": "HBM±6000 V",
   "cdm": "",
@@ -1588,5 +1564,533 @@
   "hbm_class": "2",
   "cdm_class": "C3",
   "latch_ma": "100 mA"
+ },
+ "EL74HC164_Draft_DS_V0.9.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 2",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EL74HC165_Draft_DS_V0.9.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 2",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EL74HC595_Draft_DS_V0.9.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 2",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EM74AHC_AHCT1G66_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74AHC_AHCT1G86_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74AHC_AHCT240_Draft_DS_V0.9.pdf": {
+  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 class 3A",
+  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EM74AHC_AHCT244_Draft_DS_V0.9.pdf": {
+  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 class 3A",
+  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EM74AHC_AHCT245_Draft_DS_V0.9.pdf": {
+  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 class 3A",
+  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EM74AHC_AHCT2G07_Product_DS_V1.0.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74AHC_AHCT540_Draft_DS_V0.9.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74AHC_AHCT541_Draft_DS_V0.91.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74AUP1G02_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EM74AUP1G04_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EM74AUP1G08_Product_DS_V0.1.pdf": {
+  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 Class 2",
+  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74AUP1G09_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 Class 2",
+  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74AUP1G11_Product_DS_V1.0.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EM74AUP1G126_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EM74AUP1G14_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EM74AUP1G17_Product_DS_V1.0.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EM74AUP1G32_Draft_DS_V0.9.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EM74AUP1G373_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM:ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM:ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EM74AUP1G80_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EM74AUP1G97_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM:ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM:ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EM74AUP2G07_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3B",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "3B",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EM74AVC4T245_Draft_DS_V0.2.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74AVC4T3144_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74AVC4T774_Draft_DS_V0.2.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74AVC8T245_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74AVCH8T245_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74AXC4T245_Draft_DS_V0.2.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74AXC8T245_Draft_DS_V0.2.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74AXCH4T245_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74AXCH8T245_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74CBT3257_Product_DS_V1.0.pdf": {
+  "hbm": "HBM ESDA/JEDEC JS-001 Class 2",
+  "cdm": "",
+  "latchup": "",
+  "hbm_class": "2",
+  "cdm_class": "",
+  "latch_ma": ""
+ },
+ "EM74CBTLV3251_Product_DS_V1.0.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EM74HC08-Q100_Draft_DS_V0.9.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 2",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EM74HC245_Product_DS_V1.0_markingcode.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EM74HC4051__Draft_DS_V0.1(2).pdf": {
+  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 class 2",
+  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EM74HC594_Product_DS_V1.0.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 2 exceeds 3500 V",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3 exceeds 2000 V",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EM74HC74-Q100_Draft_DS_V0.9.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EM74HCS157_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 2",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EM74HCS245_Draft_DS_V0.91.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EM74HC_HCT05_S200_Product_DS_V1.1.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 2",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EM74HC_HCT08-Q100_Draft_DS_V0.9.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 2",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EM74HC_HCT373_Draft_DS_V0.9.pdf": {
+  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 class 2",
+  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EM74HC_HCT374_Draft_DS_V0.9.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 2",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EM74LVC1G00_Product_DS_V1.2.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3B",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "3B",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EM74LVC1G08-Q100_Draft_DS_V0.9.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3B",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "3B",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EM74LVC1G125-Q100_Draft_DS_V0.9.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3B",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "3B",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EM74LVC1G17-S200_Product_DS_V1.0.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3B",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "3B",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EM74LVC1G374_Product_DS_V0.1.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74LVC1G384_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 class 3A",
+  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 class C3",
+  "latchup": "",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": ""
+ },
+ "EM74LVC1G386-S200_Product_DS_V1.0.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3B",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3B",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74LVC1T45-S200_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 Ma",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": ""
+ },
+ "EM74LVC240A_Product_DS_V1.0_draft.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EMCD4051_Draft_DS_V0.9.pdf": {
+  "hbm": "",
+  "cdm": "",
+  "latchup": "",
+  "hbm_class": "",
+  "cdm_class": "",
+  "latch_ma": ""
+ },
+ "EMS3876_Product_DS_V1.0.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EXS0102-Q100_Draft_DS_V0.9.pdf": {
+  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 class 2",
+  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EM74LVC1G66_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 class 3A",
+  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74LVC1G157_Product_DS_V0.1.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74LVC1G175_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3A",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 250 mA",
+  "hbm_class": "3A",
+  "cdm_class": "C3",
+  "latch_ma": "250 mA"
+ },
+ "EM74LVC1G386_Product_DS_V1.0.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3B",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3B",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EM74LVC1G98_Product_DS_V1.0.pdf": {
+  "hbm": "HBM ANSI/ESDA/JEDEC JS-001 Class 3B",
+  "cdm": "CDM ANSI/ESDA/JEDEC JS-002 Class C3",
+  "latchup": "Latch-up performance exceeds 200 mA",
+  "hbm_class": "3B",
+  "cdm_class": "C3",
+  "latch_ma": "200 mA"
+ },
+ "EXB0102_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 class 2",
+  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EXB0104_Draft_DS_V0.1.pdf": {
+  "hbm": "HBM: ANSI/ESDA/JEDEC JS-001 class 2",
+  "cdm": "CDM: ANSI/ESDA/JEDEC JS-002 class C3",
+  "latchup": "Latch-up performance exceeds 100 mA",
+  "hbm_class": "2",
+  "cdm_class": "C3",
+  "latch_ma": "100 mA"
+ },
+ "EMS3550_Product_DS_V1.1.pdf": {
+  "hbm": "HBM, JEDEC: JESD22-A114 -4 4 kV",
+  "cdm": "",
+  "latchup": "",
+  "hbm_class": "3A",
+  "cdm_class": "",
+  "latch_ma": ""
  }
 }
